@@ -1441,6 +1441,7 @@ h3 {
 }
 
 .walker-bar b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.w-tools { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 
 .w-signal { display: inline-flex; align-items: center; cursor: help; }
 .sig-meter { display: inline-flex; align-items: center; gap: 7px; }
@@ -2536,6 +2537,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
     </div>
   </div>
 </footer>
+<div class="toasts" id="toasts"></div>
 <script>
 window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", "questryn": "https://questryn.jnsoftworks.com/pt/", "nectryn": "https://nectryn.jnsoftworks.com/pt/", "pathryn": "https://pathryn.jnsoftworks.com/pt/", "jumpryn": "https://jumpryn.jnsoftworks.com/pt/", "supern": "https://jnsoftworks.com/supern/", "minhaos": "https://jnsoftworks.com/minhaos/", "resume": "https://jnsoftworks.com/resume/pt/", "assets": "https://jnsoftworks.com/assets/", "lang_en": "https://jumpryn.jnsoftworks.com/", "lang_pt": "https://jumpryn.jnsoftworks.com/pt/"};
 (() => {
@@ -2564,6 +2566,31 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     set(k, v) { try { localStorage.setItem('jnsw.' + k, JSON.stringify(v)); } catch (e) { } },
     del(k) { try { localStorage.removeItem('jnsw.' + k); } catch (e) { } }
   };
+  const Save = (() => {
+    const IDS = ['spark', 'words', 'key', 'nat', 'walk', 'console', 'quest'];
+    const dom = /(^|\.)jnsoftworks\.com$/.test(location.hostname) ? '; domain=jnsoftworks.com' : '';
+    const sec = location.protocol === 'https:' ? '; secure' : '';
+    function load() {
+      let raw = null;
+      try { const m = document.cookie.match(/(?:^|;\s*)jnsw_game=([^;]*)/); if (m) raw = m[1]; } catch (e) { }
+      if (raw === null) raw = store.get('game', '');
+      const p = String(raw || '').split('.');
+      return { key: p[0] === 'k1', ach: p.slice(1).filter((id, i, a) => IDS.includes(id) && a.indexOf(id) === i) };
+    }
+    function write(s) {
+      const v = [s.key ? 'k1' : 'k0', ...s.ach].join('.');
+      store.set('game', v);
+      try { document.cookie = `jnsw_game=${v}; path=/; max-age=31536000; samesite=lax${dom}${sec}`; } catch (e) { }
+    }
+    return {
+      load,
+      key(on) { const s = load(); s.key = on; write(s); },
+      ach(id) { const s = load(); if (!s.ach.includes(id)) { s.ach.push(id); write(s); } },
+      clearAch() { const s = load(); s.ach = []; write(s); },
+      clear() { write({ key: false, ach: [] }); }
+    };
+  })();
+  const SAVED = Save.load();
 
   function seeded(seed) {
     let s = seed >>> 0;
@@ -2660,7 +2687,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
   };
 
   const State = {
-    vars: { HasSparkKey: false },
+    vars: { HasSparkKey: SAVED.key },
     intent: store.get('intent', null),
     set(name, value) {
       if (this.vars[name] === value) return;
@@ -2698,22 +2725,23 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     { id: 'spark', title: L('Spark of an Idea', 'Faísca de Ideia'), desc: L('Splash the molten logo at the top of the page.', 'Espirre o logo derretido no topo da página.'), hint: L('The logo at the top is still hot.', 'O logo lá em cima ainda está quente.') },
     { id: 'words', title: L('First Words', 'Primeiras Palavras'), desc: L('Answer Spark in the dialogue.', 'Responda ao Spark no diálogo.'), hint: L('Spark asked you something.', 'O Spark fez uma pergunta para você.') },
     { id: 'key', title: L('Keymaster', 'Mestre das Chaves'), desc: L('Open the locked choice with the Spark Key.', 'Abra a opção trancada com a Spark Key.'), hint: L('One of Spark\'s answers is locked. The key is somewhere on this page.', 'Uma das respostas do Spark está trancada. A chave está em algum lugar desta página.') },
-    { id: 'nat', title: L('Through the Wall', 'Através da Parede'), desc: L('Connect two players through a closed router in the network lab.', 'Conecte dois jogadores através de um roteador fechado no laboratório de rede.'), hint: L('Two players, one stubborn router.', 'Dois jogadores, um roteador teimoso.') },
+    { id: 'nat', title: L('Through the Wall', 'Através da Parede'), desc: L('Connect two players through a closed router in the network lab.', 'Conecte dois jogadores através de um roteador fechado no laboratório de rede.'), hint: L('Two players, one stubborn router. It lives on the Nectryn page.', 'Dois jogadores, um roteador teimoso. Ele mora na página do Nectryn.') },
     { id: 'walk', title: L('Long Walk', 'Longa Caminhada'), desc: L('Walk the robot 40 meters.', 'Ande 40 metros com o robô.'), hint: L('The robot in Games could use a long walk.', 'O robô da seção Jogos está precisando de uma boa caminhada.') },
     { id: 'console', title: L('Console Cowboy', 'Caubói do Console'), desc: L('Open the developer console.', 'Abra o console de desenvolvedor.'), hint: L('Unreal developers know which key opens it.', 'Quem desenvolve em Unreal sabe qual tecla abre.') },
     { id: 'quest', title: L('Quest Accepted', 'Quest Aceita'), desc: L('Copy your message to the studio.', 'Copie a sua mensagem para o estúdio.'), hint: L('Every conversation starts with a message.', 'Toda conversa começa com uma mensagem.') }
   ];
 
   const Ach = (() => {
-    const got = new Set();
+    const got = new Set(SAVED.ach);
     const btn = $('#trophyBtn'), count = $('#trophyCount'), panel = $('#trophies');
+    const away = window.JN_PAGE && window.JN_PAGE !== 'home';
     function render() {
       if (count) count.textContent = `${got.size}/${ACH.length}`;
       if (!panel) return;
       panel.innerHTML = `<h4><span>${L('Achievements', 'Conquistas')}</span><span>${got.size}/${ACH.length}</span></h4>` + ACH.map(a => {
         const g = got.has(a.id);
         return `<div class="trophy-item${g ? ' got' : ''}"><i class="ti"></i><b>${esc(a.title)}</b><span>${esc(g ? a.desc : a.hint)}</span></div>`;
-      }).join('') + `<p class="cap" style="margin:4px 0 0">${L('Everything locks again when the page reloads.', 'Tudo tranca de novo quando a página recarrega.')}</p>`;
+      }).join('') + `<p class="cap" style="margin:4px 0 0">${L('Your progress stays saved in this browser. To start over, use Reset game next to the robot in Games.', 'O progresso fica guardado neste navegador. Para recomeçar, use Reiniciar jogo, ao lado do robô, em Jogos.')}</p>`;
     }
     function calm() { if (btn) btn.classList.remove('hinting'); }
     function unlock(id) {
@@ -2721,15 +2749,21 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       const a = ACH.find(x => x.id === id);
       if (!a) return false;
       got.add(id);
+      Save.ach(id);
       render();
       calm();
-      Toast.show({ kicker: L('Achievement unlocked', 'Conquista desbloqueada'), title: a.title, text: a.desc });
+      Toast.show({ kicker: L('Achievement unlocked', 'Conquista desbloqueada'), title: a.title, text: away ? L('Saved. Your achievements are on the studio page.', 'Guardada. As suas conquistas ficam na página do estúdio.') : a.desc });
       if (btn && !reduced) { btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
       Bus.emit('ach', id);
       return true;
     }
-    function reset() { got.clear(); render(); Bus.emit('ach', null); }
-    if (btn && !reduced) btn.classList.add('hinting');
+    function reset() { got.clear(); Save.clearAch(); render(); Bus.emit('ach', null); }
+    function merge(ids) {
+      const n = got.size;
+      ids.forEach(id => got.add(id));
+      if (got.size !== n) { render(); Bus.emit('ach', null); }
+    }
+    if (btn && !reduced && !got.size) btn.classList.add('hinting');
     if (btn && panel) {
       btn.addEventListener('click', e => {
         e.stopPropagation();
@@ -2743,7 +2777,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       });
     }
     render();
-    return { unlock, reset, has: id => got.has(id), list: () => ACH.map(a => ({ ...a, got: got.has(a.id) })) };
+    return { unlock, reset, merge, has: id => got.has(id), list: () => ACH.map(a => ({ ...a, got: got.has(a.id) })) };
   })();
 
   const LOGO = (() => {
@@ -3699,8 +3733,10 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
         opts.onLocked && opts.onLocked(c);
         return;
       }
-      Ach.unlock('words');
-      if (c.cond) Ach.unlock('key');
+      if (!opts.replica) {
+        Ach.unlock('words');
+        if (c.cond) Ach.unlock('key');
+      }
       opts.onChoose && opts.onChoose(nodeId, i, c);
       if (c.to) enter(c.to, false);
       else if (c.act) { stop(); opts.onAct && opts.onAct(c.act, api); }
@@ -4374,6 +4410,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     const gv = GraphView(svg);
     let prev = null;
     const d = Dialogue(box, SPARK, {
+      replica: true,
       talkEl: play,
       onLine(id, i) { gv.say(id, i); },
       onChoices(id) { gv.choices(id); },
@@ -4817,6 +4854,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
           collected = true;
           if (!reduced) for (let i = 0; i < 18; i++) dust.push({ x: kx, y: ground(kx) - 30, vx: (Math.random() - 0.5) * 160, vy: -40 - Math.random() * 120, life: 0, max: 0.6, hot: true });
           State.set('HasSparkKey', true);
+          Save.key(true);
           Toast.show({ kicker: L('Item acquired', 'Item obtido'), title: 'Spark Key', text: L('A locked choice just opened in the dialogue at the top of the page.', 'Uma opção trancada acabou de abrir no diálogo do topo da página.'), icon: ICON.key });
         }
       }
@@ -5107,6 +5145,17 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     });
     if (dbgBtn) dbgBtn.addEventListener('click', () => { debug = !debug; dbgBtn.setAttribute('aria-pressed', String(debug)); if (!running) render(); });
     Bus.on('var', ({ name, value }) => { if (name === 'HasSparkKey') { collected = value; if (value) keyItem = null; paintSignal(); } });
+    Bus.on('reset', () => {
+      travelled = 0;
+      steps = 0;
+      keyItem = null;
+      collected = false;
+      uiT = 0;
+      if (out.dist) out.dist.textContent = num('0.0') + ' m';
+      if (out.steps) out.steps.textContent = '0';
+      paintSignal();
+      if (!running) render();
+    });
     new IntersectionObserver(es => setRun(es[0].isIntersecting), { threshold: 0 }).observe(stage);
     new ResizeObserver(size).observe(stage);
     size();
@@ -5127,6 +5176,8 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       if (value && btn && !reduced) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
     });
     Bus.on('ach', sync);
+    const rst = $('#wReset');
+    if (rst) rst.addEventListener('click', resetGame);
     if (btn) btn.addEventListener('click', () => {
       if (!hero) return;
       if (hero.node !== 'greet' || !$('.choice.unlocked', hero.box)) hero.restart(true);
@@ -5166,6 +5217,16 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
   })();
 
   let forgeApi = null;
+  let heroApi = null;
+
+  function resetGame() {
+    Save.clear();
+    State.set('HasSparkKey', false);
+    Ach.reset();
+    Bus.emit('reset');
+    if (heroApi) heroApi.restart(true);
+    Toast.show({ kicker: L('Game reset', 'Jogo reiniciado'), title: L('Everything is locked again', 'Tudo trancado de novo'), text: L('The Spark Key is back out there and the achievements start from zero.', 'A Spark Key voltou lá para fora e as conquistas começam do zero.'), icon: ICON.lock.replace('width="12" height="12"', 'width="22" height="22"') });
+  }
 
   const Console = (() => {
     const el = $('#console'), out = $('#conOut'), input = $('#conIn'), sug = $('#conSug');
@@ -5208,6 +5269,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
         d: L('Grant yourself the Spark Key', 'Dá a Spark Key para você'), f: () => {
           if (State.vars.HasSparkKey) { print(L('You already carry the Spark Key.', 'Você já está com a Spark Key.'), 'dim'); return; }
           State.set('HasSparkKey', true);
+          Save.key(true);
           print(L('Spark Key added to inventory. A locked dialogue choice is now open.', 'Spark Key adicionada ao inventário. Uma opção trancada do diálogo agora está aberta.'), 'okc');
           Toast.show({ kicker: L('Item acquired', 'Item obtido'), title: 'Spark Key', text: L('Cheater. It works anyway: the locked choice is open.', 'Trapaça. Mas funciona: a opção trancada está aberta.'), icon: ICON.key });
         }
@@ -5215,6 +5277,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       spark: { d: L('Splash the molten logo', 'Espirra o logo derretido'), f: () => { go('top'); setTimeout(() => forgeApi && forgeApi.ignite(), reduced ? 0 : 500); print('Splash.', 'okc'); } },
       achievements: { d: L('List achievements', 'Lista as conquistas'), f: () => print(Ach.list().map(a => `  [${a.got ? 'x' : ' '}] ${a.title} · ${a.got ? a.desc : a.hint}`).join('\n'), 'dim') },
       'reset achievements': { d: L('Lock every achievement again', 'Tranca todas as conquistas de novo'), f: () => { Ach.reset(); print(L('Achievements locked again.', 'Conquistas trancadas de novo.'), 'okc'); } },
+      'reset game': { d: L('Lock the Spark Key and every achievement again', 'Tranca de novo a Spark Key e todas as conquistas'), f: () => { resetGame(); print(L('Game reset. The Spark Key is back out there.', 'Jogo reiniciado. A Spark Key voltou lá para fora.'), 'okc'); } },
       plugins: { d: L('List the four plugins', 'Lista os quatro plugins'), f: () => print(L('  questryn   node-based dialogue system        coming soon on Fab\n  pathryn    AI navigation                      in development\n  nectryn    matchmaking, lobbies and hosting   in development\n  jumpryn    pathfinding for 2D platformer AI   in development\n  Type open <plugin> to visit its page.', '  questryn   sistema de diálogo em grafo            em breve na Fab\n  pathryn    navegação de IA                        em desenvolvimento\n  nectryn    matchmaking, lobbies e hospedagem      em desenvolvimento\n  jumpryn    pathfinding para IA de plataforma 2D   em desenvolvimento\n  Digite open <plugin> para abrir a página dele.'), 'dim') },
       contact: { d: L('Jump to the contact form', 'Vai para o formulário de contato'), f: () => { close(); go('contact'); } },
       hire: { d: L('Same as contact', 'O mesmo que contact'), f: () => { close(); go('contact'); } },
@@ -5404,6 +5467,7 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     const wire = ExecWire();
     NavSpy();
     const hero = HeroDialogue();
+    heroApi = hero;
     QuestrynEditor();
     NetLab();
     Walker();
@@ -5413,6 +5477,12 @@ window.JN_PAGE="jumpryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
     const relayout = () => { if (forgeApi) forgeApi.relayout(); if (wire) wire.rebuild(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     addEventListener('load', relayout);
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      const s = Save.load();
+      Ach.merge(s.ach);
+      if (s.key) State.set('HasSparkKey', true);
+    });
     motion.addEventListener && motion.addEventListener('change', e => { reduced = e.matches; });
   }
 
