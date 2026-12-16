@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="https://jnsoftworks.com/assets/favicon.png">
+<link rel="icon" type="image/png" href="https://jnsoftworks.com/assets/brinkfall-favicon.png">
 <link rel="canonical" href="https://brinkfall.jnsoftworks.com/">
 <link rel="alternate" hreflang="en" href="https://brinkfall.jnsoftworks.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://brinkfall.jnsoftworks.com/pt/">
 <link rel="alternate" hreflang="x-default" href="https://brinkfall.jnsoftworks.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://jnsoftworks.com/assets/og-brinkfall.png">
 <meta property="og:site_name" content="Brinkfall">
 <meta property="og:url" content="https://brinkfall.jnsoftworks.com/">
 <meta property="og:title" content="Brinkfall">
@@ -30,7 +31,8 @@ a:hover { color: var(--ink); }
 .top { background: var(--panel); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .top .w { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-block: 14px; }
 .game { margin-right: auto; font-family: "Tektur", "Bahnschrift", sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: .05em; color: var(--ink); text-decoration: none; }
-.game::after { content: ""; display: block; height: 3px; width: 34px; margin-top: 2px; background: var(--ember); border-radius: 2px; }
+.game img { display: block; height: 46px; width: auto; }
+.hero-logo { display: block; width: min(300px, 70%); height: auto; margin: 0 auto 18px; }
 .top nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .96rem; }
 .top nav a { color: var(--soft); text-decoration: none; padding-block: 6px; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
@@ -62,8 +64,9 @@ footer a { color: var(--soft); }
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><a class="game" href="https://brinkfall.jnsoftworks.com/">Brinkfall</a><nav><a href="https://brinkfall.jnsoftworks.com/privacy/">Privacy</a><a href="https://brinkfall.jnsoftworks.com/terms/">Terms</a><a href="https://brinkfall.jnsoftworks.com/delete-account/">Delete account</a></nav><a class="lang" href="https://brinkfall.jnsoftworks.com/pt/" lang="pt-BR" hreflang="pt-BR">Português</a></div></header>
+<header class="top"><div class="w"><a class="game" href="https://brinkfall.jnsoftworks.com/"><img src="https://jnsoftworks.com/assets/brinkfall-logo.png" alt="Brinkfall" width="480" height="414"></a><nav><a href="https://brinkfall.jnsoftworks.com/privacy/">Privacy</a><a href="https://brinkfall.jnsoftworks.com/terms/">Terms</a><a href="https://brinkfall.jnsoftworks.com/delete-account/">Delete account</a></nav><a class="lang" href="https://brinkfall.jnsoftworks.com/pt/" lang="pt-BR" hreflang="pt-BR">Português</a></div></header>
 <main><div class="w">
+<img class="hero-logo" src="https://jnsoftworks.com/assets/brinkfall-logo.png" alt="Brinkfall" width="480" height="414">
 <h1>Brinkfall</h1>
 <p class="lead">Brinkfall is a game for Android made by JN Softworks, a software studio from Curitiba, Brazil.</p>
 <p>This site holds the documents that go with the game: what happens to your data, the rules for playing, and how to have your account and data deleted.</p>
