@@ -73,6 +73,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jnsoftworks.com/resume/"/>
   </url>
   <url>
+    <loc>https://jnsoftworks.com/links/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jnsoftworks.com/links/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jnsoftworks.com/links/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jnsoftworks.com/links/"/>
+  </url>
+  <url>
+    <loc>https://jnsoftworks.com/links/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jnsoftworks.com/links/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jnsoftworks.com/links/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jnsoftworks.com/links/"/>
+  </url>
+  <url>
     <loc>https://jnsoftworks.com/supern/</loc>
   </url>
   <url>
