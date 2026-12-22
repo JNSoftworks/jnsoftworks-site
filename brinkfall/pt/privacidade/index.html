@@ -67,21 +67,21 @@ footer a { color: var(--soft); }
 <header class="top"><div class="w"><a class="game" href="https://brinkfall.jnsoftworks.com/pt/"><img src="https://jnsoftworks.com/assets/brinkfall-logo.png" alt="Brinkfall" width="480" height="270"></a><nav><a href="https://brinkfall.jnsoftworks.com/pt/privacidade/" aria-current="page">Privacidade</a><a href="https://brinkfall.jnsoftworks.com/pt/termos/">Termos</a><a href="https://brinkfall.jnsoftworks.com/pt/apagar-conta/">Apagar conta</a></nav><a class="lang" href="https://brinkfall.jnsoftworks.com/privacy/" lang="en" hreflang="en">English</a></div></header>
 <main><div class="w">
 <h1>Política de Privacidade do Brinkfall</h1>
-<p class="updated">Última atualização: 15 de dezembro de 2026</p>
+<p class="updated">Última atualização: 22 de dezembro de 2026</p>
 <p class="lead">Esta política explica quais dados o jogo Brinkfall usa, para quê, quem recebe, por quanto tempo ficam guardados e como pedir que sejam apagados.</p>
 
 <h2>1. Quem somos</h2>
 <p>O Brinkfall (pacote Android <strong>com.jnsoftworks.brinkfall</strong>) é um jogo feito por JABER FELIPPE NETO SOFTWORKS LTDA, marca JN Softworks, com sede em Curitiba, Paraná, Brasil. Somos os controladores dos dados pessoais descritos aqui, ou seja, somos nós que decidimos como eles são usados.</p>
 <p>Contato sobre privacidade: <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a>. Este também é o nosso canal para qualquer pedido sobre seus dados pela Lei Geral de Proteção de Dados (LGPD). Site do estúdio: <a href="https://jnsoftworks.com/pt/">jnsoftworks.com</a>.</p>
-<p>O Brinkfall ainda está em teste, antes do lançamento. Esta política descreve o que o jogo faz hoje e o que ele faz quando a sua versão oferece o login com Google.</p>
+<p>O Brinkfall ainda está em teste, antes do lançamento. Esta política descreve o que o jogo faz hoje e o que ele faz quando a sua versão oferece o login com Google, com as estatísticas e o ranking.</p>
 
 <h2>2. Em resumo</h2>
 <ul>
 <li>Dá para jogar tudo como visitante. Entrar com a conta Google é opcional.</li>
-<li>Sem anúncios. Sem ID de publicidade. Sem estatísticas de uso (analytics). Sem relatório de falhas enviado a nós ou a ninguém.</li>
+<li>Sem anúncios. Sem ID de publicidade. Sem análise de uso (analytics). Sem relatório de falhas enviado a nós ou a ninguém. As únicas estatísticas são os resultados do jogo descritos na parte 3.</li>
 <li>O jogo não usa microfone, câmera, localização do aparelho, contatos nem arquivos.</li>
-<li>Não há chat de texto, chat de voz, lista de amigos nem ranking público.</li>
-<li>O jogo não lê o seu e-mail nem a sua foto do Google. O seu nome do Google serve só para sugerir um apelido e não é guardado.</li>
+<li>Não há chat de texto, chat de voz nem lista de amigos. Há um <strong>ranking público</strong> de jogadores logados: ele mostra só o apelido que você escolheu, os seus pontos, vitórias e partidas da temporada. Visitantes não aparecem nele e não mandam nada para ele.</li>
+<li>O jogo não lê o seu e-mail nem a sua foto do Google. O seu nome do Google serve só para sugerir um apelido, não é guardado e nunca aparece no ranking.</li>
 <li>Não vendemos seus dados e não os usamos para publicidade nem para traçar perfil.</li>
 </ul>
 
@@ -141,15 +141,29 @@ footer a { color: var(--soft); }
 <td>Até você apagar a conta. Conta sem uso por 24 meses é apagada. Cópias de segurança somem em até 30 dias</td>
 </tr>
 <tr>
-<td>Estatísticas e histórico: pontos por modo, partidas jogadas, vitórias e, para cada partida, o modo, a sua colocação, a duração, o número de jogadores humanos, o id de jogador dos outros jogadores logados naquela partida e um id da partida</td>
-<td>Depois de cada partida online, só enquanto você estiver logado com a conta Google</td>
-<td>Para mostrar o seu progresso na tela Progresso</td>
+<td>Perfil do jogador no servidor de estatísticas: o seu id de jogador (16 caracteres aleatórios), o seu apelido (o que você escolheu, nunca o nome do Google), quando a conta foi criada e usada pela última vez, e as suas estatísticas por modo (pontos, partidas, vitórias, derrotas)</td>
+<td>Quando você está logado com a conta Google e joga uma partida ranqueada</td>
+<td>Para mostrar o seu progresso na tela Progresso e manter o ranking</td>
 <td>Nós; fica no nosso servidor de estatísticas, que roda na Cloudflare. A tela Progresso mostra só os seus próprios dados</td>
 <td>O mesmo prazo da conta</td>
 </tr>
+<tr>
+<td>Ficha da partida ranqueada: um id da partida, o modo, a versão do jogo, a duração, o número de jogadores humanos, a colocação de cada jogador (pelo id de jogador) e os pontos calculados para cada um</td>
+<td>Depois de cada partida <strong>ranqueada</strong> (só com humanos), só para quem está logado com a conta Google. Partidas normais e contra bots não mandam resultado</td>
+<td>Para calcular os pontos e manter o ranking e o seu histórico de partidas</td>
+<td>Nós; fica no nosso servidor de estatísticas, que roda na Cloudflare</td>
+<td>O mesmo prazo da conta</td>
+</tr>
+<tr>
+<td>Ranking da temporada: o seu apelido, pontos, vitórias e partidas na temporada atual. <strong>Esse ranking é público</strong>: qualquer pessoa pode ler, dentro do jogo ou pela internet, sem entrar com conta</td>
+<td>Sempre que você joga partidas ranqueadas logado com a conta Google</td>
+<td>Para mostrar o ranking da temporada</td>
+<td>Quem abrir o ranking; fica no nosso servidor de estatísticas, que roda na Cloudflare</td>
+<td>Cada temporada começa linhas novas. As linhas de temporadas passadas ficam guardadas, sem data para acabar, e uma temporada passada ainda pode ser lida no ranking público, até a conta ser apagada</td>
+</tr>
 </tbody>
 </table></div>
-<p>Apelidos e nomes de partida são texto livre que você digita. Outros jogadores veem esses textos, então não coloque informação pessoal neles.</p>
+<p>Apelidos e nomes de partida são texto livre que você digita. Outros jogadores veem esses textos, e o seu apelido aparece no ranking público, então não coloque informação pessoal neles.</p>
 <p>Ao hospedar uma partida, o seu IP fica visível para quem olha a lista de partidas e para quem entra. Só hospede se estiver tranquilo com isso.</p>
 <p>O jogo também pode baixar imagens de um endereço indicado pela nossa tabela de partidas. Hoje a tabela não indica nenhum. Se indicar, o servidor dessas imagens vai ver o seu IP, como acontece com qualquer site.</p>
 
@@ -173,7 +187,7 @@ footer a { color: var(--soft); }
 
 <h2>6. Para que usamos os dados e com qual base legal</h2>
 <ul>
-<li><strong>Para prestar o serviço que você pediu</strong>: reconhecer você como jogador, listar partidas, ordenar por proximidade, conectar jogadores e, se você entrar com a conta, guardar a conta e o progresso. Base legal na LGPD: execução do serviço (o contrato) que você pediu.</li>
+<li><strong>Para prestar o serviço que você pediu</strong>: reconhecer você como jogador, listar partidas, ordenar por proximidade, conectar jogadores e, se você entrar com a conta, guardar a conta e o progresso, calcular pontos e mostrar o ranking público. Base legal na LGPD: execução do serviço (o contrato) que você pediu.</li>
 <li><strong>Segurança e prevenção de abuso</strong>: limites de pedidos por IP. Base legal: nosso legítimo interesse em manter o serviço seguro e funcionando para todos.</li>
 </ul>
 <p>A conta não depende de consentimento: ela existe porque você nos pediu para guardar o seu progresso. Você pode apagá-la quando quiser.</p>
@@ -192,13 +206,14 @@ footer a { color: var(--soft); }
 <li>Ficha de uma partida hospedada: 45 segundos depois do último sinal; limpeza de segurança em 10 minutos.</li>
 <li>Contadores de pedidos por IP: cerca de 1 hora.</li>
 <li>Jogador visitante (id aleatório e apelido): até você pedir para apagar.</li>
-<li>Conta, estatísticas e histórico: até você apagar a conta. Conta sem uso por 24 meses é apagada. Depois de apagada, as cópias de segurança somem em até 30 dias. O id de jogador de uma conta apagada pode continuar no histórico de quem jogou com ela, como um número solto, sem apelido e sem ligação com a pessoa.</li>
+<li>Conta, estatísticas, fichas de partidas ranqueadas e linhas do ranking: até você apagar a conta. Conta sem uso por 24 meses é apagada. Depois de apagada, as cópias de segurança somem em até 30 dias. Nas partidas ranqueadas já jogadas, o seu id de jogador fica em branco: o histórico dos outros jogadores continua, mas não diz mais quem saiu.</li>
+<li>Ranking: cada temporada nova começa linhas novas, e as linhas das temporadas passadas continuam guardadas, sem data para acabar, até a conta ser apagada. Apagar a conta remove as suas linhas de todas as temporadas.</li>
 <li>Registros técnicos da Cloudflare: pela política da própria Cloudflare.</li>
 </ul>
 
 <h2>9. Como apagar seus dados</h2>
 <ul>
-<li>Quem entrou com a conta Google, no jogo: <strong>Menu &gt; Conta &gt; Zona de perigo &gt; Apagar conta</strong>. O jogo abre o navegador para você confirmar a sua conta Google.</li>
+<li>Quem entrou com a conta Google, no jogo: <strong>Menu &gt; Conta &gt; Zona de perigo &gt; Apagar conta</strong>. O jogo abre o navegador para você confirmar a sua conta Google. O jogo apaga primeiro as suas estatísticas e depois a conta. Isso remove o seu jogador, as suas estatísticas e as suas linhas do ranking de todas as temporadas.</li>
 <li>Pela internet, mesmo sem o jogo instalado, para contas e para visitantes: <a href="https://brinkfall.jnsoftworks.com/pt/apagar-conta/">Apagar sua conta e seus dados</a>.</li>
 <li>Visitantes: mande um e-mail para <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> com o seu apelido para apagarmos o seu jogador visitante do nosso servidor, e desinstale o jogo ou limpe os dados do app para apagar o que está no aparelho. As fichas de partida somem sozinhas.</li>
 </ul>
@@ -223,7 +238,7 @@ footer a { color: var(--soft); }
 <p>O Brinkfall não é dirigido a menores de 13 anos, e não coletamos dados de crianças de propósito. Se você é pai, mãe ou responsável e acha que uma criança com menos de 13 anos usou o jogo online, escreva para <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> com o apelido e apagaremos o que houver. Você também pode desinstalar o jogo ou limpar os dados dele no aparelho.</p>
 
 <h2>12. Segurança</h2>
-<p>O jogo fala com os nossos servidores (servidor de contas, tabela de partidas e servidor de estatísticas) por HTTPS, que é criptografado. Durante a partida, os aparelhos falam direto entre si por UDP. Esse tráfego leva só o estado do jogo e nem sempre é criptografado.</p>
+<p>O jogo fala com os nossos servidores (servidor de contas, tabela de partidas e servidor de estatísticas) por HTTPS, que é criptografado. O token de login nunca é guardado pelo servidor de estatísticas nem escrito nos registros dele. O servidor de estatísticas não guarda o seu IP; a tabela de partidas guarda, só pelos prazos curtos da parte 3. A Cloudflare, que hospeda os nossos servidores, pode manter os registros técnicos normais dela. Durante a partida, os aparelhos falam direto entre si por UDP. Esse tráfego leva só o estado do jogo e nem sempre é criptografado.</p>
 
 <h2>13. Mudanças nesta política</h2>
 <p>Podemos atualizar esta política. A data no topo mostra a versão em vigor. Mudanças importantes serão avisadas neste site e na página do jogo na loja.</p>

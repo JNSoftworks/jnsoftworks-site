@@ -67,21 +67,21 @@ footer a { color: var(--soft); }
 <header class="top"><div class="w"><a class="game" href="https://brinkfall.jnsoftworks.com/"><img src="https://jnsoftworks.com/assets/brinkfall-logo.png" alt="Brinkfall" width="480" height="270"></a><nav><a href="https://brinkfall.jnsoftworks.com/privacy/" aria-current="page">Privacy</a><a href="https://brinkfall.jnsoftworks.com/terms/">Terms</a><a href="https://brinkfall.jnsoftworks.com/delete-account/">Delete account</a></nav><a class="lang" href="https://brinkfall.jnsoftworks.com/pt/privacidade/" lang="pt-BR" hreflang="pt-BR">Português</a></div></header>
 <main><div class="w">
 <h1>Brinkfall Privacy Policy</h1>
-<p class="updated">Last updated: 15 December 2026</p>
+<p class="updated">Last updated: 22 December 2026</p>
 <p class="lead">This policy explains what data the game Brinkfall uses, why, who receives it, how long it is kept, and how you can have it deleted.</p>
 
 <h2>1. Who we are</h2>
 <p>Brinkfall (Android package <strong>com.jnsoftworks.brinkfall</strong>) is a game made by JABER FELIPPE NETO SOFTWORKS LTDA, under the brand JN Softworks, based in Curitiba, Paraná, Brazil. We are the controller of the personal data described here, which means we decide how it is used.</p>
 <p>Privacy contact: <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a>. This is also our channel for any request about your data under Brazil's data protection law (LGPD). Studio site: <a href="https://jnsoftworks.com/">jnsoftworks.com</a>.</p>
-<p>Brinkfall is still being tested before launch. This policy describes what the game does today and what it does when your version offers sign-in with Google.</p>
+<p>Brinkfall is still being tested before launch. This policy describes what the game does today and what it does when your version offers sign-in with Google, with statistics and the ranking.</p>
 
 <h2>2. In short</h2>
 <ul>
 <li>You can play everything as a guest. Signing in with Google is optional.</li>
-<li>No ads. No advertising ID. No analytics. No crash reports sent to us or to anyone else.</li>
+<li>No ads. No advertising ID. No usage analytics. No crash reports sent to us or to anyone else. The only statistics are the game results described in section 3.</li>
 <li>The game does not use your microphone, camera, device location, contacts or files.</li>
-<li>There is no text chat, no voice chat, no friend list and no public ranking.</li>
-<li>The game does not read your Google e-mail address or photo. Your Google name is only used to suggest a nickname and is not stored.</li>
+<li>There is no text chat, no voice chat and no friend list. There is a <strong>public ranking</strong> of signed-in players: it shows only the nickname you chose, your points, wins and matches in the season. Guests do not appear in it and send nothing to it.</li>
+<li>The game does not read your Google e-mail address or photo. Your Google name is only used to suggest a nickname and is not stored, and it never appears in the ranking.</li>
 <li>We do not sell your data and do not use it for advertising or profiling.</li>
 </ul>
 
@@ -141,15 +141,29 @@ footer a { color: var(--soft); }
 <td>Until you delete the account. An account unused for 24 months is deleted. Backups disappear within 30 days</td>
 </tr>
 <tr>
-<td>Statistics and match history: points per mode, matches played, wins, and, for each match, the mode, your placement, the duration, the number of human players, the player ids of the other signed-in players in that match, and a match id</td>
-<td>After each online match, only while you are signed in with Google</td>
-<td>To show your progress on the Progress screen</td>
+<td>Player profile on the statistics server: your player id (16 random characters), your nickname (the one you chose, never your Google name), when the account was created and last used, and your statistics per mode (points, matches, wins, losses)</td>
+<td>When you are signed in with Google and play a ranked match</td>
+<td>To show your progress on the Progress screen and to keep the ranking</td>
 <td>Us; stored on our statistics server, run on Cloudflare. The Progress screen shows only your own data</td>
 <td>Same as the account</td>
 </tr>
+<tr>
+<td>Ranked match record: a match id, the mode, the game version, the duration, the number of human players, the placement of each player (by player id) and the points calculated for each</td>
+<td>After each <strong>ranked</strong> match (only human players), only for players signed in with Google. Normal matches and matches against bots send no result</td>
+<td>To calculate points and keep the ranking and your match history</td>
+<td>Us; stored on our statistics server, run on Cloudflare</td>
+<td>Same as the account</td>
+</tr>
+<tr>
+<td>Season ranking: your nickname, points, wins and matches in the current season. <strong>This ranking is public</strong>: anyone can read it, inside the game or on the internet, without signing in</td>
+<td>Whenever you play ranked matches while signed in with Google</td>
+<td>To show the ranking of the season</td>
+<td>Anyone who opens the ranking; stored on our statistics server, run on Cloudflare</td>
+<td>Each season starts new rows. Rows of past seasons are kept, with no end date, and a past season can still be read in the public ranking, until the account is deleted</td>
+</tr>
 </tbody>
 </table></div>
-<p>Nicknames and match names are free text that you type. Other players see them, so do not put personal information in them.</p>
+<p>Nicknames and match names are free text that you type. Other players see them, and your nickname is shown in the public ranking, so do not put personal information in them.</p>
 <p>Hosting a match makes your IP address visible to players who look at the match list and to those who join. Only host if you are comfortable with that.</p>
 <p>The game can also download images from an address given by our match table. Today the table does not give any. If it does, the server holding those images will see your IP address, as any website does.</p>
 
@@ -173,7 +187,7 @@ footer a { color: var(--soft); }
 
 <h2>6. Why we use data and on what legal basis</h2>
 <ul>
-<li><strong>To provide the service you asked for</strong>: recognise you as a player, list matches, sort them by distance, connect players, and keep your account and progress if you sign in. Legal basis under the LGPD: performing the service (the contract) you asked for.</li>
+<li><strong>To provide the service you asked for</strong>: recognise you as a player, list matches, sort them by distance, connect players, and, if you sign in, keep your account and progress, calculate points and show the public ranking. Legal basis under the LGPD: performing the service (the contract) you asked for.</li>
 <li><strong>Security and abuse prevention</strong>: request limits per IP address. Legal basis: our legitimate interest in keeping the service safe and available for everyone.</li>
 </ul>
 <p>The account is not based on consent: it exists because you asked us to keep your progress. You can delete it at any time.</p>
@@ -192,13 +206,14 @@ footer a { color: var(--soft); }
 <li>Match record of a hosted match: 45 seconds after the last signal; safety cleanup after 10 minutes.</li>
 <li>Request counters per IP address: about 1 hour.</li>
 <li>Guest player (random id and nickname): until you ask us to delete it.</li>
-<li>Account, statistics and match history: until you delete the account. An account unused for 24 months is deleted. After deletion, backups disappear within 30 days. The player id of a deleted account may remain in the match history of people who played with it, as a loose number with no nickname and no link to the person.</li>
+<li>Account, statistics, ranked match records and ranking rows: until you delete the account. An account unused for 24 months is deleted. After deletion, backups disappear within 30 days. In ranked matches already played, your player id is blanked: the other players' history stays, but it no longer says who left.</li>
+<li>Ranking: a new season starts new rows, and the rows of past seasons stay stored, without an end date, until the account is deleted. Deleting the account removes your rows from every season.</li>
 <li>Cloudflare's technical logs: under Cloudflare's own policy.</li>
 </ul>
 
 <h2>9. How to delete your data</h2>
 <ul>
-<li>Signed in with Google, in the game: <strong>Menu &gt; Account &gt; Danger zone &gt; Delete account</strong>. The game opens the browser so you can confirm your Google account.</li>
+<li>Signed in with Google, in the game: <strong>Menu &gt; Account &gt; Danger zone &gt; Delete account</strong>. The game opens the browser so you can confirm your Google account. The game deletes your statistics first and then the account. This removes your player, your statistics and your ranking rows from every season.</li>
 <li>On the web, even without the game installed, for accounts and for guests: <a href="https://brinkfall.jnsoftworks.com/delete-account/">Delete your account and data</a>.</li>
 <li>Guests: e-mail <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> with your nickname to delete your guest player from our server, and uninstall the game or clear the app's data to delete what is on the device. Match records expire by themselves.</li>
 </ul>
@@ -223,7 +238,7 @@ footer a { color: var(--soft); }
 <p>Brinkfall is not directed to children under 13, and we do not knowingly collect data from them. If you are a parent or guardian and believe a child under 13 used the game online, write to <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> with the nickname and we will delete what we have. You can also uninstall the game or clear its data on the device.</p>
 
 <h2>12. Security</h2>
-<p>The game talks to our servers (account server, match table and statistics server) over HTTPS, which is encrypted. During a match, the devices talk to each other directly over UDP. That traffic carries only the state of the game, and it is not always encrypted.</p>
+<p>The game talks to our servers (account server, match table and statistics server) over HTTPS, which is encrypted. The sign-in token is never stored by the statistics server and never written to its logs. The statistics server does not store your IP address; the match table does, only for the short periods shown in section 3. Cloudflare, which hosts our servers, may keep its normal technical logs. During a match, the devices talk to each other directly over UDP. That traffic carries only the state of the game, and it is not always encrypted.</p>
 
 <h2>13. Changes to this policy</h2>
 <p>We may update this policy. The date at the top shows the version in force. We will announce important changes on this site and on the game's store page.</p>
