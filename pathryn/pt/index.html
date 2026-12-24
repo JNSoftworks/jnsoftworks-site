@@ -2529,7 +2529,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
     </div>
     <div class="foot-base">
       <span>© 2026 JN Softworks · Building Ideas · Curitiba, Brasil</span>
-      <span class="foot-hint">Aperte a tecla à esquerda do <kbd>1</kbd> para abrir o console · <a href="#top">Respawn ↑</a></span>
+      <span class="foot-hint">Aperte a tecla à esquerda do <kbd>1</kbd> para abrir o console · <a href="#top">Respawn no topo ↑</a></span>
     </div>
   </div>
 </footer>
@@ -2737,7 +2737,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       panel.innerHTML = `<h4><span>${L('Achievements', 'Conquistas')}</span><span>${got.size}/${ACH.length}</span></h4>` + ACH.map(a => {
         const g = got.has(a.id);
         return `<div class="trophy-item${g ? ' got' : ''}"><i class="ti"></i><b>${esc(a.title)}</b><span>${esc(g ? a.desc : a.hint)}</span></div>`;
-      }).join('') + `<p class="cap" style="margin:4px 0 0">${L('Your progress stays saved in this browser. To start over, use Reset game next to the robot in Games.', 'O progresso fica guardado neste navegador. Para recomeçar, use Reiniciar jogo, ao lado do robô, em Jogos.')}</p>`;
+      }).join('') + `<p class="cap" style="margin:4px 0 0">${L('Your progress is saved in this browser. To start over, use Reset game next to the robot in Games.', 'O progresso fica guardado neste navegador. Para recomeçar, use Reiniciar jogo, ao lado do robô, em Jogos.')}</p>`;
     }
     function calm() { if (btn) btn.classList.remove('hinting'); }
     function unlock(id) {
@@ -3576,7 +3576,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
         title: 'Plugins', sub: L('Products', 'Produtos'),
         lines: [
           L('Four of them: <c>Questryn</c> for dialogue, <c>Pathryn</c> for AI navigation, <c>Nectryn</c> for multiplayer and <c>Jumpryn</c> for platformer AI.', 'São quatro: <c>Questryn</c> para diálogo, <c>Pathryn</c> para navegação de IA, <c>Nectryn</c> para multiplayer e <c>Jumpryn</c> para IA de plataforma.'),
-          L('This very conversation is a Questryn graph. Want to see the four?', 'Esta conversa aqui é um grafo do Questryn. Quer ver os quatro?')
+          L('This very conversation is laid out like a Questryn graph. Want to see the four?', 'Esta conversa aqui segue o formato de um grafo do Questryn. Quer ver os quatro?')
         ],
         choices: [{ text: L('Show me the plugins', 'Quero ver os plugins'), act: 'plugins' }, { text: L('Back', 'Voltar'), to: 'greet' }]
       },
@@ -4133,7 +4133,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       el('line', { class: 'qg-rowline', x1: 9, x2: w - 9, y1: y + 1, y2: y + 1 }, g);
       y = startHead(g, w, y + 2, 'Description');
       el('rect', { class: 'qg-field', x: 9, y, width: w - 18, height: 13, rx: 1.8 }, g);
-      el('text', { class: 'qg-value', x: w / 2, y: y + 9.4, 'text-anchor': 'middle' }, g, L('Spark welcomes a visitor to the workshop.', 'O Spark recebe um visitante na oficina.'));
+      el('text', { class: 'qg-value', x: w / 2, y: y + 9.4, 'text-anchor': 'middle' }, g, L('Spark welcomes a visitor to the studio.', 'O Spark recebe um visitante no estúdio.'));
       y += 20;
       el('rect', { class: 'qg-box', x: 6, y, width: w - 12, height: 38 }, g);
       el('text', { class: 'qg-start', x: w / 2, y: y + 16, 'text-anchor': 'middle' }, g, 'Start');
@@ -4469,14 +4469,14 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
         d: { 'seg-hu': 'M215 190 C215 126 300 84 362 84', 'seg-pu': 'M605 190 C605 126 520 84 458 84', laneRelay: 'M215 190 C215 126 300 84 362 84 H458 C520 84 605 126 605 190', 'seg-hl': 'M104 210 H176', 'seg-lane': 'M254 210 H566', laneDirect: 'M254 210 H566', 'seg-pl': 'M644 210 H716' },
         at: { netCloud: [410, 84], netHost: [70, 210], r1: [215, 210], r2: [605, 210], netPlayer: [750, 210], lobby: [70, 138] },
         inet: [410, 200, 'middle'],
-        label: L("Network diagram: the host's PC and router on the left, the server table on Cloudflare at the top, the player's router and PC on the right.", 'Diagrama de rede: o PC e o roteador do host à esquerda, a tabela de servidores na Cloudflare no alto, o roteador e o PC do jogador à direita.')
+        label: L("Network diagram: the host's PC and router on the left, the backend on Cloudflare at the top, the player's router and PC on the right.", 'Diagrama de rede: o PC e o roteador do host à esquerda, o backend na Cloudflare no alto, o roteador e o PC do jogador à direita.')
       },
       tall: {
         vb: '0 0 340 480',
         d: { 'seg-hu': 'M68 158 C68 205 150 229 212 229', 'seg-pu': 'M68 332 C68 285 150 253 208 253', laneRelay: 'M68 158 C68 205 150 229 212 229 L208 253 C150 253 68 285 68 332', 'seg-hl': 'M56 72 V122', 'seg-lane': 'M44 158 V332', laneDirect: 'M44 158 V332', 'seg-pl': 'M56 368 V414' },
         at: { netCloud: [258, 245], netHost: [56, 46], r1: [56, 140], r2: [56, 350], netPlayer: [56, 440], lobby: [280, 94] },
         inet: [54, 249, 'start'],
-        label: L("Network diagram: the host's PC and router at the top, the player's router and PC at the bottom, the server table on Cloudflare to the side.", 'Diagrama de rede: o PC e o roteador do host no alto, o roteador e o PC do jogador embaixo, a tabela de servidores na Cloudflare ao lado.')
+        label: L("Network diagram: the host's PC and router at the top, the player's router and PC at the bottom, the backend on Cloudflare to the side.", 'Diagrama de rede: o PC e o roteador do host no alto, o roteador e o PC do jogador embaixo, o backend na Cloudflare ao lado.')
       }
     };
     let layout = '';
@@ -4593,7 +4593,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       }
     }
     function intro() {
-      line(L('Table', 'Tabela'), L('Host registered · <b>Friday Night Raid</b> · 1/4 players', 'Host registrado · <b>Friday Night Raid</b> · 1/4 jogadores'));
+      line('Backend', L('Host registered · <b>Friday Night Raid</b> · 1/4 players', 'Host registrado · <b>Friday Night Raid</b> · 1/4 jogadores'));
       line('STUN', L('Host port 7777 shows up on the internet as <span class="hot">6497</span>', 'A porta 7777 do host aparece na internet como <span class="hot">6497</span>'));
       const kind = { upnp: L('opens ports by itself (UPnP)', 'abre portas sozinho (UPnP)'), nat: L('typical home router', 'roteador doméstico comum'), strict: L('strict router', 'roteador restrito') }[router];
       line('Lab', `${L('Host router', 'Roteador do host')}: <b>${kind}</b> · ${L('Relay fallback', 'Relay de reserva')}: <b>${relayIn.checked ? L('on', 'ligado') : L('off', 'desligado')}</b>`);
@@ -4609,11 +4609,11 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       let fired = 0;
       const count = n => { fired += n; setStats({ tries: String(fired) }); };
       try {
-        line(L('Player', 'Jogador'), L('Asking the table for matches…', 'Pedindo as partidas à tabela…'));
+        line(L('Player', 'Jogador'), L('Asking the backend for matches…', 'Pedindo as partidas ao backend…'));
         count(1);
         await packet('P>T', 'info', 520, id);
         await packet('T>P', 'info', 520, id);
-        line(L('Table', 'Tabela'), L('1 match · <b>Friday Night Raid</b> · 1/4 players', '1 partida · <b>Friday Night Raid</b> · 1/4 jogadores'));
+        line('Backend', L('1 match · <b>Friday Night Raid</b> · 1/4 players', '1 partida · <b>Friday Night Raid</b> · 1/4 jogadores'));
         simT = 0;
         if (router === 'upnp') {
           clockRate = 0.1;
@@ -4630,7 +4630,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
         }
         clockRate = router === 'nat' ? 0.33 : 0.6;
         line(L('Race', 'Corrida'), L('Race clock starts: the direct path and the hole punch go at the same time', 'Começa a corrida: o caminho direto e o hole punch saem ao mesmo tempo'));
-        line('Punch', L('Meeting room on the table: each side learns the other\'s public address', 'Sala de encontro na tabela: cada lado descobre o endereço público do outro'));
+        line('Punch', L('Rendezvous on the backend: each side learns the other\'s public address', 'Sala de encontro no backend: cada lado descobre o endereço público do outro'));
         count(3);
         const direct = packet('P>R1', 'data', 600, id).then(() => { flashRouter('r1', 'hit'); const hit = segs['seg-lane'].p.getPointAtLength(0); burst(hit.x, hit.y, colors.bad); });
         await Promise.all([packet('H>T', 'info', 600, id), packet('P>T', 'info', 600, id)]);
@@ -4651,7 +4651,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
           simT = 0.62;
           clockRate = 0;
           $('#laneDirect', root).classList.add('on');
-          line('Punch', L('<span class="ok">The punch won the race in 0.62 s.</span> No relay needed.', '<span class="ok">O punch ganhou a corrida em 0,62 s.</span> Nem precisou do relay.'));
+          line('Punch', L('<span class="ok">The punch won the race: 0.62 s, rendezvous included.</span> No relay needed.', '<span class="ok">O punch ganhou a corrida: 0,62 s, contando a sala de encontro.</span> Nem precisou do relay.'));
           setStats({ path: 'NAT punch', clock: '0.62s' });
           done('punch');
           return;
@@ -5252,9 +5252,9 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       open: {
         d: L('open <section|plugin> · travel to a section or a plugin page', 'open <seção|plugin> · vai a uma seção ou à página de um plugin'), f: a => {
           const s = (a[0] || '').toLowerCase();
-          if (PAGES.includes(s) && URLS[s]) { print(L(`Travelling to ${s}…`, `Indo para ${s}…`), 'okc'); setTimeout(() => { location.href = URLS[s]; }, reduced ? 0 : 350); return; }
+          if (PAGES.includes(s) && URLS[s]) { print(L(`Traveling to ${s}…`, `Indo para ${s}…`), 'okc'); setTimeout(() => { location.href = URLS[s]; }, reduced ? 0 : 350); return; }
           if (!SECTIONS.includes(s)) { print(`${L('Sections', 'Seções')}: ${SECTIONS.join(', ')}. ${L('Plugin pages', 'Páginas de plugin')}: ${PAGES.join(', ')}`, 'dim'); return; }
-          print(L(`Travelling to ${s}…`, `Indo para ${s}…`), 'okc');
+          print(L(`Traveling to ${s}…`, `Indo para ${s}…`), 'okc');
           close();
           go(s);
         }
@@ -5263,7 +5263,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       'viewmode lit': { d: L('Back to the lit view', 'Volta à visão normal (lit)'), f: () => { document.body.classList.remove('wireframe'); print('Viewmode: lit', 'okc'); } },
       'give key': {
         d: L('Grant yourself the Spark Key', 'Dá a Spark Key para você'), f: () => {
-          if (State.vars.HasSparkKey) { print(L('You already carry the Spark Key.', 'Você já está com a Spark Key.'), 'dim'); return; }
+          if (State.vars.HasSparkKey) { print(L('You already have the Spark Key.', 'Você já está com a Spark Key.'), 'dim'); return; }
           State.set('HasSparkKey', true);
           Save.key(true);
           print(L('Spark Key added to inventory. A locked dialogue choice is now open.', 'Spark Key adicionada ao inventário. Uma opção trancada do diálogo agora está aberta.'), 'okc');
@@ -5278,7 +5278,7 @@ window.JN_PAGE="pathryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/", 
       contact: { d: L('Jump to the contact form', 'Vai para o formulário de contato'), f: () => { close(); go('contact'); } },
       hire: { d: L('Same as contact', 'O mesmo que contact'), f: () => { close(); go('contact'); } },
       clear: { d: L('Clear this console', 'Limpa este console'), f: () => { out.innerHTML = ''; } },
-      god: { d: '', f: () => print(L('God mode is disabled in shipping builds.', 'O god mode fica desligado em builds de shipping.'), 'err') },
+      god: { d: '', f: () => print(L('God mode is disabled in Shipping builds.', 'O god mode fica desligado em builds de shipping.'), 'err') },
       quit: { d: L('Close the console', 'Fecha o console'), f: () => { print(L('The studio stays open. Closing the console instead.', 'O estúdio continua aberto. Fechando só o console.'), 'dim'); setTimeout(close, reduced ? 0 : 450); } }
     };
     const names = Object.keys(cmds);
