@@ -4057,7 +4057,8 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
     const kids = ['plugins', 'games', 'studio', 'secret'];
     const acts = ['act-plugins', 'act-games', 'act-studio', 'act-console'];
     const TRIGGER = 'BP_Spark_Trigger_C';
-    const HINT = 'SubDialog variables: Text Speed. Each SubDialog can change them under its own Trigger Variables.';
+    const VARS = { 'Text Speed': 25, Data: null };
+    const HINT = 'SubDialog variables: Text Speed, Data. Each SubDialog can change them under its own Trigger Variables.';
     const SPEC = {
       start: { kind: 'start', w: 300, title: L('Spark Welcome', 'Boas-vindas do Spark') },
       greet: { kind: 'dialog', w: 480, title: L('Spark Greets the Visitor', 'Spark Recebe o Visitante'), tag: 'Greet', tile: 36 },
@@ -4065,10 +4066,10 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
       games: { kind: 'dialog', w: 260, title: L('About the Games', 'Sobre os Jogos'), tag: 'Games', tile: 30 },
       studio: { kind: 'dialog', w: 260, title: L('About the Studio', 'Sobre o Estúdio'), tag: 'Studio', tile: 30 },
       secret: { kind: 'dialog', w: 260, title: L('The Spark Key', 'A Spark Key'), tag: 'Secret', tile: 30 },
-      'act-plugins': { kind: 'logic', w: 260, title: L('Jump to Plugins', 'Ir para Plugins'), row: 'JumpPlugins' },
-      'act-games': { kind: 'logic', w: 260, title: L('Jump to Games', 'Ir para Jogos'), row: 'JumpGames' },
-      'act-studio': { kind: 'logic', w: 260, title: L('Jump to Studio', 'Ir para o Estúdio'), row: 'JumpStudio' },
-      'act-console': { kind: 'logic', w: 260, title: L('Open the Console', 'Abrir o Console'), row: 'OpenConsole' }
+      'act-plugins': { kind: 'logic', w: 260, title: L('Jump to Plugins', 'Ir para Plugins'), tile: 30, row: 'JumpPlugins' },
+      'act-games': { kind: 'logic', w: 260, title: L('Jump to Games', 'Ir para Jogos'), tile: 30, row: 'JumpGames' },
+      'act-studio': { kind: 'logic', w: 260, title: L('Jump to Studio', 'Ir para o Estúdio'), tile: 30, row: 'JumpStudio' },
+      'act-console': { kind: 'logic', w: 260, title: L('Open the Console', 'Abrir o Console'), tile: 30, row: 'OpenConsole' }
     };
     SPEC.greet.paths = SPARK.nodes.greet.choices.map(c => ({ text: c.text, cond: c.cond }));
     kids.forEach(id => { SPEC[id].paths = SPARK.nodes[id].choices.map(c => ({ text: c.text, back: c.to === 'greet' })); });
@@ -4134,18 +4135,15 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
       return field(g, x + 14, y, w - 14, 'Main Sound:', 'None');
     }
     function btn(g, cx, y, label, kind) {
-      const big = kind === 'big', tiny = kind === 'tiny', sound = kind === 'sound';
-      const size = big ? 9.4 : tiny ? 6.8 : 8.4, weight = sound ? 400 : 700, h = big ? 17 : tiny ? 11.5 : 14;
-      const plus = !sound, pr = big ? 3.3 : 2.5;
-      const w = tw(label, size, weight) + (plus ? pr * 2 + 14 : 16);
-      const b = el('g', { class: 'qg-btn' + (sound ? ' snd' : '') }, g);
+      const big = kind === 'big';
+      const size = big ? 9.4 : 6.8, h = big ? 17 : 11.5, pr = big ? 3.3 : 2.5;
+      const w = tw(label, size, 700) + pr * 2 + 14;
+      const b = el('g', { class: 'qg-btn' }, g);
       el('rect', { x: cx - w / 2, y, width: w, height: h, rx: big ? 3.5 : 2.6 }, b);
-      el('text', { x: cx - w / 2 + (plus ? 6 : 8), y: y + h / 2 + size * 0.36, 'font-size': size }, b, label);
-      if (plus) {
-        const px = cx + w / 2 - 6 - pr, py = y + h / 2;
-        el('circle', { class: 'qg-plus', cx: px, cy: py, r: pr }, b);
-        el('path', { class: 'qg-plus', d: `M${px - pr * 0.55} ${py}h${pr * 1.1}M${px} ${py - pr * 0.55}v${pr * 1.1}` }, b);
-      }
+      el('text', { x: cx - w / 2 + 6, y: y + h / 2 + size * 0.36, 'font-size': size }, b, label);
+      const px = cx + w / 2 - 6 - pr, py = y + h / 2;
+      el('circle', { class: 'qg-plus', cx: px, cy: py, r: pr }, b);
+      el('path', { class: 'qg-plus', d: `M${px - pr * 0.55} ${py}h${pr * 1.1}M${px} ${py - pr * 0.55}v${pr * 1.1}` }, b);
       return y + h;
     }
     function tile(g, x, y, sz, kind) {
@@ -4166,7 +4164,29 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
         el('path', { class: 'qg-plus big', d: `M${cx - r * 0.55} ${cy}h${r * 1.1}M${cx} ${cy - r * 0.55}v${r * 1.1}` }, g);
       } else iconBtn(g, x + 2, y + 2, 'r', Math.max(7, sz * 0.24));
     }
+    function assetBtns(g, x, y) {
+      el('path', { class: 'qg-reset', d: `M${x + 7.2} ${y + 1.6}A3.7 3.7 0 1 0 ${x + 7.2} ${y + 7.4}M${x + 8.6} ${y + 4.5}H${x + 3}m1.8-1.8L${x + 3} ${y + 4.5}l1.8 1.8` }, g);
+      el('path', { class: 'qg-reset', d: `M${x + 15} ${y + 8}H${x + 11.6}V${y + 1}h2.6l1 1.2h4V${y + 3.4}M${x + 19.7} ${y + 6}a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0M${x + 19.2} ${y + 7.4}l1.6 1.6` }, g);
+    }
+    function triggerVars(g, x, y, w, vars) {
+      const vx = x + Math.round(w * 0.4), vw = x + w - vx;
+      Object.keys(VARS).forEach(k => {
+        const changed = k in vars, v = changed ? vars[k] : VARS[k], h = k === 'Data' ? 28 : 13.5;
+        el('text', { class: 'qg-label', x, y: y + h / 2 + 2.6 }, g, k);
+        if (k === 'Data') {
+          const rw = Math.round(vw * 0.62);
+          field(g, vx, y, vw - 24, '', v ? v.table : 'None', true, true);
+          assetBtns(g, vx + vw - 21, y + 2.4);
+          field(g, vx, y + 14, rw, '', v ? v.row : 'None', true, true);
+          field(g, vx + rw + 3, y + 14, vw - rw - 3, '', v ? v.timing : 'Both', true, true);
+        } else field(g, vx, y, vw, '', v.toFixed(1), false, true);
+        if (changed) el('path', { class: 'qg-reset', d: undoD(x + w + 9, y + h / 2, 3.4) }, g);
+        y += h + 2;
+      });
+      return y;
+    }
     function subDialog(g, spec, y, text, vars, index) {
+      const logic = spec.kind === 'logic';
       const w = spec.w, x = 6, bw = w - 12, top = y, cx = w / 2, ts = spec.tile;
       const grp = el('g', { class: 'qg-sub' }, g);
       const frame = el('rect', { class: 'qg-box', x, y, width: bw, height: 10 }, grp);
@@ -4174,7 +4194,7 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
       y += 5;
       iconBtn(grp, cx - 5, y, 'r', 10);
       y += 11;
-      el('text', { class: 'qg-speaker', x: cx, y: y + 14, 'text-anchor': 'middle' }, grp, 'Spark');
+      el('text', { class: 'qg-speaker', x: cx, y: y + 14, 'text-anchor': 'middle' }, grp, logic ? 'Default Title' : 'Spark');
       y += 20;
       el('line', { class: 'qg-sep', x1: x + 3, x2: x + bw - 3, y1: y, y2: y }, grp);
       y += 4;
@@ -4185,28 +4205,23 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
       y += 5;
       el('line', { class: 'qg-under', x1: x + 1, x2: x + bw - 1, y1: y, y2: y }, grp);
       y = btn(grp, cx, y + 4, 'Add Text To Dialog:', 'tiny') + 4;
-      tile(grp, x + 4, y, ts, 'spark');
-      tile(grp, x + 8 + ts, y, ts, 'plus');
+      if (!logic) tile(grp, x + 4, y, ts, 'spark');
+      tile(grp, logic ? x + 4 : x + 8 + ts, y, ts, 'plus');
       y += ts + 4;
       const lw = tw('Duration:', SZ.label) + 4, fw = bw - 8 - lw;
       el('text', { class: 'qg-label', x: x + 4, y: y + 9 }, grp, 'Duration:');
       el('rect', { class: 'qg-field', x: x + 4 + lw, y: y + 1.2, width: fw, height: 11.4, rx: 1.6 }, grp);
-      el('rect', { class: 'qg-spin', x: x + 4 + lw, y: y + 1.2, width: Math.min(fw, 42), height: 11.4, rx: 1.6 }, grp);
-      el('text', { class: 'qg-value', x: x + 8 + lw, y: y + 9.4 }, grp, '3.0');
-      y = btn(grp, cx, y + 17, 'Add Sound', 'sound') + 5;
+      if (!logic) el('rect', { class: 'qg-spin', x: x + 4 + lw, y: y + 1.2, width: Math.min(fw, 42), height: 11.4, rx: 1.6 }, grp);
+      el('text', { class: 'qg-value', x: x + 8 + lw, y: y + 9.4 }, grp, logic ? '0.0' : '3.0');
+      y += 17;
       const names = vars ? Object.keys(vars) : [];
       const open = names.length > 0;
       el('path', { class: 'qg-tree', d: open ? `M${x + 5} ${y + 4.6}l3.4 3.8 3.4-3.8z` : `M${x + 6.4} ${y + 2.8}l3.8 3.4-3.8 3.4z` }, grp);
       el('text', { class: 'qg-tv', x: x + 15, y: y + 9.2 }, grp, 'Trigger Variables');
       el('text', { class: 'qg-tvs' + (open ? ' on' : ''), x: x + 15 + tw('Trigger Variables', SZ.label) + 8, y: y + 9.2 }, grp,
-        fitW(open ? `${names.length} changed on this SubDialog` : 'all at the Trigger’s defaults', SZ.small, bw - 30 - tw('Trigger Variables', SZ.label), 1)[0]);
+        fitW(open ? `${names.length} changed on this SubDialog` : 'all at the Trigger\'s defaults', SZ.small, bw - 30 - tw('Trigger Variables', SZ.label), 1)[0]);
       y += 14;
-      names.forEach(k => {
-        field(grp, x + 15, y, bw - 36, k, String(vars[k]), false, true);
-        const rx = x + bw - 12, ry = y + 6.8;
-        el('path', { class: 'qg-reset', d: undoD(rx, ry, 3.4) }, grp);
-        y += 15.5;
-      });
+      if (open) y = triggerVars(grp, x + 15, y, bw - 36, vars);
       y += 4;
       frame.setAttribute('height', y - top);
       subs[spec.id][index] = { y: top, h: y - top, g: grp };
@@ -4233,7 +4248,6 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
         ['f', 'Node Tag:', logic ? 'Jump' : spec.tag],
         ['f', 'Execution Last:', logic ? 'Timer Only' : 'Event Only', true],
         ['f', 'Execution Others:', 'Timer Or Skip', true],
-        ['d', 'Data: DT:', logic ? 'DT_Spark_Actions' : 'None', 'Row:', logic ? spec.row : 'None'],
         ['f', 'Widget:', logic ? 'None' : 'WB_Spark_Dialogue_C'],
         ['s'],
         ['f', 'Skip Type:', 'Text Then Next', true],
@@ -4358,7 +4372,9 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
     }
     function buildLogic(g, spec) {
       const w = spec.w;
+      subs[spec.id] = [];
       let y = band(g, w, trigger(g, w), spec.title) + 6;
+      y = subDialog(g, spec, y, 'Default text.', { Data: { table: 'DT_Spark_Actions', row: spec.row, timing: 'Both' } }, 0) + 6;
       y = btn(g, w / 2, y, 'Add Dialog:', 'big') + 6;
       y = settingsBox(g, w, y, nodeRows(spec)) + 6;
       y = btn(g, w / 2, y, 'Add Pin:', 'big') + 8;
@@ -4425,9 +4441,10 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
       const [pw, ph] = pane();
       return { cx: GW / 2, cy: GH / 2, s: Math.min(pw / (GW + 40), ph / (GH + 40)) };
     }
-    function camFor(r, mode) {
+    function camFor(r, mode, fit) {
       const [pw, ph] = pane();
-      const s = Math.min(pw >= 560 ? 1.25 : 1.1, (pw - 28) / r.w);
+      let s = Math.min(pw >= 560 ? 1.25 : 1.1, (pw - 28) / r.w);
+      if (fit) s = Math.max(s * .72, Math.min(s, (ph - 70) / r.h));
       const vh = ph / s, m = 34 / s;
       let cy;
       if (mode === 'center' && r.h < vh - 2 * m) cy = r.y + r.h / 2;
@@ -4450,7 +4467,7 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/pt/",
         const pr = pathRows[focus.id];
         if (pr) return camFor({ x: b.x, w: b.w, y: b.y + pr.y - 40, h: pr.h + 86 }, 'bottom');
       }
-      if (focus.kind === 'act') return camFor({ x: b.x, w: b.w, y: b.y - 60, h: b.h + 60 }, 'center');
+      if (focus.kind === 'act') return camFor({ x: b.x, w: b.w, y: b.y - 60, h: b.h + 60 }, 'center', true);
       return camFor({ x: b.x, w: b.w, y: b.y, h: b.h }, 'top');
     }
     function follow(instant) {
