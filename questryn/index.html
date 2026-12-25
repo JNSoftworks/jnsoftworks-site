@@ -958,7 +958,17 @@ h3 {
 
 .ed-zoom { position: absolute; right: 16px; top: 10px; font: 700 15px Roboto, var(--f-body); color: rgba(255, 255, 255, .26); pointer-events: none; }
 
-@media (hover: none) { .ed-hint { display: none; } }
+.ed-hint-touch { display: none; }
+
+@media (hover: none) {
+  .ed-hint { display: none; }
+  .ed-hint-touch { display: block; }
+}
+
+@media (max-width: 680px) {
+  .ed-tabs { height: auto; min-height: 30px; }
+  .ed-hint { padding: 4px 0; line-height: 1.3; text-align: right; white-space: normal; }
+}
 
 .ed-label {
   position: absolute;
@@ -2501,7 +2511,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
         </div>
         <div class="ed-body">
           <div class="ed-graph">
-            <div class="ed-tabs"><span class="ed-tab">Dialogue Graph<i aria-hidden="true">×</i></span><span class="ed-hint">Drag to pan · Ctrl + scroll to zoom · Double-click for the overview</span></div>
+            <div class="ed-tabs"><span class="ed-tab">Dialogue Graph<i aria-hidden="true">×</i></span><span class="ed-hint">Drag to pan · Ctrl + scroll to zoom · Double-click for the overview</span><span class="ed-hint ed-hint-touch">Drag sideways to pan</span></div>
             <div class="ed-scroll">
               <svg id="edGraph" role="img" aria-label="Questryn dialogue graph: the Start node, a greeting node with two lines and four choices, four answer nodes and the action each one runs. The fourth choice has a HasSparkKey condition, and one line of the secret answer changes the Trigger's Text Speed."></svg>
               <span class="ed-zoom" aria-hidden="true">Zoom 1:1</span>
@@ -2586,7 +2596,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
       <div class="split">
         <div class="panel">
           <h3>Write with an LLM <span class="badge dev" style="margin-left:6px">Experimental</span></h3>
-          <p>Questryn ships with a prompt you paste into any AI chat. It reads your DataTables and writes a Python script that builds the dialogue in the editor. Treat it as an assistant for first drafts, not a one-click pipeline.</p>
+          <p>Questryn ships with a prompt you paste into any AI chat. The chat asks about your DataTables and writes a Python script that builds the dialogue in the editor. Treat it as an assistant for first drafts, not a one-click pipeline.</p>
         </div>
         <div class="panel">
           <h3>Demos that show the range</h3>
@@ -2635,7 +2645,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
             <li>Ready-made voice sync or subtitle timing</li>
             <li>A themed UI kit out of the box</li>
             <li>A save system. Your game's save stays in charge, with helpers from Questryn</li>
-            <li>Menus and shops on the same graph. Those are planned for a later version</li>
+            <li>A ready-made item shop. That is planned for a later version. The example already includes a menu made of dialogues</li>
           </ul>
         </div>
       </div>
@@ -2669,7 +2679,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
         </details>
         <details class="qa">
           <summary><span class="c">Questryn</span>Is the AI writing feature automatic?</summary>
-          <div class="a"><p>It's experimental. You paste a bundled prompt into any AI chat; it reads your DataTables and writes a Python script that builds the dialogue. Think of it as a fast first draft that you review.</p></div>
+          <div class="a"><p>It's experimental. You paste a bundled prompt into any AI chat; it asks about your DataTables and writes a Python script that builds the dialogue. Think of it as a fast first draft that you review.</p></div>
         </details>
         <details class="qa">
           <summary><span class="c">Support</span>Where do I get support?</summary>
@@ -4444,7 +4454,7 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/", "q
     function camFor(r, mode, fit) {
       const [pw, ph] = pane();
       let s = Math.min(pw >= 560 ? 1.25 : 1.1, (pw - 28) / r.w);
-      if (fit) s = Math.max(s * .72, Math.min(s, (ph - 70) / r.h));
+      if (fit) s = Math.min(s, (ph - 70) / r.h);
       const vh = ph / s, m = 34 / s;
       let cy;
       if (mode === 'center' && r.h < vh - 2 * m) cy = r.y + r.h / 2;
@@ -4467,7 +4477,10 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/", "q
         const pr = pathRows[focus.id];
         if (pr) return camFor({ x: b.x, w: b.w, y: b.y + pr.y - 40, h: pr.h + 86 }, 'bottom');
       }
-      if (focus.kind === 'act') return camFor({ x: b.x, w: b.w, y: b.y - 60, h: b.h + 60 }, 'center', true);
+      if (focus.kind === 'act') {
+        const lead = pane()[1] < 500 ? 16 : 60;
+        return camFor({ x: b.x, w: b.w, y: b.y - lead, h: b.h + lead }, 'center', true);
+      }
       return camFor({ x: b.x, w: b.w, y: b.y, h: b.h }, 'top');
     }
     function follow(instant) {
@@ -4574,13 +4587,20 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/", "q
     if (box) {
       let drag = null;
       box.addEventListener('pointerdown', e => {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy };
+        if (drag || e.button !== 0) return;
+        drag = { id: e.pointerId, finger: e.pointerType !== 'mouse', x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy };
+        if (drag.finger) return;
         box.classList.add('drag');
         try { box.setPointerCapture(e.pointerId); } catch (err) {}
       });
       box.addEventListener('pointermove', e => {
-        if (!drag) return;
+        if (!drag || e.pointerId !== drag.id) return;
+        // Dedo: o arrasto de lado é do grafo; o vertical fica com a rolagem da página (touch-action: pan-y).
+        if (drag.finger) {
+          const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+          if (dx < 6 || dx <= dy) return;
+          Object.assign(drag, { finger: false, x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy });
+        }
         if (!manual && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 3) return;
         manual = true;
         if (flying) { Loop.remove(tick); flying = false; }
@@ -4588,7 +4608,7 @@ window.JN_PAGE="questryn";window.JN_URLS={"home": "https://jnsoftworks.com/", "q
         Object.assign(goal, view);
         apply();
       });
-      const end = () => { drag = null; box.classList.remove('drag'); };
+      const end = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; box.classList.remove('drag'); };
       box.addEventListener('pointerup', end);
       box.addEventListener('pointercancel', end);
       box.addEventListener('wheel', e => {
