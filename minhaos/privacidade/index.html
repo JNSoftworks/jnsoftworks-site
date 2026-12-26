@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade do Minha OS</title>
+<style>
+:root{color-scheme:light dark;--fundo:#fff;--texto:#1c2430;--suave:#566070;--linha:#d8dde5;--marca:#c2570c}
+@media (prefers-color-scheme:dark){:root{--fundo:#11141c;--texto:#e8ebf0;--suave:#a3acb9;--linha:#2c3342;--marca:#f0924a}}
+html{background:var(--fundo)}
+body{margin:0 auto;max-width:42rem;padding:1rem 1rem 3rem;background:var(--fundo);color:var(--texto);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+h1{font-size:1.6rem;line-height:1.25;margin:1rem 0 .5rem}
+h2{font-size:1.2rem;margin:2rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--linha);color:var(--marca)}
+p,li{margin:.5rem 0}
+ul,ol{padding-left:1.4rem}
+a{color:var(--marca)}
+code{font:.95em ui-monospace,Consolas,monospace;background:rgba(127,127,127,.15);padding:.05rem .3rem;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Política de Privacidade do Minha OS</h1>
+<p>Última atualização: 26 de dezembro de 2026</p>
+<p>Este texto explica, em palavras simples, que informações o app Minha OS guarda, o que sai do seu celular e para onde, e o que você pode fazer.</p>
+<h2>1. Quem é o responsável pelo app</h2>
+<p>O Minha OS é feito e mantido por Jaber Felippe Neto Softworks LTDA, que usa o nome JN Softworks.</p>
+<ul>
+<li>CNPJ: 69.858.761/0001-85</li>
+<li>Cidade: Curitiba, Paraná, Brasil.</li>
+<li>Site: <a href="https://jnsoftworks.com">https://jnsoftworks.com</a></li>
+<li>Canal para pedidos sobre dados pessoais (LGPD): <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a></li>
+</ul>
+<h2>2. Resumo em poucas linhas</h2>
+<ul>
+<li>Seus dados ficam no seu celular. O app não tem cadastro, não tem login e não tem anúncio.</li>
+<li>Não usamos análise de uso, rastreamento nem ferramentas de publicidade.</li>
+<li>Existe um backup opcional na nuvem. Se você ligar, ele sai do celular já cifrado (embaralhado) com um código que só você tem. Nós não conseguimos abrir.</li>
+<li>Você pode apagar o backup da nuvem pelo botão "Apagar meu backup da nuvem".</li>
+<li>A cobrança da assinatura é feita pela Google Play. O app nunca vê o seu cartão.</li>
+</ul>
+<h2>3. O que o app guarda no seu celular</h2>
+<p>Tudo o que você digita fica só no armazenamento do próprio app, dentro do seu aparelho:</p>
+<ul>
+<li>Dados da oficina: nome, telefone, endereço, logo e preferências.</li>
+<li>Dados dos clientes da oficina, escritos em cada ordem de serviço: nome, telefone, CPF ou CNPJ e endereço.</li>
+<li>Dados do veículo: marca e modelo, placa, ano, quilometragem, cor e combustível.</li>
+<li>O conteúdo das ordens: serviços, peças, quantidades, valores, status, datas e se foi pago.</li>
+<li>O catálogo de serviços e peças, e rascunhos de ordens ainda não terminadas.</li>
+<li>Quando você exclui uma ordem, um serviço ou uma peça, fica só um código interno e a data da exclusão. O conteúdo é apagado.</li>
+<li>Informações do próprio app: a data em que o teste grátis começou, se o backup está ligado, o código do backup e o aviso de assinatura.</li>
+</ul>
+<p>Esses dados não são enviados para a JN Softworks. Se você desinstalar o app e não tiver backup, eles se perdem.</p>
+<h2>4. A oficina é a controladora dos dados dos clientes dela</h2>
+<p>Os dados dos clientes (nome, telefone, CPF ou CNPJ, endereço, placa e veículo) pertencem à relação entre a sua oficina e o seu cliente. Quem decide para que usar, por quanto tempo guardar e com quem compartilhar esses dados é a oficina. Na linguagem da LGPD, a oficina é a controladora.</p>
+<p>A JN Softworks fornece apenas a ferramenta. Não recebemos esses dados em forma legível, não os usamos e não temos acesso a eles. Por isso, se um cliente da oficina quiser saber, corrigir ou apagar o que a oficina guardou sobre ele, o pedido deve ser feito à oficina. A oficina consegue atender pelo próprio app: editar ou apagar a ordem, ou apagar tudo.</p>
+<p>A oficina também deve avisar seus clientes, quando a lei pedir, de que guarda esses dados e para quê.</p>
+<h2>5. Backup opcional na nuvem</h2>
+<p>O backup vem desligado. Só funciona se você ligar na aba de backup do app.</p>
+<p>Como funciona:</p>
+<ol>
+<li>O app sorteia um código de backup no formato OS-XXXX-XXXX-XXXX e mostra para você anotar.</li>
+<li>Antes de sair do celular, todo o conteúdo do app (ordens, catálogo, dados da oficina) é cifrado no próprio aparelho, com o seu código (PBKDF2 e AES-GCM).</li>
+<li>O app envia para o nosso servidor, que fica na Cloudflare, um pacote já cifrado e dois códigos embaralhados (hashes) derivados do seu código: um serve para dizer qual backup é seu, o outro para provar que você conhece o código.</li>
+</ol>
+<p>O que o servidor guarda: o pacote cifrado, os dois embaralhados, a data e hora do último envio e uma cópia da versão anterior do pacote. O servidor não recebe o seu código, não consegue abrir o pacote e não sabe quem você é, porque não existe conta.</p>
+<p>Por quanto tempo: até você apagar. O backup não tem prazo para vencer hoje. O tamanho máximo é de cerca de 500 KB por backup.</p>
+<p>Como apagar: abra a aba de backup e toque em "Apagar meu backup da nuvem". O app pede ao servidor para apagar as duas versões guardadas. Só quem tem o código consegue apagar. O app também apaga o código do celular depois disso. Para o botão funcionar, o celular precisa de internet.</p>
+<p>Se você perder o código: ninguém consegue recuperar o backup, nem nós. É de propósito, para que ninguém além de você possa ler os dados dos seus clientes.</p>
+<h2>6. Cobrança pela Google Play</h2>
+<p>O teste grátis de 14 dias é contado no próprio celular, sem cartão. A assinatura mensal é vendida, cobrada, renovada e cancelada pela Google Play. O pagamento e os dados do cartão ficam com a Google; o app não vê nem guarda número de cartão. O app só pergunta à Google Play se a sua assinatura está ativa. A política de privacidade da Google se aplica a essa parte: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+<p>Para cancelar, use o botão "Gerenciar ou cancelar na Play Store" do app ou a página de assinaturas da sua conta Google.</p>
+<h2>7. Compartilhar e imprimir</h2>
+<p>Quando você toca em "Salvar / Compartilhar PDF" ou em exportar seus dados, o app cria o arquivo no seu celular e abre o menu de compartilhar do Android. Para onde o arquivo vai (WhatsApp, e-mail, Drive, impressora) é escolha sua, e a partir dali valem as regras desse aplicativo. A JN Softworks não recebe esse arquivo. O arquivo temporário fica na área de cache do app.</p>
+<p>Se você tocar em suporte, o app abre o seu aplicativo de e-mail com uma mensagem pronta para <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a>, com a versão do app. Só chega até nós se você enviar.</p>
+<h2>8. Backup automático do Android</h2>
+<p>O Android pode fazer cópia automática dos dados dos apps para a sua conta Google (Backup do Google One / Google Drive) e passar dados para um celular novo. O Minha OS deixa esse recurso ligado. Se você usa esse recurso, os dados do app, incluindo o código de backup guardado no celular, podem ser copiados para a sua conta Google. Isso é controlado pelas configurações do seu Android e pela sua conta Google, não por nós. Você pode desligar em Configurações, Google, Backup.</p>
+<h2>9. O que não fazemos</h2>
+<p>Não temos anúncio. Não usamos Google Analytics, Firebase, nem outra ferramenta de análise ou de rastreamento. Não pedimos localização, contatos, câmera, microfone nem acesso a seus arquivos. Não vendemos nem alugamos dados. Não existe conta nem login.</p>
+<h2>10. Dados técnicos de conexão</h2>
+<p>Quando o app fala com o servidor de backup (só se você ligar o backup, ou ao apagar), o servidor da Cloudflare recebe o que toda conexão de internet envia, como o endereço IP. A Cloudflare pode guardar esse registro por um tempo curto, para segurança e funcionamento da rede. Nós não usamos essa informação para identificar ou rastrear ninguém.</p>
+<h2>11. Seus direitos (LGPD)</h2>
+<p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018) você pode pedir: confirmação de que tratamos dados seus, acesso, correção, anonimização, eliminação, portabilidade, informação sobre com quem compartilhamos e a revogação de consentimento.</p>
+<p>Como a maior parte dos dados fica só no seu celular, você mesmo atende quase tudo pelo app: editar, exportar ou apagar. O backup na nuvem se apaga pelo botão. Se precisar de ajuda ou quiser fazer um pedido formal, escreva para <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a>. Como o backup é cifrado e não tem conta, para atender precisamos que você mostre que conhece o código do backup; sem ele, não temos como achar nem abrir a sua cópia. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+<h2>12. Crianças</h2>
+<p>O Minha OS é uma ferramenta de trabalho para oficinas e não é direcionado a menores de 18 anos. Não coletamos dados de crianças de propósito.</p>
+<h2>13. Mudanças nesta política</h2>
+<p>Se o app mudar o jeito de tratar dados, atualizamos esta página e a data lá no alto. Mudanças importantes serão avisadas no app ou na página da loja.</p>
+<h2>14. Contato</h2>
+<p>JN Softworks — <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> — <a href="https://jnsoftworks.com">https://jnsoftworks.com</a></p>
+</body>
+</html>
