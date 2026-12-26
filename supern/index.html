@@ -92,7 +92,6 @@
         </div>
       </div>
 
-      <a class="link-secundario" id="link-comprar" href="#" target="_blank" rel="noopener">Ainda não comprou? Compre aqui</a>
     </div>
 
     <footer>Já instalou antes? As atualizações acontecem sozinhas, sem precisar de chave nova.<br>Dúvidas: <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a></footer>
@@ -102,9 +101,6 @@
 (() => {
   const WORKER_URL = "https://keys.jnsoftworks.workers.dev";
   const PRODUTO = "supern";
-  // TODO: trocar pelo link real de checkout do Super N na Eduzz (cadastro do produto ainda não feito)
-  const URL_COMPRA = "https://sun.eduzz.com/SEU-ID-AQUI";
-  document.getElementById("link-comprar").href = URL_COMPRA;
 
   const telaInicial = document.getElementById("tela-inicial");
   const telaChave = document.getElementById("tela-chave");
@@ -113,7 +109,6 @@
   const btnValidar = document.getElementById("btn-validar");
   const msg = document.getElementById("msg");
   const linkAbrir = document.getElementById("link-abrir");
-  const linkComprar = document.getElementById("link-comprar");
 
   // Identifica esse NAVEGADOR (não a pessoa) de forma estável, pra revalidar
   // a mesma chave no mesmo aparelho não gastar um "uso" a mais — só conta
@@ -170,7 +165,6 @@
         linkAbrir.href = dados.url;
         telaChave.classList.add("hide");
         telaSucesso.classList.remove("hide");
-        linkComprar.classList.add("hide");
       } else {
         msg.textContent = MOTIVOS[dados.motivo] || "Não foi possível validar essa chave.";
         msg.className = "msg erro";
