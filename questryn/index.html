@@ -2600,8 +2600,8 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
 
       <div class="split">
         <div class="panel">
-          <h3>Write with an LLM <span class="badge dev" style="margin-left:6px">Experimental</span></h3>
-          <p>Questryn ships with a prompt you paste into any AI chat. The chat asks about your DataTables and writes a Python script that builds the dialogue in the editor. Treat it as an assistant for first drafts, not a one-click pipeline.</p>
+          <h3>Let AI write it, then edit it yourself</h3>
+          <p>Paste the included prompt into your AI chat, or give the included guide to a coding agent that can open your project. The AI writes a Python script. Run it in the editor, with Unreal's Python plugin on, and the whole conversation is in the graph, where you can read it and edit it by hand. On Unreal 5.9, an AI client connected to Unreal's own MCP server (experimental) can also list, read, create and change your dialogues while the editor is open. Later, the AI can use the included Python tool, questryn_tools, to change only what you ask for and keep your own edits. The script that builds a dialogue will not overwrite an existing one unless you tell it to. The chat prompt is experimental, so review what it writes.</p>
         </div>
         <div class="panel">
           <h3>Demos that show the range</h3>
@@ -2684,7 +2684,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
         </details>
         <details class="qa">
           <summary><span class="c">Questryn</span>Is the AI writing feature automatic?</summary>
-          <div class="a"><p>It's experimental. You paste a bundled prompt into any AI chat; it asks about your DataTables and writes a Python script that builds the dialogue. Think of it as a fast first draft that you review.</p></div>
+          <div class="a"><p>No. There is no AI inside the plugin: you use the AI tool you already have. In a chat, you paste the included prompt, answer its questions and run the Python script it writes. A coding agent with access to your project can follow the included guide, create the dialogue and check it by script. On Unreal 5.9, an AI client connected to Unreal's own MCP server (experimental) can also list, read, create and change your dialogues while the editor is open. Either way you get a normal dialogue that you can read and edit in the graph. Later, the AI can use the included Python tool, questryn_tools, to change only what you ask for and keep your own edits. The script that builds a dialogue will not overwrite an existing one unless you tell it to. The chat prompt is experimental, so review what it writes.</p></div>
         </details>
         <details class="qa">
           <summary><span class="c">Support</span>Where do I get support?</summary>
