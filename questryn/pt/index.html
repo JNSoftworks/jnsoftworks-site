@@ -2550,7 +2550,7 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
     <div class="wrap">
       <div class="sec-head"><span class="node-chip pure"><span class="pin-in"></span>Pure · <b>Recursos</b></span><span class="node-time">0.12 ms</span></div>
       <h2>Feito para quem <em>escreve</em> o jogo.</h2>
-      <div class="feat-grid">
+      <div class="feat-row" style="margin-top:54px">
         <article class="feat">
           <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="5" rx="1"/><rect x="7" y="10" width="10" height="5" rx="1"/><rect x="7" y="18" width="10" height="4" rx="1"/><path d="M12 7v3M12 15v3"/></svg></div>
           <h3>Lê-se como um roteiro</h3>
@@ -2570,6 +2570,11 @@ html[data-page]:not([data-page="home"]) .foot-hint { display: none; }
           <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></div>
           <h3>Direto ou DataTable</h3>
           <p>Texto, som e imagem podem ser preenchidos direto ou apontar para uma linha de DataTable, que o seu Trigger Blueprint lê, campo por campo.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+          <h3>Só carrega o que a fala precisa</h3>
+          <p>As imagens e os sons que você escolhe no nó são soft references. Eles carregam em segundo plano quando a conversa chega neles, não todos no começo.</p>
         </article>
         <article class="feat">
           <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
