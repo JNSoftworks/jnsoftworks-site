@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party · Nectryn guide</title>
+<meta name="description" content="A party is a small group of friends who want to play together. They gather in a party first, then go into the matchmaking queue as one block, or play a…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/party.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Party · Nectryn guide"><meta property="og:description" content="A party is a small group of friends who want to play together. They gather in a party first, then go into the matchmaking queue as one block, or play a…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/party.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html" aria-current="page">8. Party</a><ul><li><a href="#81-the-idea-in-one-minute">8.1 The idea in one minute</a></li><li><a href="#82-create-join-leave">8.2 Create, join, leave</a></li><li><a href="#83-events-and-what-the-leader-can-do">8.3 Events and what the leader can do</a></li><li><a href="#84-host-settings-who-may-host-the-match">8.4 Host Settings: who may host the match</a></li><li><a href="#85-into-a-queue-or-private">8.5 Into a queue, or private</a></li><li><a href="#86-with-or-without-levels">8.6 With or without levels</a></li><li><a href="#87-when-somebody-drops">8.7 When somebody drops</a></li><li><a href="#88-the-party-screens-you-get">8.8 The party screens you get</a></li><li><a href="#89-limits-and-cost">8.9 Limits and cost</a></li><li><a href="#810-compatibility">8.10 Compatibility</a></li><li><a href="#811-testing-a-party-from-the-console">8.11 Testing a party from the console</a></li></ul></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="8-party">8. Party</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#81-the-idea-in-one-minute">8.1 The idea in one minute</a></li><li><a href="#82-create-join-leave">8.2 Create, join, leave</a></li><li><a href="#83-events-and-what-the-leader-can-do">8.3 Events and what the leader can do</a></li><li><a href="#84-host-settings-who-may-host-the-match">8.4 Host Settings: who may host the match</a></li><li><a href="#85-into-a-queue-or-private">8.5 Into a queue, or private</a></li><li><a href="#86-with-or-without-levels">8.6 With or without levels</a></li><li><a href="#87-when-somebody-drops">8.7 When somebody drops</a></li><li><a href="#88-the-party-screens-you-get">8.8 The party screens you get</a></li><li><a href="#89-limits-and-cost">8.9 Limits and cost</a></li><li><a href="#810-compatibility">8.10 Compatibility</a></li><li><a href="#811-testing-a-party-from-the-console">8.11 Testing a party from the console</a></li></ul></details><!--g--><p>A <strong>party</strong> is a small group of friends who want to play together. They gather in a party first, then go into the matchmaking queue as one block, or play a private match among themselves. The table either places the whole party or none of it, so friends are never split up.</p>
+<p>Parties are optional and independent of everything else you may or may not use. You do not need player levels, ratings or player data: a strategy game where friends just want to play together works exactly the same way as a ranked shooter. Levels only matter if you turn them on (see <a href="#86-with-or-without-levels">8.6</a>).</p>
+<blockquote>
+<p><strong>Note: what you need.</strong> A table that offers parties (the one that comes with Nectryn does, see <a href="the-session-table.html#13-the-session-table">Section 13</a>). On a table without parties every party node answers <code>Not Supported</code> without any error, and everything else keeps working. You do not need Steam, an account (<code>Use Player Data</code> can be off), or the friends list: a party is built from a code that one player reads out to the others. With <code>Use Player Data</code> on, a party can also have its own chat and use the level of the players.</p>
+</blockquote>
+<h2 id="81-the-idea-in-one-minute">8.1 The idea in one minute<a class="anc" href="#81-the-idea-in-one-minute" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>The <strong>leader</strong> creates a party and gets a <strong>party code</strong> of 8 letters and digits, written like <code>K7Q2-MX9A</code>.</li>
+<li>The friends type the code and join. Everybody sees every member&#39;s nickname, who the leader is, whether each friend is <strong>Ready</strong> (the leader has no Ready flag), and what each one is doing: <strong>In Menu</strong>, <strong>In Queue</strong>, <strong>In Match</strong> or <strong>Offline</strong>.</li>
+<li>Each friend presses Ready. The leader can only start when everybody else is ready, online and not in a match.</li>
+<li>The leader starts the <strong>queue</strong> (the same <code>Matchmaking - Join Queue</code> node a solo player uses) or plays <strong>privately</strong> with the party only (<a href="#85-into-a-queue-or-private">8.5</a>). The friends&#39; games notice by themselves and open their waiting screens; nobody has to press anything.</li>
+<li>When the match opens, each friend travels there separately. The party stays alive after the match, so the friends press Ready again for the next one.</li>
+</ol>
+<figure><button type="button" data-g="img/08-party-screen-4481.webp" aria-label="Enlarge the picture"><img src="img/08-party-screen-4481.webp" alt="The party screen of the starter screens with the code, the member list and the Ready buttons" width="860" height="670" loading="lazy" decoding="async"></button></figure>
+<h2 id="82-create-join-leave">8.2 Create, join, leave<a class="anc" href="#82-create-join-leave" aria-label="Link to this section">#</a></h2>
+<p>All party nodes live in the Blueprint category <strong>Nectryn|Party</strong> and are called on the Nectryn subsystem (<code>Get Nectryn<wbr>Subsystem</code> in the right-click menu, the same object that has <code>Create Game Session</code>).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="party-create-party-max-members-4-host-settings">
+<td data-r="Node"><code>Party - Create Party</code> (<code>Max Members</code> = 4, <code>Host Settings</code>)</td>
+<td data-r="What it does">Creates a party. The caller becomes the leader. <code>Max Members</code> is kept between 2 and 64 by the plugin. The table has its own cap, <code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code> (default 8, at most 64). If you ask for more, there is no error: the table silently creates the party with its cap, and <code>Party - Get Party</code> and <code>On Party Join Complete</code> (<code>Party</code>) report the real <code>Max Members</code>. Read that value instead of assuming your own. To allow larger parties, raise the variable on your own table (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</td>
+</tr>
+<tr id="party-join-party-code-host-settings">
+<td data-r="Node"><code>Party - Join Party</code> (<code>Code</code>, <code>Host Settings</code>)</td>
+<td data-r="What it does">Joins with a code. The code may be typed in lower case, with spaces, or without the dash.</td>
+</tr>
+<tr id="party-leave-party">
+<td data-r="Node"><code>Party - Leave Party</code></td>
+<td data-r="What it does">Leaves. If the leader leaves, the oldest member becomes the leader at once.</td>
+</tr>
+<tr id="party-set-ready-bready">
+<td data-r="Node"><code>Party - Set Ready</code> (<code>bReady</code>)</td>
+<td data-r="What it does">Marks this player ready or not ready.</td>
+</tr>
+<tr id="party-is-in-party">
+<td data-r="Node"><code>Party - Is In Party</code></td>
+<td data-r="What it does">True while this game is in a party.</td>
+</tr>
+<tr id="party-get-party">
+<td data-r="Node"><code>Party - Get Party</code></td>
+<td data-r="What it does">Fills a <code>Nectryn Party Info</code> structure (below). Returns false when not in a party.</td>
+</tr>
+</tbody></table></div>
+<p id="what-nectryn-party-info-holds"><strong>What <code>Nectryn Party Info</code> holds.</strong> <code>Party Id</code>, <code>Code</code>, <code>Max Members</code>, <code>Members</code>, <code>I Am Leader</code>, <code>In Queue</code> and <code>Can Queue</code>. Use <code>Can Queue</code> to enable your Queue button: it is true only when this player is the leader and every other member is ready, online and not in a match.</p>
+<p id="what-each-entry-of-members-holds"><strong>What each entry of <code>Members</code> holds.</strong> <code>Member Id</code>, <code>Nickname</code>, <code>Nickname Checked</code> (the nickname is the one from a unique-name table), <code>Is Leader</code>, <code>Is Me</code>, <code>Ready</code>, <code>Can Host</code> and <code>State</code> (<code>In Menu</code>, <code>In Queue</code>, <code>In Match</code>, <code>Offline</code>).</p>
+<p><strong>Creating or joining can be refused</strong> with one of these results in <code>On Party Join Complete</code>:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="success">
+<td data-r="Result"><code>Success</code></td>
+<td data-r="Meaning">You are in.</td>
+</tr>
+<tr id="not-found">
+<td data-r="Result"><code>Not Found</code></td>
+<td data-r="Meaning">No party has that code (or the code is malformed).</td>
+</tr>
+<tr id="full">
+<td data-r="Result"><code>Full</code></td>
+<td data-r="Meaning">The party has no free place.</td>
+</tr>
+<tr id="in-queue">
+<td data-r="Result"><code>In Queue</code></td>
+<td data-r="Meaning">The party is already waiting in the queue.</td>
+</tr>
+<tr id="other-version">
+<td data-r="Result"><code>Other Version</code></td>
+<td data-r="Meaning">The members must play the same game version; the text says which one this party plays.</td>
+</tr>
+<tr id="too-many-tries">
+<td data-r="Result"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Too many wrong codes or too many parties from this network address recently. Try again later.</td>
+</tr>
+<tr id="not-supported">
+<td data-r="Result"><code>Not Supported</code></td>
+<td data-r="Meaning">The table does not offer parties.</td>
+</tr>
+<tr id="busy">
+<td data-r="Result"><code>Busy</code></td>
+<td data-r="Meaning">This game is in a matchmaking wait (&quot;finish or cancel matchmaking first&quot;).</td>
+</tr>
+<tr id="failed">
+<td data-r="Result"><code>Failed</code></td>
+<td data-r="Meaning">Anything else; <code>Error</code> says what.</td>
+</tr>
+</tbody></table></div>
+<p><code>Create Party</code> and <code>Join Party</code> also take <strong>Host Settings</strong>, explained in <a href="#84-host-settings-who-may-host-the-match">8.4</a>.</p>
+<h2 id="83-events-and-what-the-leader-can-do">8.3 Events and what the leader can do<a class="anc" href="#83-events-and-what-the-leader-can-do" aria-label="Link to this section">#</a></h2>
+<p>Bind these once, early (the starter screens do it in <code>GI_Nectryn</code>, in the custom event <code>Listen<wbr>To<wbr>Matchmaking</code> that the main menu calls when it opens). A friend whose game is not listening yet would miss the moment the leader enters the queue.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When it fires</th>
+</tr>
+</thead>
+<tbody><tr id="on-party-join-complete-was-successful-result-party-error">
+<td data-r="Event"><code>On Party Join Complete</code> (<code>Was Successful</code>, <code>Result</code>, <code>Party</code>, <code>Error</code>)</td>
+<td data-r="When it fires">Answer to Create or Join.</td>
+</tr>
+<tr id="on-party-changed-party">
+<td data-r="Event"><code>On Party Changed</code> (<code>Party</code>)</td>
+<td data-r="When it fires">Anything about the party changed: a member came or went, readiness, state, leader, code, queue. Redraw your screen from this.</td>
+</tr>
+<tr id="on-party-left-reason-message">
+<td data-r="Event"><code>On Party Left</code> (<code>Reason</code>, <code>Message</code>)</td>
+<td data-r="When it fires">This game is no longer in the party. <code>Reason</code> is <code>Left</code>, <code>Kicked</code>, <code>Ended</code> (everybody left) or <code>Lost</code> (the connection to the table was lost for good). A kick shows the message &quot;You were removed from the party&quot;.</td>
+</tr>
+<tr id="on-party-action-failed-action-error">
+<td data-r="Event"><code>On Party Action Failed</code> (<code>Action</code>, <code>Error</code>)</td>
+<td data-r="When it fires">A leader action or a Ready change was refused. <code>Action</code> is <code>Kick</code>, <code>Make Leader</code>, <code>New Code</code>, <code>Set Ready</code> or <code>Set Host Settings</code>.</td>
+</tr>
+</tbody></table></div>
+<p>Leader-only nodes:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="party-kick-member-member-id">
+<td data-r="Node"><code>Party - Kick Member</code> (<code>Member Id</code>)</td>
+<td data-r="What it does">Removes a member. <strong>The party code changes</strong> at the same time, so the kicked player cannot walk back in with the old one.</td>
+</tr>
+<tr id="party-make-leader-member-id">
+<td data-r="Node"><code>Party - Make Leader</code> (<code>Member Id</code>)</td>
+<td data-r="What it does">Hands the leadership to another member.</td>
+</tr>
+<tr id="party-new-code">
+<td data-r="Node"><code>Party - New Code</code></td>
+<td data-r="What it does">Replaces the party code (use it when the code leaked).</td>
+</tr>
+</tbody></table></div>
+<figure><button type="button" data-g="img/08-party-blueprint-a-ba68.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-a-ba68.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 1 of 6)" width="700" height="420" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/08-party-blueprint-b-c6f4.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-b-c6f4.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 2 of 6)" width="600" height="420" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/08-party-blueprint-c-5c9e.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-c-5c9e.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 3 of 6)" width="700" height="430" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/08-party-blueprint-d-3407.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-d-3407.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 4 of 6)" width="690" height="220" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/08-party-blueprint-e-2776.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-e-2776.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 5 of 6)" width="690" height="540" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/08-party-blueprint-f-9c15.webp" aria-label="Enlarge the picture"><img src="img/08-party-blueprint-f-9c15.webp" alt="The WB_Party graph of the starter screens: Party - Create Party (Max Members 4, Host Settings from Party - Make Host Settings From Queue Request), Party - Join Party (Code from the Code Box), Party - New Code and Party - Set Ready (part 6 of 6)" width="700" height="430" loading="lazy" decoding="async"></button></figure>
+<h2 id="84-host-settings-who-may-host-the-match">8.4 Host Settings: who may host the match<a class="anc" href="#84-host-settings-who-may-host-the-match" aria-label="Link to this section">#</a></h2>
+<p>When the party enters a queue, the table picks the player who will host the match, as it always does: only players who <em>can</em> host are candidates, and the host may be a friend or a stranger. The party tells the table in advance whether this player can host and how. That is the <strong>Host Settings</strong> (<code>Nectryn Party Host Settings</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="can-host">
+<td data-r="Field"><code>Can Host</code></td>
+<td data-r="Meaning">Whether this player&#39;s game can host a match. Turn it off for players who cannot, or when the game is meant to join only.</td>
+</tr>
+<tr id="host-session">
+<td data-r="Field"><code>Host Session</code></td>
+<td data-r="Meaning">The session this player would create if chosen (name, number of players, variables), the same structure <code>Create Game Session</code> takes.</td>
+</tr>
+<tr id="host-level">
+<td data-r="Field"><code>Host Level</code></td>
+<td data-r="Meaning">The map the match is played on. If <code>Can Host</code> is on and no level is set, the log warns that this game cannot host for the party.</td>
+</tr>
+</tbody></table></div>
+<p><code>Party - Set My Host Settings</code> changes them later (for example after the player edits the match options). <code>Party - Make Host Settings From Queue Request</code> builds the structure from the same <code>Queue Request</code> you pass to <code>Matchmaking - Join Queue</code>, which is the easy way to keep the two in step.</p>
+<h2 id="85-into-a-queue-or-private">8.5 Into a queue, or private<a class="anc" href="#85-into-a-queue-or-private" aria-label="Link to this section">#</a></h2>
+<p id="the-queue"><strong>The queue.</strong> The leader calls the ordinary <code>Matchmaking - Join Queue</code> node. Inside a party it puts the whole party in the queue (the table creates one ticket per friend). <a href="matchmaking.html#6-matchmaking">Section 6</a> explains queues; here are only the party rules:</p>
+<ul>
+<li>Only the leader can start it. Anybody else gets <code>On Queue Complete</code> with <code>Failed</code>, &quot;only the party leader starts the queue&quot;.</li>
+<li>A party larger than the queue&#39;s <code>Players</code> is refused: &quot;the party has &lt;n&gt; players but this queue&#39;s match has &lt;p&gt;&quot;.</li>
+<li>Every friend must be Ready. Someone who un-readies during the wait takes the party out of the queue, and the others are told &quot;&lt;nickname&gt; is not ready anymore&quot;.</li>
+<li>The friends&#39; games receive <code>On Queue Status Changed</code> (<code>Waiting</code>) without calling anything. This is the event the starter screens use to open the waiting screen on every friend.</li>
+<li><code>Matchmaking - Leave Queue</code> on a party ticket stops the wait for the whole party.</li>
+<li><strong>Quick Match is refused in a party of two or more.</strong> <code>Matchmaking - Join Best Session</code> answers <code>Failed</code> (the starter screens show &quot;Leave the party to play Quick Match alone&quot;). The party uses the queue only.</li>
+</ul>
+<p id="placed-whole-or-not-at-all"><strong>Placed whole or not at all.</strong> The party is put into a match together, with strangers if the match has room. If the host picked for the match is one of the friends and does not open the session within 20 seconds, the whole party leaves that match together (strangers keep their place) and the leader&#39;s game puts the party back in the queue at once.</p>
+<p id="private-party-matches"><strong>Private party matches.</strong> If you do not want a queue at all, the leader calls <code>Party - Play Together Privately</code> (<code>Host Settings</code>). The table builds a match for the party only: it is hidden (not in the session list, not picked by Quick Match) and strangers are never added. The leader hosts if the leader&#39;s Host Settings allow it, otherwise the first friend who can. The other members follow by themselves, exactly as when the leader queues. The party screen of the starter screens has a <strong>Play together</strong> button for this, next to <strong>Find more players</strong>, which is the queue. (In the Classic Look they are called <strong>Play with party</strong> and <strong>Queue</strong>.)</p>
+<p>The same conditions apply as for the queue: only the leader, every friend ready, online and not in a match, more than one player in the party (&quot;a private party match needs at least 2 players in the party&quot;) and at least one member who can host (&quot;nobody in the party can host the match&quot;). The result comes back through <code>On Queue Status Changed</code> and <code>On Queue Complete</code>, and <code>Matchmaking - Get Last Queue Reason</code> (category <code>Nectryn|Matchmaking|Queue</code>) returns the text of the last refusal or failure.</p>
+<p id="grouping-teams-on-the-host"><strong>Grouping teams on the host.</strong> On the host, <code>Party - Get Player Party Tag (Server)</code> (<code>Player Controller</code>) returns a tag that is the same for the players of one party. Use it to keep friends on the same team.</p>
+<h2 id="86-with-or-without-levels">8.6 With or without levels<a class="anc" href="#86-with-or-without-levels" aria-label="Link to this section">#</a></h2>
+<p>Nothing in the party needs a level. Two things matter only if your game uses ratings.</p>
+<p><strong>Party May Start Alone</strong> is a field of the <code>Queue Request</code> structure with three values. The queue waits <code>Start Smaller After Seconds</code> and then lets a match start with fewer players, down to <code>Min Players</code>. For a party that does not fill the match by itself, this field decides whether it may then play a match of its own without strangers.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr id="auto-default">
+<td data-r="Value"><code>Auto</code> (default)</td>
+<td data-r="Effect">Yes if the queue does not use rating, no if it does.</td>
+</tr>
+<tr id="yes">
+<td data-r="Value"><code>Yes</code></td>
+<td data-r="Effect">The party may start alone after the wait.</td>
+</tr>
+<tr id="no">
+<td data-r="Value"><code>No</code></td>
+<td data-r="Effect">The party starts only if it finds strangers; it keeps waiting otherwise.</td>
+</tr>
+</tbody></table></div>
+<p>A party that exactly fills the match starts at once whatever you choose. A party alone only starts with at least <code>Min Players</code> places.</p>
+<p id="rating"><strong>Rating.</strong> When a queue uses rating, the party is compared with strangers by the <strong>average</strong> level of its members; each player&#39;s own level still moves only by that player&#39;s own result. A match where one party is more than half of all the players is marked <strong>unrated</strong> for everybody, friends and strangers alike, so nobody&#39;s level changes; two friends against two strangers stay rated. <code>Player Data - Report My Result</code> returns false in such a match with the text &quot;not rated: one party was most of the players in this match&quot;.</p>
+<h2 id="87-when-somebody-drops">8.7 When somebody drops<a class="anc" href="#87-when-somebody-drops" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Menu</th>
+<th>Waiting in the queue</th>
+<th>Inside the match</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Case">A friend presses Leave or closes the game normally</td>
+<td data-r="Menu">Leaves at once; the others see it</td>
+<td data-r="Waiting in the queue">The wait stops (&quot;&lt;nickname&gt; left the party&quot;); the leader queues again when ready</td>
+<td data-r="Inside the match">Leaves the party; the match goes on</td>
+</tr>
+<tr>
+<td data-r="Case">A friend cancels the wait or un-readies</td>
+<td data-r="Menu"></td>
+<td data-r="Waiting in the queue">The wait stops for the party; nobody is re-queued</td>
+<td data-r="Inside the match"></td>
+</tr>
+<tr>
+<td data-r="Case">A friend&#39;s game freezes or loses the network</td>
+<td data-r="Menu">Shown <strong>Offline</strong> as soon as the table notices; removed after 2 minutes</td>
+<td data-r="Waiting in the queue">Its ticket stops answering within 15 seconds and the wait stops (&quot;&lt;nickname&gt; stopped answering&quot;); 5 seconds later the leader&#39;s game tries again, up to 2 times</td>
+<td data-r="Inside the match">Removed after 2 minutes offline; the match goes on</td>
+</tr>
+<tr>
+<td data-r="Case">The leader leaves</td>
+<td data-r="Menu">The oldest member becomes leader at once</td>
+<td data-r="Waiting in the queue">Like a friend leaving, plus the new leader</td>
+<td data-r="Inside the match">Same</td>
+</tr>
+<tr>
+<td data-r="Case">The leader&#39;s game freezes</td>
+<td data-r="Menu">Shown Offline; after 30 seconds the oldest online member becomes leader</td>
+<td data-r="Waiting in the queue">The wait stops; the new leader queues again</td>
+<td data-r="Inside the match">Members stay in the match; leadership changes after 30 seconds</td>
+</tr>
+<tr>
+<td data-r="Case">The leader kicks a friend</td>
+<td data-r="Menu">The kicked game gets &quot;You were removed from the party&quot;; <strong>the code changes</strong></td>
+<td data-r="Waiting in the queue">The wait stops for everybody</td>
+<td data-r="Inside the match">Leaves; the match goes on</td>
+</tr>
+<tr>
+<td data-r="Case">Everybody leaves or stays offline for 2 minutes</td>
+<td data-r="Menu">The party ends and the code stops working</td>
+<td data-r="Waiting in the queue"></td>
+<td data-r="Inside the match"></td>
+</tr>
+</tbody></table></div>
+<p>After a match, the party still exists. In the starter screens the player presses Leave on the match screen (it calls <code>Destroy Game Session</code> and opens the menu), and both friends show <strong>In Menu</strong> again.</p>
+<p id="writing-to-the-party"><strong>Writing to the party.</strong> <code>Chat - Send To Party</code> sends a text to every member who has an account and is connected. <a href="friends.html#97-chat-and-reports">Section 9.7</a> explains it.</p>
+<h2 id="88-the-party-screens-you-get">8.8 The party screens you get<a class="anc" href="#88-the-party-screens-you-get" aria-label="Link to this section">#</a></h2>
+<p>The starter screens (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>) have a ready party screen. It uses <code>WB_Party</code> (create or join, code with a <strong>Copy</strong> button, member list, <strong>Ready</strong>, <strong>Play together</strong>, <strong>Find more players</strong>, <strong>Leave party</strong>) and <code>WB_PartyMember</code> (one row per member; the kick and make-leader buttons only show for the leader). <code>WB_MainMenu</code> has a <strong>Party</strong> button and a line such as &quot;Party K7Q2-MX9A: 2/4&quot;, <code>WB_Matchmaking</code> shows &quot;Party queue (n players)&quot; and <strong>Cancel for the party</strong>, and <code>GI_Nectryn</code> opens the waiting screen by itself on the friends. When a party queue fails for any reason except the player pressing Cancel, the waiting screen returns to <code>WB_Party</code> and shows the reason (for example &quot;you left the party&quot;). See <a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>.</p>
+<figure><button type="button" data-g="img/08-party-queue-wait-47df.webp" aria-label="Enlarge the picture"><img src="img/08-party-queue-wait-47df.webp" alt="The waiting screen of the starter screens while the party is in the queue: &quot;Party queue (2 players)&quot; and Cancel for the party (here the window that is hosting the match)" width="520" height="490" loading="lazy" decoding="async"></button></figure>
+<h2 id="89-limits-and-cost">8.9 Limits and cost<a class="anc" href="#89-limits-and-cost" aria-label="Link to this section">#</a></h2>
+<p>The table protects itself from abuse; ordinary play never meets these limits.</p>
+<ul>
+<li>8 live parties per network address (an IPv6 address counts by its /48 prefix), 30 creations per address per hour, 10 wrong codes per address every 10 minutes, 30 actions per member per minute, 10 party queue entries every 10 minutes.</li>
+<li>A budget of table writes per hour for the whole table and for each address. Past it, joining, changing the code, changing the leader and queueing answer &quot;too many party changes from this address; try again in N minutes&quot;. Leaving, kicking and going offline are never refused.</li>
+</ul>
+<p>The table options, in <code>wrangler.toml</code> (<a href="the-session-table.html#13-the-session-table">Section 13</a>):</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-party">
+<td data-r="Variable"><code>NECTRYN_PARTY</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Off: every party route answers 404 &quot;this table does not offer parties&quot; and the plugin reports <code>Not Supported</code>.</td>
+</tr>
+<tr id="nectryn-max-party-size">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code></td>
+<td data-r="Default">8</td>
+<td data-r="What it does">Biggest party (2 to 64).</td>
+</tr>
+<tr id="nectryn-max-parties">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PARTIES</code></td>
+<td data-r="Default">2000</td>
+<td data-r="What it does">Live parties on the table.</td>
+</tr>
+<tr id="nectryn-party-grace">
+<td data-r="Variable"><code>NECTRYN_<wbr>PARTY_<wbr>GRACE</code></td>
+<td data-r="Default">2m</td>
+<td data-r="What it does">Time offline before a member is removed. Leadership moves at half of it, at most 30 s.</td>
+</tr>
+<tr id="nectryn-party-ping">
+<td data-r="Variable"><code>NECTRYN_<wbr>PARTY_<wbr>PING</code></td>
+<td data-r="Default">20s</td>
+<td data-r="What it does">Interval of the keep-alive on the party connection (three times that during a match).</td>
+</tr>
+<tr id="nectryn-party-code-tries">
+<td data-r="Variable"><code>NECTRYN_<wbr>PARTY_<wbr>CODE_<wbr>TRIES</code></td>
+<td data-r="Default">10</td>
+<td data-r="What it does">Wrong codes per address every 10 minutes.</td>
+</tr>
+<tr id="nectryn-max-party-writes-per-hour">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>WRITES_<wbr>PER_<wbr>HOUR</code></td>
+<td data-r="Default">1000</td>
+<td data-r="What it does">Rows parties may write per hour on the whole table (0 = no cap).</td>
+</tr>
+<tr id="nectryn-max-party-writes-per-address">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>WRITES_<wbr>PER_<wbr>ADDRESS</code></td>
+<td data-r="Default">200</td>
+<td data-r="What it does">Rows per address per hour (0 = no budget).</td>
+</tr>
+</tbody></table></div>
+<h2 id="810-compatibility">8.10 Compatibility<a class="anc" href="#810-compatibility" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A new plugin on a table from before parties: party nodes answer <code>Not Supported</code> and the solo queue works as before. The same happens with <code>NECTRYN_PARTY</code> off.</li>
+<li>All members must play the same game version, or the join is refused (<code>Other Version</code>).</li>
+<li>Mixed old and new builds can still connect in the same match; an old host just ignores the party tag.</li>
+</ul>
+<h2 id="811-testing-a-party-from-the-console">8.11 Testing a party from the console<a class="anc" href="#811-testing-a-party-from-the-console" aria-label="Link to this section">#</a></h2>
+<p>In non-Shipping builds the console has: <code>Nectryn.<wbr>Party<wbr>Create [--max=N] [--nohost]</code>, <code>Nectryn.<wbr>Party<wbr>Join &lt;CODE&gt; [--nohost]</code>, <code>Nectryn.<wbr>Party<wbr>Leave</code>, <code>Nectryn.<wbr>Party<wbr>Ready [1|0]</code>, <code>Nectryn.<wbr>Party<wbr>Kick &lt;nickname or id&gt;</code>, <code>Nectryn.<wbr>Party<wbr>Leader &lt;nickname or id&gt;</code>, <code>Nectryn.<wbr>Party<wbr>Code</code>, <code>Nectryn.<wbr>Party<wbr>Private [--nohost]</code> and <code>Nectryn.Party</code> (one line with the state). <code>Nectryn.Queue</code> takes <code>--party-alone=<wbr>yes|no|auto</code>. The log shows the party code masked (<code>K7Q2-****</code>). The full list of commands is in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="players-and-accounts.html" rel="prev"><small>Previous</small>7. Players and Accounts</a><a class="prox" href="friends.html" rel="next"><small>Next</small>9. Friends</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#81-the-idea-in-one-minute">8.1 The idea in one minute</a></li><li><a href="#82-create-join-leave">8.2 Create, join, leave</a></li><li><a href="#83-events-and-what-the-leader-can-do">8.3 Events and what the leader can do</a></li><li><a href="#84-host-settings-who-may-host-the-match">8.4 Host Settings: who may host the match</a></li><li><a href="#85-into-a-queue-or-private">8.5 Into a queue, or private</a></li><li><a href="#86-with-or-without-levels">8.6 With or without levels</a></li><li><a href="#87-when-somebody-drops">8.7 When somebody drops</a></li><li><a href="#88-the-party-screens-you-get">8.8 The party screens you get</a></li><li><a href="#89-limits-and-cost">8.9 Limits and cost</a></li><li><a href="#810-compatibility">8.10 Compatibility</a></li><li><a href="#811-testing-a-party-from-the-console">8.11 Testing a party from the console</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

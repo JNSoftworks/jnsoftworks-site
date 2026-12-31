@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting and Joining · Nectryn guide</title>
+<meta name="description" content="This section covers everything a player does to start or enter a game: create a session, find sessions in a list, join one, join by a code, protect a…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/hosting-and-joining.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Hosting and Joining · Nectryn guide"><meta property="og:description" content="This section covers everything a player does to start or enter a game: create a session, find sessions in a list, join one, join by a code, protect a…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/hosting-and-joining.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html" aria-current="page">4. Hosting and Joining</a><ul><li><a href="#41-two-ways-to-use-nectryn">4.1 Two ways to use Nectryn</a></li><li><a href="#42-hosting-a-session">4.2 Hosting a session</a></li><li><a href="#43-the-server-list">4.3 The server list</a></li><li><a href="#44-the-local-network-shortcut">4.4 The local-network shortcut</a></li><li><a href="#45-session-codes">4.5 Session codes</a></li><li><a href="#46-public-friends-only-private-and-unlisted">4.6 Public, Friends Only, Private and unlisted</a></li><li><a href="#47-passwords">4.7 Passwords</a></li><li><a href="#48-the-player-list-in-a-session">4.8 The player list in a session</a></li><li><a href="#49-kick-and-ban">4.9 Kick and ban</a></li><li><a href="#410-leaving-a-session">4.10 Leaving a session</a></li><li><a href="#411-using-unreals-standard-session-nodes">4.11 Using Unreal&#x27;s standard session nodes</a></li><li><a href="#412-what-the-starter-screens-show">4.12 What the starter screens show</a></li></ul></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="4-hosting-and-joining">4. Hosting and Joining</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#41-two-ways-to-use-nectryn">4.1 Two ways to use Nectryn</a></li><li><a href="#42-hosting-a-session">4.2 Hosting a session</a></li><li class="n4"><a href="#the-session-info-pin">The Session Info pin</a></li><li class="n4"><a href="#what-happens-when-you-call-it">What happens when you call it</a></li><li class="n4"><a href="#count-the-players">Count the players</a></li><li class="n4"><a href="#other-host-events-and-nodes">Other host events and nodes</a></li><li class="n4"><a href="#changing-a-running-session">Changing a running session</a></li><li><a href="#43-the-server-list">4.3 The server list</a></li><li class="n4"><a href="#when-the-connection-fails-after-joined">When the connection fails after Joined</a></li><li><a href="#44-the-local-network-shortcut">4.4 The local-network shortcut</a></li><li><a href="#45-session-codes">4.5 Session codes</a></li><li class="n4"><a href="#a-session-that-takes-nobody-by-code">A session that takes nobody by code</a></li><li class="n4"><a href="#give-up-a-join-release-seat">Give up a join: Release Seat</a></li><li><a href="#46-public-friends-only-private-and-unlisted">4.6 Public, Friends Only, Private and unlisted</a></li><li><a href="#47-passwords">4.7 Passwords</a></li><li><a href="#48-the-player-list-in-a-session">4.8 The player list in a session</a></li><li><a href="#49-kick-and-ban">4.9 Kick and ban</a></li><li><a href="#410-leaving-a-session">4.10 Leaving a session</a></li><li><a href="#411-using-unreals-standard-session-nodes">4.11 Using Unreal&#x27;s standard session nodes</a></li><li><a href="#412-what-the-starter-screens-show">4.12 What the starter screens show</a></li></ul></details><!--g--><p>This section covers everything a player does to start or enter a game: create a session, find sessions in a list, join one, join by a code, protect a session with a password, remove troublemakers, and leave. How the joining player&#39;s packets actually reach the host (ports, hole punch, relay) is <a href="connection.html#5-connection">Section 5</a>. Matchmaking that picks a session for the player (Join Best Session, queues) is <a href="matchmaking.html#6-matchmaking">Section 6</a>.</p>
+<p>A few words used throughout:</p>
+<ul>
+<li><strong>Session</strong>: one game that a player (the <em>host</em>) runs as a listen server and that other players can join. A dedicated server hosts a session too (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</li>
+<li><strong>Table</strong>: the session table, the small web service where sessions are registered and listed (<a href="the-session-table.html#13-the-session-table">Section 13</a>). Hosts talk to it; joining players ask it.</li>
+<li><strong>Session code</strong>: nine letters and digits, written <code>XXX-XXX-XXX</code>, that finds one session even when it is not in the list.</li>
+</ul>
+<h2 id="41-two-ways-to-use-nectryn">4.1 Two ways to use Nectryn<a class="anc" href="#41-two-ways-to-use-nectryn" aria-label="Link to this section">#</a></h2>
+<p>A game can drive Nectryn in either of two ways. Both end in the same place: the table.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What you use</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Way"><strong>Nectryn nodes</strong></td>
+<td data-r="What you use">The <code>Nectryn Subsystem</code> (a Game Instance subsystem). In a Blueprint, right-click and search for <code>Create Game Session</code>, <code>Find Game Sessions</code>, <code>Join Game Session</code>, <code>Session - Join By Code</code> and so on. All Nectryn nodes are under the <strong>Nectryn</strong> categories.</td>
+<td data-r="Good for">Everything in this guide: password, access, code, kick, ban, rejoin, matchmaking, friends.</td>
+</tr>
+<tr>
+<td data-r="Way"><strong>Unreal&#39;s standard session interface</strong></td>
+<td data-r="What you use"><code>Create Session</code>, <code>Find Sessions</code>, <code>Join Session</code>, <code>Destroy Session</code> from the engine (or C++ <code>IOnlineSession</code>).</td>
+<td data-r="Good for">A game that already uses these nodes, or a plugin (for example a generic multiplayer menu) that calls them.</td>
+</tr>
+</tbody></table></div>
+<p>The second way works because Nectryn registers itself as an Online Subsystem named <code>Nectryn</code>. The plugin ships its own <code>Config/<wbr>Engine.<wbr>ini</code> with a module redirect so the engine finds it, and it never sets <code>Default<wbr>Platform<wbr>Service</code> for you. To make the engine&#39;s standard nodes use Nectryn, set <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code> in <code>Config\Default<wbr>Engine.<wbr>ini</code> (<a href="installation.html#2-installation">Section 2</a> has the exact lines). A game that uses Steam or EOS as the default keeps them, and can still call the Nectryn nodes, which always talk to Nectryn.</p>
+<blockquote>
+<p><strong>Note: what the standard path cannot do.</strong> The engine&#39;s <code>Join Session</code> has no pin for a password, so Nectryn refuses a session that has one (the log says to use <code>Join Game Session</code> with the password instead). Listed and Access are also Nectryn settings: a session created through the standard interface is always Public and listed. The engine&#39;s session interface also has no kick or ban; <code>Kick Player</code> and <code>Ban Player</code> (<a href="#49-kick-and-ban">4.9</a>) are Nectryn nodes and work on a host however the session was created. Use the Nectryn nodes for these.</p>
+</blockquote>
+<p>The rest of this section describes the Nectryn nodes. Where the standard interface does the same thing, a note says so (see <a href="#411-using-unreals-standard-session-nodes">4.11</a>).</p>
+<h2 id="42-hosting-a-session">4.2 Hosting a session<a class="anc" href="#42-hosting-a-session" aria-label="Link to this section">#</a></h2>
+<p>To host, call <strong>Create Game Session</strong> and, when it succeeds, move everyone to the map where the game happens (the lobby). Then register the players in the Game Mode of that map (see &quot;Count the players&quot; below), or the list shows a wrong player count.</p>
+<figure><button type="button" data-g="img/04-create-session-graph-a-4f26.webp" aria-label="Enlarge the picture"><img src="img/04-create-session-graph-a-4f26.webp" alt="A Blueprint graph that creates a session and travels to the lobby (upper left)" width="735" height="620" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/04-create-session-graph-b-55c4.webp" aria-label="Enlarge the picture"><img src="img/04-create-session-graph-b-55c4.webp" alt="A Blueprint graph that creates a session and travels to the lobby (upper middle)" width="600" height="620" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/04-create-session-graph-c-01cd.webp" aria-label="Enlarge the picture"><img src="img/04-create-session-graph-c-01cd.webp" alt="A Blueprint graph that creates a session and travels to the lobby (upper right)" width="690" height="290" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/04-create-session-graph-d-a2cd.webp" aria-label="Enlarge the picture"><img src="img/04-create-session-graph-d-a2cd.webp" alt="A Blueprint graph that creates a session and travels to the lobby (lower left)" width="510" height="170" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/04-create-session-graph-e-78b3.webp" aria-label="Enlarge the picture"><img src="img/04-create-session-graph-e-78b3.webp" alt="A Blueprint graph that creates a session and travels to the lobby (lower middle)" width="680" height="410" loading="lazy" decoding="async"></button></figure>
+<h3 id="the-session-info-pin">The Session Info pin<a class="anc" href="#the-session-info-pin" aria-label="Link to this section">#</a></h3>
+<p><strong>Create Game Session</strong> takes one structure, <code>Session Info</code> (<code>Nectryn Session Info Input</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="session-name">
+<td data-r="Field"><code>Session Name</code></td>
+<td data-r="What it does">The name players see in the server list. Left empty, it is the nickname of the host and &quot;&#39;s room&quot;, for example &quot;Nova&#39;s room&quot;; a dedicated server uses its own name.</td>
+</tr>
+<tr id="max-players">
+<td data-r="Field"><code>Max Players</code></td>
+<td data-r="What it does">How many players the session takes, spectators included. <code>0</code> means no limit. Can be changed later with <code>Session - Set Max Players</code>. <a href="faq-and-troubleshooting.html#171-frequent-questions">Section 17.1</a> says how many we have tested.</td>
+</tr>
+<tr id="custom-variables">
+<td data-r="Field"><code>Custom Variables</code></td>
+<td data-r="What it does">Your own name/value pairs (for example <code>Mode = Coop</code>, <code>Map = Forest</code>). They travel to the table, show up in every search result and can be used as matchmaking criteria (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</td>
+</tr>
+<tr id="listed">
+<td data-r="Field"><code>Listed</code></td>
+<td data-r="What it does">On (default): the session shows in <code>Find Game Sessions</code>. Off: it is <em>unlisted</em>, and only its session code finds it (<a href="#45-session-codes">4.5</a>).</td>
+</tr>
+<tr id="access">
+<td data-r="Field"><code>Access</code></td>
+<td data-r="What it does"><code>Public</code> (everyone), <code>Friends Only</code> (only the host&#39;s friends) or <code>Private</code> (only its code and invites). <code>Listed</code> off makes the session <code>Private</code> whatever this says.</td>
+</tr>
+<tr id="password">
+<td data-r="Field"><code>Password</code></td>
+<td data-r="What it does">Empty: anyone who finds the session may join. Otherwise players must type this password (<a href="#47-passwords">4.7</a>). At most 128 bytes.</td>
+</tr>
+<tr id="allow-join-by-code">
+<td data-r="Field"><code>Allow Join By Code</code></td>
+<td data-r="What it does">On (default): players can join with the session code. Off: the table refuses the code (<a href="#45-session-codes">4.5</a>).</td>
+</tr>
+</tbody></table></div>
+<h3 id="what-happens-when-you-call-it">What happens when you call it<a class="anc" href="#what-happens-when-you-call-it" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>The plugin creates the session in the game and, when <code>Ask Router To Open Port</code> is on, asks the home router to forward the game port (<a href="connection.html#5-connection">Section 5</a>).</li>
+<li>It registers the session with the table: name, player limit, the game&#39;s <code>Game Id</code> and <code>Game Version</code>, your custom variables, the host&#39;s nickname, listed/access/password. The table adds the host&#39;s public address and returns the session&#39;s id, its code and a private key that only the host knows.</li>
+<li>Only then does <strong>On Create Session Complete</strong> fire (<code>Was Successful</code>, <code>Session Info</code>). If the table does not answer, the session is undone and the event fires with <code>Was Successful</code> off. <strong>On Create Session Failed</strong> also fires, and <code>Session - Get Last Create Failure</code> tells why:</li>
+</ol>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="unreachable">
+<td data-r="Value"><code>Unreachable</code></td>
+<td data-r="Meaning">The table did not answer: it is offline, the address in Project Settings is wrong, or there is no internet.</td>
+</tr>
+<tr id="too-many-from-address">
+<td data-r="Value"><code>Too Many From Address</code></td>
+<td data-r="Meaning">The table is full, or this address already hosts as many sessions as the table allows.</td>
+</tr>
+<tr id="game-budget">
+<td data-r="Value"><code>Game Budget</code></td>
+<td data-r="Meaning">The game used its daily number of new sessions on the table (<a href="errors.html#142-table-and-network">14.2</a>). New ones open again at 00:00 UTC.</td>
+</tr>
+<tr id="refused">
+<td data-r="Value"><code>Refused</code></td>
+<td data-r="Meaning">The table answered with a refusal: wrong settings, a refused server key or player, or a table that is too old.</td>
+</tr>
+<tr id="other">
+<td data-r="Value"><code>Other</code></td>
+<td data-r="Meaning">Any other reason (for example the session already exists).</td>
+</tr>
+</tbody></table></div>
+<ol start="4">
+<li>After that, every 15 seconds (<code>Heartbeat Seconds</code>) the game sends the table a <em>heartbeat</em> with the current number of players. A session whose host stops sending heartbeats disappears from the list after 45 seconds, so a host that closes the game without leaving does not leave a ghost behind.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> Create a session, then call <strong>Server Travel</strong> with the lobby map (the starter screens do exactly this). <code>Server Travel</code> adds <code>?listen</code> for you. A listen-server session needs the world to be a listen server before other players can enter.</p>
+</blockquote>
+<h3 id="count-the-players">Count the players<a class="anc" href="#count-the-players" aria-label="Link to this section">#</a></h3>
+<p>The table&#39;s player count is how a joining player sees &quot;3/4&quot;. For it to be right, the host&#39;s Game Mode calls two nodes on the subsystem:</p>
+<ul>
+<li><strong>Register Connecting Player</strong> with the new player controller, for example from the Game Mode&#39;s <code>Event OnPostLogin</code>.</li>
+<li><strong>Unregister Connecting Player</strong> with the leaving controller, for example from <code>Event OnLogout</code>.</li>
+</ul>
+<p><code>GM_<wbr>Nectryn_<wbr>Lobby</code> of the starter screens uses them: <code>OnPostLogin</code> adds the player to an array and registers it, <code>OnLogout</code> removes it and unregisters it. When you stop Play in the Editor, Unreal takes the subsystem away before the players leave. So in <code>OnLogout</code> check the <strong>Nectryn Subsystem</strong> with <strong>Is Valid</strong> and a <strong>Branch</strong> before <strong>Unregister Connecting Player</strong>, as the starter screens do. Without it the Message Log shows <em>Accessed None</em> on every stop; nothing else goes wrong. If you create sessions through Unreal&#39;s standard nodes (<a href="#411-using-unreals-standard-session-nodes">4.11</a>), the engine does this counting for you.</p>
+<h3 id="other-host-events-and-nodes">Other host events and nodes<a class="anc" href="#other-host-events-and-nodes" aria-label="Link to this section">#</a></h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node or event</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr id="session-close-for-everyone">
+<td data-r="Node or event"><code>Session - Close For Everyone</code></td>
+<td data-r="Use">Ends the match and tells every guest, so they read &quot;the host left&quot; at once instead of waiting for a timeout (<a href="#410-leaving-a-session">Section 4.10</a>).</td>
+</tr>
+<tr id="on-session-ended-on-session-lost">
+<td data-r="Node or event"><code>On Session Ended</code> / <code>On Session Lost</code></td>
+<td data-r="Use">These fire on <strong>guests</strong>, not on the host. A host whose session the table forgot is listed again on its own.</td>
+</tr>
+<tr id="on-reachability-changed-get-reachability">
+<td data-r="Node or event"><code>On Reachability Changed</code> / <code>Get Reachability</code></td>
+<td data-r="Use">Whether the table could reach the host from outside: <code>Unknown</code>, <code>Checking</code>, <code>Players Can Reach You</code>, <code>Players Cannot Reach You</code>. Show the host a hint when it is the last one (<a href="connection.html#52-what-the-host-does">Section 5.2</a>).</td>
+</tr>
+<tr id="request-reachability-recheck">
+<td data-r="Node or event"><code>Request Reachability Recheck</code></td>
+<td data-r="Use">Run the reachability test again, for a &quot;Test again&quot; button.</td>
+</tr>
+<tr id="on-session-unlisted-for-idle-relist-session">
+<td data-r="Node or event"><code>On Session Unlisted For Idle</code> / <code>Relist Session</code></td>
+<td data-r="Use">With <code>Unlist Idle Session After Minutes</code> above 0, a host alone for that long is taken off the list (its code keeps working, unless <code>Allow Join By Code</code> is off). Ask &quot;Keep waiting?&quot;; <code>Relist Session</code> puts it back. A player joining also puts it back. Dedicated servers are never unlisted.</td>
+</tr>
+<tr id="table-get-status-table-check-status-on-table-status">
+<td data-r="Node or event"><code>Table - Get Status</code>, <code>Table - Check Status</code>, <code>On Table Status Changed</code></td>
+<td data-r="Use">Whether the table answers (<code>Unknown</code>, <code>Online</code>, <code>Offline</code>). A check runs at most once every 10 seconds. Use it to show &quot;Server offline&quot; in the menu before the player tries anything.</td>
+</tr>
+</tbody></table></div>
+<h3 id="changing-a-running-session">Changing a running session<a class="anc" href="#changing-a-running-session" aria-label="Link to this section">#</a></h3>
+<p>All of these are <em>host only</em>, take effect on the table at once, and finish with <strong>On Session Update Complete</strong> (<code>Result</code>, <code>Max Players</code>, <code>Listed</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody><tr id="session-set-max-players">
+<td data-r="Node"><code>Session - Set Max Players</code></td>
+<td data-r="What it changes">The player limit. Below the number already inside nobody is sent away; the game only turns new players away (&quot;Server full.&quot;).</td>
+</tr>
+<tr id="session-set-listed">
+<td data-r="Node"><code>Session - Set Listed</code></td>
+<td data-r="What it changes">Puts the session on the list or takes it off.</td>
+</tr>
+<tr id="session-set-access">
+<td data-r="Node"><code>Session - Set Access</code></td>
+<td data-r="What it changes"><code>Public</code>, <code>Friends Only</code> or <code>Private</code>.</td>
+</tr>
+<tr id="session-set-password">
+<td data-r="Node"><code>Session - Set Password</code></td>
+<td data-r="What it changes">Sets or clears the password.</td>
+</tr>
+<tr id="session-new-code">
+<td data-r="Node"><code>Session - New Code</code></td>
+<td data-r="What it changes">A new session code; the old one stops working (<a href="#45-session-codes">4.5</a>).</td>
+</tr>
+<tr id="session-set-allow-join-by-code">
+<td data-r="Node"><code>Session - Set Allow Join By Code</code></td>
+<td data-r="What it changes">Whether players can join with the session code (<a href="#45-session-codes">4.5</a>).</td>
+</tr>
+</tbody></table></div>
+<p>The result is one of <code>Updated</code>, <code>Not Hosting</code> (this game hosts no session), <code>Not Supported</code> (an older table), <code>Too Many Tries</code> or <code>Failed</code>. Read the current values back with <code>Session - Get Max Players</code>, <code>Session - Is Listed</code>, <code>Session - Get Access</code>, <code>Session - Has Password</code> and <code>Session - Is Join By Code Allowed</code>.</p>
+<h2 id="43-the-server-list">4.3 The server list<a class="anc" href="#43-the-server-list" aria-label="Link to this section">#</a></h2>
+<p>A joining player asks the table for the list, picks a row and joins it.</p>
+<figure><button type="button" data-g="img/04-server-list-d6c5-g.webp" aria-label="Enlarge the picture"><img src="img/04-server-list-d6c5.webp" alt="The server list screen with several sessions" width="1100" height="572" loading="lazy" decoding="async"></button></figure>
+<ol>
+<li>Call <strong>Find Game Sessions</strong> (<code>Max Search Results</code>, default 10).</li>
+<li>When <strong>On Find Sessions Complete</strong> fires, you get an array of <code>Session Results</code> (<code>Nectryn Session Info Output</code>). The event also fires when the search failed, so first call <strong>Session - Did Last Find Fail</strong>. When it is true, show <strong>Text - Describe Find Failure</strong> with its <code>Reason</code> and ignore the rows (they are the ones of the search before). When it is false, an empty array means there are no sessions. Otherwise show the rows in a list.</li>
+<li>Call <strong>Join Game Session</strong> with the <code>Session Index</code> of the row the player chose.</li>
+<li>Listen to <strong>On Join Session Result</strong> and show a message for each <code>Result</code> of the table in 4.5. <code>Text - Describe Join Result</code> gives a ready line.</li>
+</ol>
+<p>&quot;Refresh&quot; is simply calling <strong>Find Game Sessions</strong> again.</p>
+<p>The table only returns sessions of <em>your</em> game and <em>your</em> version: <code>Game Id</code> and <code>Game Version</code> in the settings (<a href="configuration.html#3-configuration">Section 3</a>). A player on version 1.1 does not see sessions of version 1.0. Sessions that are off the list (unlisted, Private, a queue match) are never in this list.</p>
+<p>Each result carries:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="session-name-session-index">
+<td data-r="Field"><code>Session Name</code>, <code>Session Index</code></td>
+<td data-r="Meaning">The name and the index to give to <code>Join Game Session</code>.</td>
+</tr>
+<tr id="host-name-host-display-name">
+<td data-r="Field"><code>Host Name</code>, <code>Host Display Name</code></td>
+<td data-r="Meaning">The host&#39;s nickname. <code>Host Display Name</code> adds the tag on tables that use tagged nicknames (<code>marco #4432</code>). For a dedicated server, the <code>Server Name</code> setting.</td>
+</tr>
+<tr id="current-players-max-players">
+<td data-r="Field"><code>Current Players</code>, <code>Max Players</code></td>
+<td data-r="Meaning">The &quot;3/4&quot; of the row.</td>
+</tr>
+<tr id="ping-distance-km">
+<td data-r="Field"><code>Ping</code>, <code>Distance Km</code></td>
+<td data-r="Meaning">Measured ping in milliseconds and distance in kilometres; <code>-1</code> when not measured (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</td>
+</tr>
+<tr id="access-2">
+<td data-r="Field"><code>Access</code></td>
+<td data-r="Meaning"><code>Public</code> or <code>Friends Only</code> in a list.</td>
+</tr>
+<tr id="has-password">
+<td data-r="Field"><code>Has Password</code></td>
+<td data-r="Meaning">The session asks for a password. The password itself never comes to the client.</td>
+</tr>
+<tr id="verified-dedicated-server-host-name-checked-host-is-friend">
+<td data-r="Field"><code>Verified Dedicated Server</code>, <code>Host Name Checked</code>, <code>Host Is Friend</code></td>
+<td data-r="Meaning">Trust hints for the list (Sections <a href="players-and-accounts.html#7-players-and-accounts">7</a>, <a href="friends.html#9-friends">9</a>, <a href="dedicated-servers.html#10-dedicated-servers">10</a>).</td>
+</tr>
+<tr id="custom-variables-2">
+<td data-r="Field"><code>Custom Variables</code></td>
+<td data-r="Meaning">The host&#39;s variables. <code>Session Variable - Value As String</code> turns any variable into text for a label.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Tip:</strong> Put a lock icon on rows where <code>Has Password</code> is on, and open the password box before calling <code>Join Game Session</code> (see <a href="#47-passwords">4.7</a>).</p>
+</blockquote>
+<h3 id="when-the-connection-fails-after-joined">When the connection fails after <code>Joined</code><a class="anc" href="#when-the-connection-fails-after-joined" aria-label="Link to this section">#</a></h3>
+<p><code>Joined</code> only means that the travel started. The host can still turn the player away, or never answer. Then <strong>On Join Refused</strong> fires, once, with a <code>Reason</code>:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Reason</code></th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody><tr id="password-2">
+<td data-r="Reason"><code>Password</code></td>
+<td data-r="What happened">The session has a password, and this join came without it or with an old one.</td>
+</tr>
+<tr id="banned">
+<td data-r="Reason"><code>Banned</code></td>
+<td data-r="What happened">The host banned this player.</td>
+</tr>
+<tr id="full">
+<td data-r="Reason"><code>Full</code></td>
+<td data-r="What happened">The session filled up first, or the last seat is held for a player who dropped.</td>
+</tr>
+<tr id="other-version">
+<td data-r="Reason"><code>Other Version</code></td>
+<td data-r="What happened">The host runs a build that cannot play with this one.</td>
+</tr>
+<tr id="host-closed">
+<td data-r="Reason"><code>Host Closed</code></td>
+<td data-r="What happened">The host closed the session during the join.</td>
+</tr>
+<tr id="unreachable-2">
+<td data-r="Reason"><code>Unreachable</code></td>
+<td data-r="What happened">The host never answered, or no connection to it could be made.</td>
+</tr>
+<tr id="other-2">
+<td data-r="Reason"><code>Other</code></td>
+<td data-r="What happened">Anything else, for example a refusal written by your own Game Mode. <code>Detail</code> has the text the host sent.</td>
+</tr>
+</tbody></table></div>
+<p>The engine then opens the default map again, so a message shown at that moment is lost. Show it in the menu that opens next. The short way is the text <strong>Nectryn Last Message</strong> (<a href="#410-leaving-a-session">Section 4.10</a>). To do it yourself, in the menu&#39;s <code>Event Construct</code>:</p>
+<ol>
+<li>Call <strong>Session - Get Last Join Refusal</strong>. When <code>Reason</code> is not <code>None</code>, show <strong>Text - Describe Join Refusal</strong>.</li>
+<li>Do the same with <strong>Session - Get Last End Reason</strong> and <strong>Text - Describe Session End</strong> (<a href="#410-leaving-a-session">4.10</a>).</li>
+<li>Call <strong>Session - Clear Last Reasons</strong>, so the same message does not come back the next time the menu opens.</li>
+<li>Call <strong>Find Game Sessions</strong> for a fresh list.</li>
+</ol>
+<p>When no connection could be opened at all, the player never leaves the menu: bind <strong>On Join Refused</strong> there too and show the same text. After it, add a <code>Delay</code> of 1 second and call <strong>Session - Clear Last Reasons</strong>, so the message does not come back when the menu is built again. Keep the <code>Delay</code>: when the default map does open again, it ends together with the old menu, and the new one still finds the reason. Opening another level does not cancel a join that is still waiting: Unreal keeps trying behind your menu. If it gives up, this event fires and the default map opens again.</p>
+<p>Join Best Session and the queue do not fire this event: they try the next session by themselves. When they give up, <code>Session - Get Last Join Refusal</code> has the reason of the last refused try. A rejoin reports with <code>On Rejoin Failed</code> (<a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>).</p>
+<h2 id="44-the-local-network-shortcut">4.4 The local-network shortcut<a class="anc" href="#44-the-local-network-shortcut" aria-label="Link to this section">#</a></h2>
+<p>When the host and the joining player share one home or office network, they have the same public address. The table notices this (it sees both) and the joining player then connects to the host&#39;s <em>internal</em> address instead of its public one. Players in the same house join without any port opening at all, and without leaving the building. There is nothing to configure and no node to call; it is part of every join.</p>
+<h2 id="45-session-codes">4.5 Session codes<a class="anc" href="#45-session-codes" aria-label="Link to this section">#</a></h2>
+<p>Every session on the table has a code, written <code>XXX-XXX-XXX</code>. It lets a friend join a session that is not in the list (unlisted or Private), or one the friend cannot find easily.</p>
+<figure><button type="button" data-g="img/04-session-code-c715-g.webp" aria-label="Enlarge the picture"><img src="img/04-session-code-c715.webp" alt="The Output Log after Nectryn.Code on the host (the log hides most of the code; your screen shows it whole with Session - Get Code)" width="1100" height="236" loading="lazy" decoding="async"></button></figure>
+<p id="for-the-host"><strong>For the host</strong></p>
+<ul>
+<li><code>Session - Get Code</code> returns the code (empty before the table answers, for a queue match, while <code>Allow Join By Code</code> is off, and on a table too old to have session codes). Show it in the lobby so the host can read it out or copy it.</li>
+<li><code>On Session Code Changed</code> fires whenever the code appears, changes or goes away. It changes by itself in one case: if the table forgets the session (for example the host was silent for more than 45 seconds) the plugin registers it again and it gets a new code.</li>
+<li><code>Session - New Code</code> asks for another code; the old one stops working at once. The answer is <strong>On Session New Code Complete</strong> (<code>Result</code>, <code>Code</code>, <code>Retry After Seconds</code>). At most 10 new codes per address in 10 minutes.</li>
+<li><code>Session - Set Allow Join By Code</code> turns the code off and on: see &quot;A session that takes nobody by code&quot; below.</li>
+</ul>
+<p id="for-the-joining-player"><strong>For the joining player</strong></p>
+<ul>
+<li><code>Session - Normalize Code</code> takes whatever the player typed and returns it as <code>XXX-XXX-XXX</code>, or empty when it cannot be a code. Dashes, spaces and letter case do not matter. Use it to enable or disable the &quot;Join&quot; button as the player types.</li>
+<li><code>Session - Join By Code</code> (<code>Code</code>, <code>Password</code>) finds the session and joins it, listed or not. It ends with <strong>On Join By Code Complete</strong> (<code>Result</code>, <code>Session Info</code>, <code>Host Version</code>, <code>My Version</code>, <code>Retry After Seconds</code>).</li>
+</ul>
+<p>The result is the same list for every way of joining (list, code, friend, invite):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="joined">
+<td data-r="Result"><code>Joined</code></td>
+<td data-r="Meaning">The travel to the host has started. The host can still refuse the player: see &quot;When the connection fails after <code>Joined</code>&quot; in 4.3.</td>
+</tr>
+<tr id="not-found">
+<td data-r="Result"><code>Not Found</code></td>
+<td data-r="Meaning">No such code (or the text is not a code), or the session is gone.</td>
+</tr>
+<tr id="full-2">
+<td data-r="Result"><code>Full</code></td>
+<td data-r="Meaning">The session has no room.</td>
+</tr>
+<tr id="other-version-2">
+<td data-r="Result"><code>Other Version</code></td>
+<td data-r="Meaning">The session runs another version of the game. <code>Host Version</code> and <code>My Version</code> are filled in so you can say &quot;update your game&quot; or &quot;the host must update&quot;. A session of another version is never joined.</td>
+</tr>
+<tr id="own-session">
+<td data-r="Result"><code>Own Session</code></td>
+<td data-r="Meaning">The code belongs to the session this game hosts.</td>
+</tr>
+<tr id="too-many-tries">
+<td data-r="Result"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Too many wrong codes (or passwords) from this address. <code>Retry After Seconds</code> says how long to wait.</td>
+</tr>
+<tr id="friends-only">
+<td data-r="Result"><code>Friends Only</code></td>
+<td data-r="Meaning">The code is right, but the session is Friends Only and the player is not the host&#39;s friend.</td>
+</tr>
+<tr id="code-not-allowed">
+<td data-r="Result"><code>Code Not Allowed</code></td>
+<td data-r="Meaning">The code is right, but the host turned <code>Allow Join By Code</code> off. The player needs an invite, or another way in (below).</td>
+</tr>
+<tr id="not-joinable">
+<td data-r="Result"><code>Not Joinable</code></td>
+<td data-r="Meaning">The friend&#39;s session cannot be joined right now.</td>
+</tr>
+<tr id="password-missing-password-wrong">
+<td data-r="Result"><code>Password Missing</code> / <code>Password Wrong</code></td>
+<td data-r="Meaning">See <a href="#47-passwords">4.7</a>.</td>
+</tr>
+<tr id="not-supported">
+<td data-r="Result"><code>Not Supported</code></td>
+<td data-r="Meaning">The table is older than the plugin and has no session codes.</td>
+</tr>
+<tr id="failed">
+<td data-r="Result"><code>Failed</code></td>
+<td data-r="Meaning">Anything else: no answer, a matchmaking or queue running, a dedicated server trying to join. Also a join that <code>Session - Release Seat</code> stopped, or that a join from the list replaced (below).</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: wrong-code limit.</strong> Each address may guess 10 wrong codes in 10 minutes. After that the table answers &quot;too many requests&quot; for every code, even the right one, until the window passes, and the plugin answers <code>Too Many Tries</code> by itself without asking the table again. A code of another version, or one that the host turned off, counts as a wrong code; a full session does not. With about 35 trillion possible codes this only stops people from scanning. The limit is set on the table (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</p>
+</blockquote>
+<p>If the player was hosting a session and joins another by code, the hosted session is left when the travel starts.</p>
+<p>If the player joins a session from the list (<code>Join Game Session</code>) while <code>Session - Join By Code</code> still waits for the table, the search for the code stops. Its event, <code>On Join By Code Complete</code>, says <code>Failed</code>, and the player goes to the session chosen last.</p>
+<h3 id="a-session-that-takes-nobody-by-code">A session that takes nobody by code<a class="anc" href="#a-session-that-takes-nobody-by-code" aria-label="Link to this section">#</a></h3>
+<p>A session code can be passed on: whoever reads it in a stream or in a chat can use it. When the host wants to decide who comes in, turn the code off.</p>
+<ul>
+<li><strong>When creating the session:</strong> untick <code>Allow Join By Code</code> in <code>Session Info</code>.</li>
+<li><strong>While it is open:</strong> call <code>Session - Set Allow Join By Code</code> (<code>Allow</code>) on the host. It ends with <strong>On Session Update Complete</strong>: <code>Updated</code>, <code>Not Supported</code> (a table older than 1.5.0) or <code>Failed</code> (for example when you turn it on in a queue match, which has no code).</li>
+<li><strong>To read it:</strong> <code>Session - Is Join By Code Allowed</code> is true while the table takes players by code.</li>
+</ul>
+<p>While it is off, <code>Session - Join By Code</code> answers <code>Code Not Allowed</code> and <code>Session - Get Code</code> is empty on the host, so hide your code label when the text is empty. Players already inside stay. Turn it on again, and the same code works.</p>
+<p>Only the code is refused. Who still gets in depends on the access of the session:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>The session is</th>
+<th>Who gets in with the code off</th>
+</tr>
+</thead>
+<tbody><tr id="public-and-on-the-list">
+<td data-r="The session is"><code>Public</code> and on the list</td>
+<td data-r="Who gets in with the code off">Everyone, from the list. Also friends (<code>Friends - Join Friend</code>) and invited players.</td>
+</tr>
+<tr id="friends-only-2">
+<td data-r="The session is"><code>Friends Only</code></td>
+<td data-r="Who gets in with the code off">The host&#39;s friends, from the list or with <code>Friends - Join Friend</code>, and invited players.</td>
+</tr>
+<tr id="private-or-listed-off">
+<td data-r="The session is"><code>Private</code>, or <code>Listed</code> off</td>
+<td data-r="Who gets in with the code off"><strong>Only invited players.</strong></td>
+</tr>
+<tr id="taken-off-the-list-for-being-idle-unlist-idle">
+<td data-r="The session is">Taken off the list for being idle (<code>Unlist Idle Session After Minutes</code>)</td>
+<td data-r="Who gets in with the code off"><strong>Only invited players</strong>, until it is back on the list (<code>Relist Session</code>, or a player who joins).</td>
+</tr>
+</tbody></table></div>
+<p>A password still counts, except for invited players (<a href="#47-passwords">4.7</a>). Steam&#39;s friend list has a rule of its own: see &quot;Join Game&quot; in <a href="friends.html#99-inviting-and-joining-through-steam">Section 9.9</a>.</p>
+<blockquote>
+<p><strong>With a table older than 1.5.0</strong> the option only hides the code. The table ignores it, and the host&#39;s log says so. <code>Session - Get Code</code> is empty, but a player who already knows the code still gets in, and <code>Session - Is Join By Code Allowed</code> stays true. Publish the table of this version to refuse the code (<a href="installation.html#210-update-to-a-new-version">Section 2.10</a>).</p>
+</blockquote>
+<blockquote>
+<p><strong>With a game older than 1.5.0</strong> and a new table, the player who types the code is refused too, but reads <code>Not Found</code>: that build does not know the new result.</p>
+</blockquote>
+<h3 id="give-up-a-join-release-seat">Give up a join: Release Seat<a class="anc" href="#give-up-a-join-release-seat" aria-label="Link to this section">#</a></h3>
+<p>When a join answers <code>Joined</code>, the table holds a seat for this player and the travel starts. If the player does not want to go in after all, call <code>Session - Release Seat</code>. The travel stops, and another player can take the seat at once. Without it, the player would have to enter the session and leave it.</p>
+<p id="when-to-call-it"><strong>When to call it</strong></p>
+<ul>
+<li><strong>In the event that answered <code>Joined</code>:</strong> <code>On Join By Code Complete</code>, <code>On Join Friend Complete</code>, <code>On Invite Accept Complete</code> or <code>On Join Session Result</code>. For example, your Cancel button sets a variable; when the event comes with <code>Joined</code> and the variable is on, call <code>Session - Release Seat</code>.</li>
+<li><strong>Before the answer:</strong> it also cancels a join that is still waiting for the table, so a Cancel button can call it directly. The event of that join fires with <code>Failed</code>, before the node returns. Set a variable first, so that your screen does not show an error.</li>
+<li><strong>A player who is a guest in another match can give up only inside the event.</strong> There the player stays in that match. Right after the event, the travel closes it, and there is no way back. So do not open an &quot;Are you sure?&quot; box at that point: ask before you join.</li>
+</ul>
+<p>If the plugin was also going back to that same session by itself after a drop (<a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>), that stops too. A session this player was hosting does not come back: the join already closed it.</p>
+<p id="what-it-returns"><strong>What it returns</strong></p>
+<p>True: this game does not go to that session. False: nothing was stopped, and the log says why.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Why it is False</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Why it is False">It is too late: the connection to the host is already made, or is closing the match the player was in.</td>
+<td data-r="What to do">Let the level open, then leave the session: open your menu map with <code>Open Level</code> (<a href="#410-leaving-a-session">4.10</a>).</td>
+</tr>
+<tr>
+<td data-r="Why it is False">There is no join to stop.</td>
+<td data-r="What to do">Nothing, if the player is in the menu. If the player is already in the session, leave it as above. To stop only an automatic rejoin, call <code>Rejoin - Cancel</code>. For an invite to a party, which holds no seat, call <code>Party - Leave Party</code>.</td>
+</tr>
+<tr>
+<td data-r="Why it is False"><code>Join Best Session</code> or the queue is running.</td>
+<td data-r="What to do">Call <code>Matchmaking - Cancel Join Best Session</code> or <code>Matchmaking - Leave Queue</code>.</td>
+</tr>
+</tbody></table></div>
+<p>You do not need this node to change your mind for another session: joining a second one before entering the first gives the first seat back by itself.</p>
+<blockquote>
+<p><strong>With a table older than 1.5.0</strong> the travel stops and the node returns True, but the table does not take the seat back. It is free again after about 30 seconds.</p>
+</blockquote>
+<p>To try both from the console, use <code>Nectryn.<wbr>Allow<wbr>Join<wbr>Code</code> and <code>Nectryn.<wbr>Release<wbr>Seat</code> (<a href="console-commands-and-command-line-switches.html#122-hosting-browsing-and-joining">Section 12.2</a>).</p>
+<h2 id="46-public-friends-only-private-and-unlisted">4.6 Public, Friends Only, Private and unlisted<a class="anc" href="#46-public-friends-only-private-and-unlisted" aria-label="Link to this section">#</a></h2>
+<p>Who can find a session is the combination of <code>Listed</code> and <code>Access</code>:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th><code>Access</code></th>
+<th>In <code>Find Game Sessions</code></th>
+<th>By code</th>
+<th>By friends and invites</th>
+<th>Chosen by Join Best Session and the queue</th>
+</tr>
+</thead>
+<tbody><tr id="public-listed">
+<td data-r="Access"><code>Public</code> + Listed</td>
+<td data-r="In Find Game Sessions">Yes, for everyone</td>
+<td data-r="By code">Yes</td>
+<td data-r="By friends and invites">Yes</td>
+<td data-r="Chosen by Join Best Session and the queue">Yes (without a password)</td>
+</tr>
+<tr id="friends-only-3">
+<td data-r="Access"><code>Friends Only</code></td>
+<td data-r="In Find Game Sessions">Only for the host&#39;s friends</td>
+<td data-r="By code">Yes (friends)</td>
+<td data-r="By friends and invites">Yes (friends)</td>
+<td data-r="Chosen by Join Best Session and the queue">Never</td>
+</tr>
+<tr id="private-or-listed-off-2">
+<td data-r="Access"><code>Private</code> (or Listed off)</td>
+<td data-r="In Find Game Sessions">No</td>
+<td data-r="By code">Yes, for anyone with the code</td>
+<td data-r="By friends and invites">Yes (invites)</td>
+<td data-r="Chosen by Join Best Session and the queue">Never</td>
+</tr>
+</tbody></table></div>
+<p>The column <strong>By code</strong> is for a session with <code>Allow Join By Code</code> on, the default. With it off, nobody gets in by code (<a href="#45-session-codes">4.5</a>).</p>
+<p><code>Friends Only</code> needs a table with friends (the one that comes with Nectryn has them, <a href="the-session-table.html#13-the-session-table">Section 13</a>). On a table without them, <code>Session - Set Access</code> answers <code>Not Supported</code> and the session becomes <code>Private</code>.</p>
+<h2 id="47-passwords">4.7 Passwords<a class="anc" href="#47-passwords" aria-label="Link to this section">#</a></h2>
+<p>A host can put a password on a session. Without one (the default) nothing changes.</p>
+<p id="how-it-is-set"><strong>How it is set</strong></p>
+<ul>
+<li>At creation: the <code>Password</code> field of <code>Session Info</code>.</li>
+<li>Later: <code>Session - Set Password</code> (empty text clears it). It ends with <strong>On Session Update Complete</strong>: <code>Updated</code>, <code>Not Supported</code> (table older than the plugin), or <code>Failed</code> (a queue match, or a password over 128 bytes).</li>
+<li><code>Session - Has Password</code> tells whether the hosted session currently asks for one.</li>
+<li>Players already inside stay when the password changes.</li>
+</ul>
+<p id="how-a-joining-player-is-asked"><strong>How a joining player is asked</strong></p>
+<p>The plugin has no password dialog of its own. Your game shows the box. There are two common flows:</p>
+<ol>
+<li><strong>Ask first.</strong> The search result has <code>Has Password</code>. When it is on, open your password box, then call <code>Join Game Session</code> with the <code>Session Index</code> and the typed <code>Password</code>.</li>
+<li><strong>Ask after being told.</strong> Call the join without a password. If the session needs one, the result is <code>Password Missing</code>: show the box and call again with the password.</li>
+</ol>
+<p><code>Join Game Session</code>, <code>Session - Join By Code</code> and <code>Friends - Join Friend</code> all have a <code>Password</code> pin. An invited friend (an invite from the host) gets in without a password, because the host already authorised that player.</p>
+<figure><button type="button" data-g="img/04-password-box-16c6-g.webp" aria-label="Enlarge the picture"><img src="img/04-password-box-16c6.webp" alt="The Output Log when a password-protected session is joined without a password: the result is Password Missing. The rows of the starter server list have no password box, so this is where your game opens its own" width="1100" height="346" loading="lazy" decoding="async"></button></figure>
+<p>For <code>Join Game Session</code> the outcome arrives in <strong>On Join Session Result</strong> (<code>Result</code>, <code>Session Info</code>, <code>Retry After Seconds</code>). <strong>On Join Session Complete</strong> (<code>Was Successful</code>) is the older, simpler event and still fires. The results are the ones in 4.5; for passwords:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="password-missing">
+<td data-r="Result"><code>Password Missing</code></td>
+<td data-r="Meaning">The session needs a password and none was given.</td>
+</tr>
+<tr id="password-wrong">
+<td data-r="Result"><code>Password Wrong</code></td>
+<td data-r="Meaning">The password was wrong.</td>
+</tr>
+<tr id="too-many-tries-2">
+<td data-r="Result"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Too many wrong passwords from this address; wait <code>Retry After Seconds</code>.</td>
+</tr>
+</tbody></table></div>
+<p id="the-attempt-limit"><strong>The attempt limit</strong></p>
+<p>An address may type <strong>10 wrong passwords in 10 minutes</strong>. Then the table answers &quot;too many requests&quot; for <em>every</em> password, including the right one, until the oldest wrong try is 10 minutes old, and the plugin returns <code>Too Many Tries</code> with the seconds to wait. Joins without a password do not count as wrong tries. The limit is a table setting (<code>NECTRYN_<wbr>SESSION_<wbr>PASSWORD_<wbr>TRIES</code>, default 10, <code>0</code> turns it off; <a href="the-session-table.html#13-the-session-table">Section 13</a>). The counts live in the table&#39;s memory, so they reset if the table&#39;s room sleeps or restarts.</p>
+<p id="how-the-password-is-protected"><strong>How the password is protected</strong></p>
+<p>The password is checked by the table, never by the joining game. The table keeps only a salted hash, and neither the password nor the hash is ever sent back. When the password is right, the table gives the player a <em>join ticket</em> that is valid for that session and that password only. The game keeps the ticket in memory and sends it to the host inside the join request; the host checks it by itself and lets the player in. A player who travels straight to the host&#39;s address, skipping the table, is turned away with &quot;This session needs a password&quot; and a player who joins with a ticket someone else used is turned away too. Changing the password invalidates all old tickets. A player who already got in is remembered by the host with a random member key for as long as the session runs, so a map change does not ask for the password again. Kicking a player erases that key.</p>
+<blockquote class="aviso">
+<p><strong>Warning: known limit, a cached list row.</strong> The plugin decides whether to ask for a password from the <em>row it has in memory</em>, not from a fresh answer. If the host sets a password <em>after</em> the player&#39;s last <code>Find Game Sessions</code>, the row still says &quot;no password&quot;. <code>Join Game Session</code> then skips the table&#39;s password check, reports <code>Joined</code> and travels straight to the host. The host turns the player away with &quot;This session needs a password. Join it from the session list or by its code, with the password.&quot; and the game goes back to the default map; <code>Password Missing</code> never comes. <a href="#43-the-server-list">Section 4.3</a> shows how to catch this (&quot;When the connection fails after <code>Joined</code>&quot;). The plugin does not repair the row by itself. So: refresh the list right before showing it, and when a join fails after <code>Joined</code>, call <code>Find Game Sessions</code> again and join the new row (the new row asks for the password). <code>Session - Join By Code</code> does not have this problem, because it always asks the table first.</p>
+</blockquote>
+<blockquote>
+<p><code>Join Best Session</code> and the queue never pick a session with a password.</p>
+</blockquote>
+<h2 id="48-the-player-list-in-a-session">4.8 The player list in a session<a class="anc" href="#48-the-player-list-in-a-session" aria-label="Link to this section">#</a></h2>
+<p>Inside the session the list of players is the engine&#39;s own: the Game State&#39;s <code>Player Array</code> on every machine, with each player&#39;s <code>Player Name</code>. Nectryn adds two things:</p>
+<ul>
+<li><strong><code>Nectryn Player State</code></strong> is a ready-made <code>Player State</code> class that keeps the player&#39;s nickname within the rules of <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>. Use it (or derive from it) as the Player State of your game mode, so that the name shown in the lobby is the nickname the player chose. <code>PS_<wbr>Nectryn_<wbr>Lobby</code> of the starter screens derives from it.</li>
+<li>The lobby widget <code>WB_Lobby</code> of the starter screens shows one <code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code> row per player (avatar, name, tags and a Kick button) built from <code>Struct_<wbr>Nectryn_<wbr>Lobby<wbr>Player</code>. It is a sample for you to change; the plugin does not force a lobby layout on you. The card also has a text for the level of the player, which the new look keeps hidden: <a href="the-starter-screens.html#163-the-screens">Section 16.3</a> shows how to turn it on.</li>
+</ul>
+<figure><button type="button" data-g="img/04-lobby-players-ea5f-g.webp" aria-label="Enlarge the picture"><img src="img/04-lobby-players-ea5f.webp" alt="The lobby of the starter screens with the player list" width="1100" height="483" loading="lazy" decoding="async"></button></figure>
+<h2 id="49-kick-and-ban">4.9 Kick and ban<a class="anc" href="#49-kick-and-ban" aria-label="Link to this section">#</a></h2>
+<p>Only the host can remove a player. The two nodes are in the <strong>Nectryn|Hosting</strong> category and take the <code>Player State</code> of the player to remove.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr id="kick-player-player-to-kick-reason">
+<td data-r="Node"><code>Kick Player</code> (<code>Player To Kick</code>, <code>Reason</code>)</td>
+<td data-r="Effect">The player is sent away. It can join the session again the normal way, but cannot use <em>rejoin</em> (<a href="#410-leaving-a-session">4.10</a> and <a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>) to slip back in. Returns true when it worked.</td>
+</tr>
+<tr id="ban-player-player-to-ban-reason">
+<td data-r="Node"><code>Ban Player</code> (<code>Player To Ban</code>, <code>Reason</code>)</td>
+<td data-r="Effect">Like a kick, and the player can neither rejoin nor join this session again while it runs. Goes through the Game Session&#39;s <code>Ban Player</code>.</td>
+</tr>
+</tbody></table></div>
+<p id="telling-the-player-in-blueprint"><strong>Telling the player, in Blueprint.</strong> The kicked player first sees the connection close. What the game learns next depends on the rejoin settings of that player:</p>
+<ul>
+<li>With <code>Auto Rejoin</code> on (the default) and a player account (<code>Use Player Data</code>), the table tells the game a few seconds later. <strong>On Rejoin Failed</strong> fires with <code>Kicked</code> or <code>Banned</code>, and <code>Session - Get Last End Reason</code> then gives <code>Kicked</code> for both, so the menu can say what happened.</li>
+<li>With <code>Auto Rejoin</code> off, or without a player account, <strong>On Session Ended</strong> fires with <code>Connection Lost</code>, the same as a network failure.</li>
+</ul>
+<p id="the-text-of-reason-needs-c"><strong>The text of <code>Reason</code> needs C++.</strong> It is optional (cut to 512 characters; empty sends &quot;Kicked by host&quot;). It reaches the kicked game as <code>Client Was Kicked</code> on its Player Controller. The engine does not show it, and Blueprint cannot implement that event. To show the text, your game needs a C++ Player Controller that overrides <code>Client<wbr>Was<wbr>Kicked_<wbr>Implementation</code>.</p>
+<p id="how-the-ban-works"><strong>How the ban works.</strong></p>
+<ul>
+<li>The ban list belongs to the <em>host&#39;s running session</em>. It lasts as long as that session exists. There is no unban; ending the session and starting a new one clears it.</li>
+<li>It is checked on every way in: the list, a code, an invite, a rejoin and a direct address. The host refuses with &quot;You are banned from this session.&quot; The banned player gets <strong>On Join Refused</strong> with <code>Banned</code> (<a href="#43-the-server-list">4.3</a>).</li>
+<li>It matches the player&#39;s Nectryn player id and the engine&#39;s net id, never the IP address, so changing network or restarting the router does not help the player.</li>
+<li>A player who creates a <em>new account</em> is a new identity, and a ban cannot stop that.</li>
+<li>A client cannot kick or ban; the node needs the authority Game Mode, so call it on the host.</li>
+</ul>
+<p>For testing, <code>Nectryn.Kick</code> and <code>Nectryn.Ban</code> do the same from the console (<a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>).</p>
+<h2 id="410-leaving-a-session">4.10 Leaving a session<a class="anc" href="#410-leaving-a-session" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><p><strong>A joining player</strong> leaves the game by returning to a menu map (for example with <code>Open Level</code>). The host sees a normal logout.</p>
+</li>
+<li><p><strong>The host</strong> calls <strong>Session - Close For Everyone</strong> and opens the menu map after <strong>On Destroy Session Complete</strong>. Every guest gets <strong>On Session Ended</strong> with <code>Host Left</code> at once, and nobody tries to rejoin. <strong>Destroy Game Session</strong> also ends the session, but tells nobody: players still inside only notice when the connection is lost. If the host&#39;s game simply closes, the session disappears from the list after 45 seconds (<a href="#42-hosting-a-session">4.2</a>).</p>
+</li>
+<li><p><strong>Nobody takes the host&#39;s place.</strong> Nectryn has no host migration: when the host leaves, the match is over for everybody. If it must go on, use a dedicated server (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</p>
+</li>
+<li><p>A player who <em>drops</em> (network failure) is different from one who leaves: if <code>Auto Rejoin</code> is on, the game tries to return to the session by itself (<a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>). A player who leaves on purpose, is kicked or banned, never rejoins.</p>
+</li>
+<li><p><strong>What the guest sees.</strong> On a guest, <strong>On Session Ended</strong> fires once, before the engine opens the default map, so a widget made at that moment is lost with the level. In the menu map, call <strong>Session - Get Last End Reason</strong> on Begin Play and, when it is not <code>None</code>, show <strong>Text - Describe Session End</strong>. Then call <strong>Session - Clear Last Reasons</strong>; without it the reason stays until the next match, and the menu shows the message every time it opens.</p>
+</li>
+</ul>
+<p id="the-short-way-nectryn-last-message"><strong>The short way: Nectryn Last Message.</strong> It is a text that does the above by itself. Open the Widget Blueprint of your menu, find <strong>Nectryn Last Message</strong> in the Palette, under <strong>Nectryn</strong>, and drag it in. There is nothing to wire. It says why the last match ended, or why the last join was refused, and it is empty when there is nothing to say. The menu of the starter screens (<code>WB_MainMenu</code>) has it.</p>
+<ul>
+<li><strong>Clear After Showing</strong> (on) calls <strong>Session - Clear Last Reasons</strong> after the message is shown, so it does not come back the next time the menu opens. Turn it off when your own menu also reads those reasons.</li>
+<li>The font, the color and the rest are those of a normal <strong>Text</strong>. Turn on <strong>Use Screen Style</strong> to take the font and the warning color from the screen style (<a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a>).</li>
+<li>With <code>Auto Rejoin</code> working (<a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>), the message comes only after the plugin gives up going back to the match.</li>
+<li>In C++, include <code>Nectryn<wbr>Last<wbr>Message.<wbr>h</code>; the class is <code>UNectryn<wbr>Last<wbr>Message</code>.</li>
+</ul>
+<p id="opening-the-level-the-player-is-already-in"><strong>Opening the level the player is already in.</strong> When a player starts alone and later wants friends in, create the session and, on <strong>On Create Session Complete</strong>, call <strong>Session - Open This Level To Players</strong> instead of <strong>Server Travel</strong>. The level does not load again, so nothing the player did is lost. Players who join see only actors that replicate.</p>
+<h2 id="411-using-unreals-standard-session-nodes">4.11 Using Unreal&#39;s standard session nodes<a class="anc" href="#411-using-unreals-standard-session-nodes" aria-label="Link to this section">#</a></h2>
+<p>If the game uses the engine&#39;s <code>Create Session</code>, <code>Find Sessions</code>, <code>Join Session</code> and <code>Destroy Session</code>, with <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code>, the same table is used. What changes:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Standard node</th>
+<th>What Nectryn does</th>
+</tr>
+</thead>
+<tbody><tr id="create-session">
+<td data-r="Standard node"><code>Create Session</code></td>
+<td data-r="What Nectryn does">Registers the session on the table (name and player limit from the session settings) and completes when the table has answered. The host still travels to its map with <code>?listen</code> itself.</td>
+</tr>
+<tr id="find-sessions">
+<td data-r="Standard node"><code>Find Sessions</code></td>
+<td data-r="What Nectryn does">Asks the table for the list, filtered by <code>Game Id</code> and <code>Game Version</code>. Results are ordinary <code>Blueprint Session Result</code> rows.</td>
+</tr>
+<tr id="join-session">
+<td data-r="Standard node"><code>Join Session</code></td>
+<td data-r="What Nectryn does">Travels to the host. It refuses a session that has a password (see <a href="#41-two-ways-to-use-nectryn">4.1</a>), and it refuses to join while this game is hosting another session under the same name (destroy it first).</td>
+</tr>
+<tr id="destroy-session">
+<td data-r="Standard node"><code>Destroy Session</code></td>
+<td data-r="What Nectryn does">Removes the session from the table.</td>
+</tr>
+<tr id="register-player-unregister-player">
+<td data-r="Standard node"><code>Register Player</code> / <code>Unregister Player</code></td>
+<td data-r="What Nectryn does">Keep the player count. The engine registers players too, and Nectryn never counts the same player twice, so it is safe to call Nectryn&#39;s two nodes as well.</td>
+</tr>
+</tbody></table></div>
+<p>The standard interface has no session code, kick, password, ban, access or rejoin. Those need the Nectryn nodes.</p>
+<h2 id="412-what-the-starter-screens-show">4.12 What the starter screens show<a class="anc" href="#412-what-the-starter-screens-show" aria-label="Link to this section">#</a></h2>
+<p>The starter screens (added in <a href="installation.html#29-add-the-starter-screens">Section 2.9</a>, explained in <a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>) are a working example of hosting, listing, joining, kicking and the lobby. The only password box is in the line for a room code, under the list of <strong>Find a game</strong> (new look only): it shows when the room of that code has a password. The rows of the list have none. There is no screen for changing a running session. The parts: <code>Map_MainMenu</code> with <code>WB_MainMenu</code> (host and server list, and the text that says why the last match ended), <code>WB_HostOptions</code> (only a <strong>Create room</strong> and a <strong>Back</strong> button; the session is fixed in its graph: 4 players, named after the host), <code>WB_ServerList</code> (the list, and under it a box to join with a room code) and <code>WB_ServerInfo</code> (a row with name, host, players, ping, distance), <code>Map_Lobby</code> with <code>WB_Lobby</code> (the players with a Kick button, the free seats, the room code, the connection route, the Ready and Leave buttons, a Start button when you choose a map for it, an idle box, and the chat panel, which needs <code>Use Player Data</code>) and <code>GM_<wbr>Nectryn_<wbr>Lobby</code>, <code>PC_<wbr>Nectryn_<wbr>Lobby</code> and <code>PS_<wbr>Nectryn_<wbr>Lobby</code> for the host-side counting. The copies in your project are yours to change.</p>
+<blockquote class="aviso">
+<p><strong>Warning:</strong> The Game Instance&#39;s <code>Event Init</code> runs <em>before</em> the engine creates the subsystems, so binding to a Nectryn event there does nothing. Bind in the menu&#39;s <code>Event Construct</code> (<code>GI_Nectryn</code> of the starter screens has an event the menu calls when it opens).</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="configuration.html" rel="prev"><small>Previous</small>3. Configuration</a><a class="prox" href="connection.html" rel="next"><small>Next</small>5. Connection</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#41-two-ways-to-use-nectryn">4.1 Two ways to use Nectryn</a></li><li><a href="#42-hosting-a-session">4.2 Hosting a session</a></li><li class="n4"><a href="#the-session-info-pin">The Session Info pin</a></li><li class="n4"><a href="#what-happens-when-you-call-it">What happens when you call it</a></li><li class="n4"><a href="#count-the-players">Count the players</a></li><li class="n4"><a href="#other-host-events-and-nodes">Other host events and nodes</a></li><li class="n4"><a href="#changing-a-running-session">Changing a running session</a></li><li><a href="#43-the-server-list">4.3 The server list</a></li><li class="n4"><a href="#when-the-connection-fails-after-joined">When the connection fails after Joined</a></li><li><a href="#44-the-local-network-shortcut">4.4 The local-network shortcut</a></li><li><a href="#45-session-codes">4.5 Session codes</a></li><li class="n4"><a href="#a-session-that-takes-nobody-by-code">A session that takes nobody by code</a></li><li class="n4"><a href="#give-up-a-join-release-seat">Give up a join: Release Seat</a></li><li><a href="#46-public-friends-only-private-and-unlisted">4.6 Public, Friends Only, Private and unlisted</a></li><li><a href="#47-passwords">4.7 Passwords</a></li><li><a href="#48-the-player-list-in-a-session">4.8 The player list in a session</a></li><li><a href="#49-kick-and-ban">4.9 Kick and ban</a></li><li><a href="#410-leaving-a-session">4.10 Leaving a session</a></li><li><a href="#411-using-unreals-standard-session-nodes">4.11 Using Unreal&#x27;s standard session nodes</a></li><li><a href="#412-what-the-starter-screens-show">4.12 What the starter screens show</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

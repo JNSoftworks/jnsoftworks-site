@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · Nectryn guide</title>
+<meta name="description" content="Open Edit → Project Settings and scroll to the Plugins section on the left. Click Nectryn. Every setting is grouped under a collapsible category, and…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/configuration.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Configuration · Nectryn guide"><meta property="og:description" content="Open Edit → Project Settings and scroll to the Plugins section on the left. Click Nectryn. Every setting is grouped under a collapsible category, and…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/configuration.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html" aria-current="page">3. Configuration</a><ul><li><a href="#31-where-the-settings-live">3.1 Where the settings live</a></li><li><a href="#32-master-server-the-table-address">3.2 Master Server (the table address)</a></li><li><a href="#33-game-identity">3.3 Game Identity</a></li><li><a href="#34-hosting">3.4 Hosting</a></li><li><a href="#35-reaching-the-host">3.5 Reaching the Host</a></li><li><a href="#36-relay-hole-punch-direct-attempt-and-relay">3.6 Relay (hole punch, direct attempt and relay)</a></li><li><a href="#37-rejoin-and-ping">3.7 Rejoin and Ping</a></li><li><a href="#38-player-data-and-account">3.8 Player Data and Account</a></li><li><a href="#39-friends">3.9 Friends</a></li><li><a href="#310-images">3.10 Images</a></li><li><a href="#311-overriding-from-the-command-line-and-the-environment">3.11 Overriding from the command line and the environment</a></li><li><a href="#312-table-settings-that-affect-the-game">3.12 Table settings that affect the game</a></li><li><a href="#313-files-the-plugin-writes">3.13 Files the plugin writes</a></li><li><a href="#314-a-sensible-starting-configuration">3.14 A sensible starting configuration</a></li><li><a href="#315-screens">3.15 Screens</a></li></ul></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="3-configuration">3. Configuration</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#31-where-the-settings-live">3.1 Where the settings live</a></li><li><a href="#32-master-server-the-table-address">3.2 Master Server (the table address)</a></li><li><a href="#33-game-identity">3.3 Game Identity</a></li><li><a href="#34-hosting">3.4 Hosting</a></li><li><a href="#35-reaching-the-host">3.5 Reaching the Host</a></li><li><a href="#36-relay-hole-punch-direct-attempt-and-relay">3.6 Relay (hole punch, direct attempt and relay)</a></li><li><a href="#37-rejoin-and-ping">3.7 Rejoin and Ping</a></li><li><a href="#38-player-data-and-account">3.8 Player Data and Account</a></li><li><a href="#39-friends">3.9 Friends</a></li><li><a href="#310-images">3.10 Images</a></li><li><a href="#311-overriding-from-the-command-line-and-the-environment">3.11 Overriding from the command line and the environment</a></li><li><a href="#312-table-settings-that-affect-the-game">3.12 Table settings that affect the game</a></li><li><a href="#313-files-the-plugin-writes">3.13 Files the plugin writes</a></li><li><a href="#314-a-sensible-starting-configuration">3.14 A sensible starting configuration</a></li><li><a href="#315-screens">3.15 Screens</a></li></ul></details><!--g--><h2 id="31-where-the-settings-live">3.1 Where the settings live<a class="anc" href="#31-where-the-settings-live" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Edit → Project Settings</strong> and scroll to the <strong>Plugins</strong> section on the left. Click <strong>Nectryn</strong>. Every setting is grouped under a collapsible category, and every setting has a tooltip with the same explanation you will read here.</p>
+<figure><button type="button" data-g="img/03-settings-overview-f8a1.webp" aria-label="Enlarge the picture"><img src="img/03-settings-overview-f8a1.webp" alt="Project Settings, Plugins, Nectryn, categories collapsed" width="745" height="685" loading="lazy" decoding="async"></button></figure>
+<p>The settings are saved to <code>Config\Default<wbr>Engine.<wbr>ini</code>, in the section <code>[/<wbr>Script/<wbr>Nectryn.<wbr>Nectryn<wbr>Settings]</code>, so they go into source control with the project and travel into every packaged build. You can edit the <code>.ini</code> by hand; the property name is the line&#39;s left side (shown in the tables as <code>ini name</code>).</p>
+<p>At run time you can override a few of them without touching the project, from the command line (<a href="#311-overriding-from-the-command-line-and-the-environment">Section 3.11</a>, full list in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>).</p>
+<blockquote>
+<p><strong>Two defaults to check first.</strong> <code>Server Address</code> defaults to <code>http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:<wbr>8787/<wbr>api</code> (the table running on your own computer with <code>npm run dev</code>; other players cannot reach it), and <code>Use Player Data</code> defaults to <strong>off</strong>. The first is right while you test on one PC (<a href="installation.html#24-check-that-it-works">Section 2.4</a> starts that table); change it to your published table before anybody else plays. Most games that want accounts, friends or the chat turn the second on; parties work without it.</p>
+</blockquote>
+<h2 id="32-master-server-the-table-address">3.2 Master Server (the table address)<a class="anc" href="#32-master-server-the-table-address" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Server Address</strong> (<code>ServerApiUrl</code>)</td>
+<td data-r="Default"><code>http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:<wbr>8787/<wbr>api</code></td>
+<td data-r="What it does">Address of the session table, <strong>including the <code>/api</code> part</strong>, for example <code>&quot;https://<wbr>your-table.<wbr>example.<wbr>com/<wbr>api&quot;</code>. A trailing <code>/</code> is removed. Empty falls back to the default. The default is the table on your own PC (<code>npm run dev</code>). Overridden by <code>-Nectryn<wbr>Master<wbr>Url=</code> on the command line.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Heartbeat Seconds</strong> (<code>Heartbeat<wbr>Seconds</code>)</td>
+<td data-r="Default">15</td>
+<td data-r="What it does">How often a host tells the table it is still alive. Keep it well under the table&#39;s own timeout (45 seconds by default). Minimum 1.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Request Timeout Seconds</strong> (<code>Request<wbr>Timeout<wbr>Seconds</code>)</td>
+<td data-r="Default">10</td>
+<td data-r="What it does">How long the plugin waits for any answer from the table before giving up. Minimum 1.</td>
+</tr>
+</tbody></table></div>
+<figure><button type="button" data-g="img/03-master-server-7536.webp" aria-label="Enlarge the picture"><img src="img/03-master-server-7536.webp" alt="Master Server and Game Identity categories" width="760" height="912" loading="lazy" decoding="async"></button></figure>
+<blockquote>
+<p><strong>Writing the address by hand?</strong> Keep the quotes: <code>Server<wbr>Api<wbr>Url=&quot;https://<wbr>your-table.<wbr>example.<wbr>com/<wbr>api&quot;</code>. Without them Unreal cuts the line at <code>//</code>. Project Settings add the quotes for you.</p>
+</blockquote>
+<h2 id="33-game-identity">3.3 Game Identity<a class="anc" href="#33-game-identity" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Game Id</strong> (<code>GameId</code>)</td>
+<td data-r="Default">empty (uses the project name)</td>
+<td data-r="What it does">Separates your game from other games that share the same table. Hosts register under it and searches are filtered by it. If you use accounts (<code>Use Player Data</code>), this id must also be listed in the table&#39;s <code>NECTRYN_GAMES</code> variable.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Game Version</strong> (<code>GameVersion</code>)</td>
+<td data-r="Default">empty (uses the project version, or <code>1.0</code>)</td>
+<td data-r="What it does">Players only see sessions that have the same version. Raise it when a new build cannot play with the old one. Empty uses <code>Project Settings → Description → Project Version</code>.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Set <code>Game Id</code> yourself.</strong> Leaving it empty works, but two projects with the same name would then see each other&#39;s sessions. If you keep one copy of your game per engine version, give each copy its own id too, so that a host on one engine does not show in the list of the other.</p>
+</blockquote>
+<h2 id="34-hosting">3.4 Hosting<a class="anc" href="#34-hosting" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Game Port</strong> (<code>GamePort</code>)</td>
+<td data-r="Default">7777</td>
+<td data-r="What it does">The port announced to the table. If that port is taken on the host&#39;s computer, the game opens on the next free one and the table gets the real port. To announce a different port on purpose, for example when your router forwards 7999 to 7777, start the host with <code>-Nectryn<wbr>Port=<wbr>7999</code>: it is announced as it is. Range 1 to 65535.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Unlist Idle Session After Minutes</strong> (<code>Unlist<wbr>Idle<wbr>Session<wbr>Minutes</code>)</td>
+<td data-r="Default">0 (never)</td>
+<td data-r="What it does">A listen-server host that stays alone in its session for this long is taken off the list; its session code keeps working, unless <strong>Allow Join By Code</strong> is off (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>). The session stays on the table, and <strong>On Session Unlisted For Idle</strong> fires so the game can ask &quot;keep waiting?&quot;. <strong>Relist Session</strong> puts it back; a player joining also puts it back. A session that is hidden on purpose is left alone. Dedicated servers are never unlisted.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Server Name</strong> (<code>ServerName</code>)</td>
+<td data-r="Default">empty</td>
+<td data-r="What it does">The host name a <strong>dedicated server</strong> shows in the list (read with <strong>Get Server Name</strong>). Empty uses the session&#39;s name. A listen-server host shows the player&#39;s nickname instead. Overridden by <code>-Nectryn<wbr>Server<wbr>Name=</code>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Advertised Address</strong> (<code>Advertised<wbr>Address</code>)</td>
+<td data-r="Default">empty</td>
+<td data-r="What it does">A fixed address to announce, for dedicated servers that are not on the same machine as the table. Empty lets the table use the address it sees. Overridden by <code>-Nectryn<wbr>Address=</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="35-reaching-the-host">3.5 Reaching the Host<a class="anc" href="#35-reaching-the-host" aria-label="Link to this section">#</a></h2>
+<p>These help a player behind a home router become reachable. <a href="connection.html#5-connection">Section 5</a> explains the whole route.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Ask Router To Open Port</strong> (<code>b<wbr>Ask<wbr>Router<wbr>To<wbr>Open<wbr>Port</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">When hosting, ask the router to forward the game port (UPnP). Works on many home routers and costs about a second.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Router Search Seconds</strong> (<code>Router<wbr>Search<wbr>Seconds</code>)</td>
+<td data-r="Default">3</td>
+<td data-r="What it does">How long to wait for a router on the local network to answer. Only used when the setting above is on.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Answer Reachability Knock</strong> (<code>b<wbr>Answer<wbr>Reachability<wbr>Knock</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Briefly listens on the game port so the table can knock and learn whether players can reach this host.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Knock Window Seconds</strong> (<code>Knock<wbr>Window<wbr>Seconds</code>)</td>
+<td data-r="Default">20</td>
+<td data-r="What it does">How long to keep listening for the UDP knock before releasing the port. (The TCP knock is answered for as long as the session exists, because it does not compete with the game for the port.)</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Public Address Server</strong> (<code>Public<wbr>Address<wbr>Server</code>)</td>
+<td data-r="Default"><code>stun.<wbr>cloudflare.<wbr>com:<wbr>3478</code></td>
+<td data-r="What it does">A STUN server (<code>host:port</code>) used to learn the computer&#39;s public IPv4 address when the table is reached by name, since that connection may go out over IPv6. Empty trusts the address the table sees.</td>
+</tr>
+</tbody></table></div>
+<h2 id="36-relay-hole-punch-direct-attempt-and-relay">3.6 Relay (hole punch, direct attempt and relay)<a class="anc" href="#36-relay-hole-punch-direct-attempt-and-relay" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Enable Hole Punch</strong> (<code>b<wbr>Enable<wbr>Hole<wbr>Punch</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">When a player joins, a hole punch runs together with the direct attempt: both sides learn their public address from the STUN server, swap it through the table&#39;s meeting room and send packets at each other at the same time, which opens most home routers. Costs no relay bandwidth.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Hole Punch Seconds</strong> (<code>Hole<wbr>Punch<wbr>Seconds</code>)</td>
+<td data-r="Default">9</td>
+<td data-r="What it does">How long the hole punch tries, counted from the start of the join. The relay (when on) starts only after both this and the direct time have run out. Values above the engine&#39;s connect limit minus 2 seconds (18 by default) are cut to that. Lowering it makes the relay start sooner.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Direct Connect Seconds</strong> (<code>Direct<wbr>Connect<wbr>Seconds</code>)</td>
+<td data-r="Default">9</td>
+<td data-r="What it does">How long a joining player waits for the host to answer at its own address before calling the direct route failed. Same ceiling of 18 seconds.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Enable Relay Fallback</strong> (<code>b<wbr>Enable<wbr>Relay<wbr>Fallback</code>)</td>
+<td data-r="Default"><strong>off</strong></td>
+<td data-r="What it does">When the direct route and the hole punch have both failed, carry the game traffic through the table&#39;s relay instead of failing. Off by default because every relayed packet uses the relay&#39;s bandwidth (a cost to you) and adds ping.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>The relay is off by default.</strong> Until you turn <strong>Enable Relay Fallback</strong> on, a player who can connect neither directly nor by hole punch cannot join. It is off so that the relay does not use up the Cloudflare free plan for nothing. Voice through the relay (<a href="voice-chat.html#18-voice-chat">Section 18</a>) needs this switch too.</p>
+</blockquote>
+<blockquote>
+<p><strong>Why two switches change the net driver.</strong> Hole punch and relay both need the plugin&#39;s own <code>GameNetDriver</code>. Switching both off (<code>Enable Hole Punch</code> and <code>Enable Relay Fallback</code>) leaves Unreal&#39;s stock driver in place and only the direct route remains.</p>
+</blockquote>
+<h2 id="37-rejoin-and-ping">3.7 Rejoin and Ping<a class="anc" href="#37-rejoin-and-ping" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Auto Rejoin</strong> (<code>bAutoRejoin</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">When the connection to the host really drops (timeout or lost connection, never a leave, kick, ban or the host ending the session) the player rejoins by itself, asking the table for the host&#39;s current address on every try, until the host&#39;s rejoin window ends. Needs a player account on the table (<code>Use Player Data</code>). Off: the rejoin pass is still kept and <strong>Rejoin - Last Session</strong> starts it by hand.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Show Setup Problems On Screen</strong> (<code>b<wbr>Show<wbr>Setup<wbr>Problems</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Outside shipping builds, shows on the screen for 10 seconds what in the project keeps players from meeting: the table address is still this PC, or the session is listed but its level is not open to players. Off: only the Output Log and <strong>On Setup Problem</strong> tell.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Rejoin Window Seconds</strong> (<code>Rejoin<wbr>Window<wbr>Seconds</code>)</td>
+<td data-r="Default">120</td>
+<td data-r="What it does">Host side: how long a player who dropped keeps a reserved seat. The table holds the same limit, at most 600. 0 turns rejoining after a drop off for this host. Range 0 to 600.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Measure Ping</strong> (<code>bMeasurePing</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Times a connection to each listed session so the list and matchmaking show a real ping. Only hosts that answer directly are measured; the rest show -1. Matchmaking uses ping to break near ties.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Ping Timeout Seconds</strong> (<code>Ping<wbr>Timeout<wbr>Seconds</code>)</td>
+<td data-r="Default">1</td>
+<td data-r="What it does">How long to wait for each host before calling its ping unknown. The list waits for the slowest one, so keep it short. Range 0.05 to 10.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Sessions Pinged Per Search</strong> (<code>Max<wbr>Sessions<wbr>Pinged</code>)</td>
+<td data-r="Default">20</td>
+<td data-r="What it does">Only the first sessions of each answer are measured. Range 1 to 50.</td>
+</tr>
+</tbody></table></div>
+<h2 id="38-player-data-and-account">3.8 Player Data and Account<a class="anc" href="#38-player-data-and-account" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Use Player Data</strong> (<code>bUsePlayerData</code>)</td>
+<td data-r="Default"><strong>off</strong></td>
+<td data-r="What it does">Gives the game a player account on the table, sent when hosting, searching and queueing, so the table can fill in trusted <code>@p.&lt;field&gt;</code> values. The nickname and the first-login setup also live on the table. Needs a table with <code>NECTRYN_<wbr>PLAYER_<wbr>FIELDS</code> set and this game&#39;s Game Id in <code>NECTRYN_GAMES</code>. Player files in <code>Saved\Nectryn</code> are kept per table address and Game Id, so changing table never mixes players. Also required for Auto Rejoin and friends.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Encrypt Dedicated Connections</strong> (<code>b<wbr>Encrypt<wbr>Dedicated<wbr>Connections</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Players joining a verified dedicated server get a key from the table with their proof, and the connection is encrypted with Nectryn&#39;s AES-GCM packet component. The game and its servers must use the same setting.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Ask For Account Setup On First Login</strong> (<code>b<wbr>Ask<wbr>For<wbr>Account<wbr>Setup<wbr>On<wbr>First<wbr>Login</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">While a new account&#39;s setup is pending, fire <strong>On Account Setup Needed</strong> with the suggested nickname at every start so the game can show its own setup screen and call <strong>Account - Complete Account Setup</strong>. Off: the table keeps the suggested nickname and the setup is completed without asking.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Lost Account Recovery Days</strong> (<code>Lost<wbr>Account<wbr>Recovery<wbr>Days</code>)</td>
+<td data-r="Default">30</td>
+<td data-r="What it does">When the table stops knowing an account that has a chosen nickname or progress, the player gets a provisional account at once and the old one is looked for again at every start (at most once every 6 hours) for this many days. Used only when the table does not say its own number.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>When Lost Account Returns</strong> (<code>When<wbr>Lost<wbr>Account<wbr>Returns</code>)</td>
+<td data-r="Default">Ask</td>
+<td data-r="What it does">What happens when a lost account answers again. <strong>Ask</strong>: fire <strong>On Lost Account Found</strong> so the game asks the player (<strong>Account - Restore Lost Account</strong> or <strong>Account - Keep Current Account</strong>); when nothing is bound to the event the old account is restored. <strong>Restore</strong>: go back to the old account without asking. <strong>Keep Current</strong>: keep the current account and take the old nickname.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Allow Sign In With Google</strong> (<code>b<wbr>Allow<wbr>Sign<wbr>In<wbr>With<wbr>Google</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Lets players sign in with Google in the system browser (Windows, Mac and Linux desktops). Phones use the ID token setting below. The table must offer it (<code>NECTRYN_<wbr>ACCOUNTS</code> with <code>google</code> and its own Google client). The game never holds the client secret.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Allow Sign In With Google ID Token</strong> (<code>b<wbr>Allow<wbr>Google<wbr>Id<wbr>Token<wbr>Sign<wbr>In</code>)</td>
+<td data-r="Default">off</td>
+<td data-r="What it does">For phones and any platform where the game gets the Google sign-in itself: the game asks Google for an ID token (on Android with Credential Manager, using the nonce from <strong>Account - Request Google Sign In Nonce</strong>) and hands it over with <strong>Account - Login With Platform Proof</strong> (Google). Needs <strong>Use Player Data</strong>. The table must offer it (<code>NECTRYN_<wbr>ACCOUNTS</code> with <code>google</code>, and your app&#39;s client ids in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>). Off: Login With Platform Proof refuses Google. See <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Create Guest Player Only On Request</strong> (<code>b<wbr>Create<wbr>Guest<wbr>Player<wbr>Only<wbr>On<wbr>Request</code>)</td>
+<td data-r="Default">off</td>
+<td data-r="What it does">Off: the plugin makes this PC&#39;s guest (Device) player by itself the first time it needs one. On: it does not; with no stored player the account state is <strong>Sign In Needed</strong> until the game calls <strong>Account - Play Online As Guest</strong> or the player signs in. Needs <strong>Use Player Data</strong>. See <a href="players-and-accounts.html#711-a-guest-only-when-the-player-chooses">Section 7.11</a>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Sign In Timeout Seconds</strong> (<code>Sign<wbr>In<wbr>Timeout<wbr>Seconds</code>)</td>
+<td data-r="Default">300</td>
+<td data-r="What it does">How long a sign-in waits for the player to finish in the browser before it ends with Timed Out. Range 30 to 1800.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Sign In Done Page Text</strong> (<code>Sign<wbr>In<wbr>Done<wbr>Page<wbr>Text</code>)</td>
+<td data-r="Default">&quot;Signed in. You can close this tab and go back to the game.&quot;</td>
+<td data-r="What it does">The line the browser tab shows after signing in. Plain text in any language.</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p><strong>Warning: accounts also turn on the written chat.</strong> With <code>Use Player Data</code> on, the table that comes with the plugin lets players write to each other, also strangers in the same match. No terms are asked and nobody is muted automatically until you set it up on the table. Players see a chat only if your game has a chat screen, and the lobby of the starter screens has one. Before you publish, decide on these table settings:</p>
+<ul>
+<li><code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code> (empty): the version of the terms players must accept before writing. Read the warning in <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a> before you set it.</li>
+<li><code>NECTRYN_<wbr>MUTE_<wbr>REPORTS</code> (<code>0</code>, off): how many players must report someone before the table mutes them.</li>
+<li><code>NECTRYN_<wbr>CHAT_<wbr>STARTS_<wbr>ON</code> (<code>true</code>): set <code>false</code> to keep the chat off until the player turns it on (your game calls <code>Chat - Set Enabled</code>).</li>
+<li><code>NECTRYN_<wbr>CHAT_<wbr>ROOM</code> (<code>true</code>): set <code>false</code> to turn off the chat of the match. <code>NECTRYN_CHAT</code> set to <code>false</code> turns off every chat.</li>
+</ul>
+<p>They are all in <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>, and <a href="friends.html#97-chat-and-reports">Section 9.7</a> explains the chat. To make a game without chat, you can also turn off <code>Chat Enabled</code> in the project (<a href="#39-friends">Section 3.9</a>).</p>
+</blockquote>
+<figure><button type="button" data-g="img/03-player-data-account-b1a6.webp" aria-label="Enlarge the picture"><img src="img/03-player-data-account-b1a6.webp" alt="Player Data and Account categories" width="760" height="620" loading="lazy" decoding="async"></button></figure>
+<h2 id="39-friends">3.9 Friends<a class="anc" href="#39-friends" aria-label="Link to this section">#</a></h2>
+<p>Friends need <code>Use Player Data</code> and a table that offers friends (the one that comes with Nectryn does). On a table without them the friend state is <em>Not Supported</em> and nothing else changes.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Use Friends</strong> (<code>bUseFriends</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Gives the player a friend list on the table: a friend id and a friend code, requests by nickname or code, removing and blocking. Dedicated servers never use friends.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Max Pending Invites</strong> (<code>Max<wbr>Pending<wbr>Invites</code>)</td>
+<td data-r="Default">2</td>
+<td data-r="What it does">How many invites a player may have waiting at once. The table caps it with its own <code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>INVITES</code> (at most 8). One more answers <em>Too Many Pending</em>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Invite Lifetime Seconds</strong> (<code>Invite<wbr>Lifetime<wbr>Seconds</code>)</td>
+<td data-r="Default">120</td>
+<td data-r="What it does">How long an invite waits before it turns <em>Expired</em>. Range 10 to 3600; the table caps it with <code>NECTRYN_<wbr>INVITE_<wbr>TTL</code>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Import Platform Friends</strong> (<code>b<wbr>Import<wbr>Platform<wbr>Friends</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Brings the player&#39;s Steam friends who play the game into the friend list (they become friends only when both lists hold each other). The player can turn it off with <strong>Friends - Set Import Platform Friends</strong>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Auto Accept Platform Invites</strong> (<code>b<wbr>Auto<wbr>Accept<wbr>Platform<wbr>Invites</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">An invite that arrives through Steam is accepted at once, so the player joins as Steam promised. Off: it waits in <strong>Invite - Get Received Invites</strong> for the game to accept or decline.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Set Platform Join Info Automatically</strong> (<code>b<wbr>Set<wbr>Platform<wbr>Join<wbr>Info<wbr>Automatically</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Keeps what Steam friends can join from Steam&#39;s friend list in step with the game: hosting a Public session lets them join by its code, a Friends Only session lets them join as a friend, anything else shows nothing to join. A Public session with <strong>Allow Join By Code</strong> off works like a Friends Only one here (<a href="friends.html#99-inviting-and-joining-through-steam">Section 9.9</a>).</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Platform Invites</strong> (<code>Platform<wbr>Invites</code>)</td>
+<td data-r="Default">Both</td>
+<td data-r="What it does">How players invite Steam friends. <strong>Game List</strong>: from the game&#39;s own list (<strong>Invite - Send Through Platform</strong>). <strong>Overlay</strong>: through Steam&#39;s invite window (<strong>Invite - Open Platform Invite Overlay</strong>). <strong>Both</strong>: either. The way that is off answers <em>Not Supported</em>.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Join Platform Invites While Busy</strong> (<code>b<wbr>Join<wbr>Platform<wbr>Invites<wbr>While<wbr>Busy</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">When a Steam invite arrives in the middle of a match, <strong>On Platform Invite While Busy</strong> asks the game first; if the game does not call <strong>Invite - Hold Platform Invite</strong> during that event, the player joins. Off: the invite always waits, as if Hold had been called.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Chat Enabled</strong> (<code>bChatEnabled</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Off: <strong>Chat - Send</strong>, <strong>Chat - Send To Party</strong> and <strong>Chat - Send To Room</strong> answer <em>Chat Off</em> at once without asking the table (a game without chat). A host with it off does not open the room&#39;s chat for anybody. Messages friends send still arrive. A player turns their own chat off with <strong>Chat - Set Enabled</strong>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="310-images">3.10 Images<a class="anc" href="#310-images" aria-label="Link to this section">#</a></h2>
+<p>Sessions can advertise a picture (a map thumbnail, a mode icon). Only a table position and an image id travel over the network, never a path or a link.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Image Tables</strong> (<code>ImageTables</code>)</td>
+<td data-r="Default">empty</td>
+<td data-r="What it does">The Data Tables of images a session may advertise. Each row (<code>Image Id</code>, <code>Texture</code>, <code>Url</code>) is one picture. The position of the table in this array plus the row&#39;s <code>Image Id</code> is what is sent.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Download Remote Images</strong> (<code>b<wbr>Download<wbr>Remote<wbr>Images</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Fetch rows that carry a link and keep the file in the <code>Saved</code> folder. Off: the link is handed to Blueprint untouched.</td>
+</tr>
+<tr>
+<td data-r="Setting (ini name)"><strong>Max Remote Image Kilobytes</strong> (<code>Max<wbr>Remote<wbr>Image<wbr>Kilobytes</code>)</td>
+<td data-r="Default">512</td>
+<td data-r="What it does">Downloads larger than this are thrown away. Range 1 or more (the slider goes to 8192). Only used when downloads are on.</td>
+</tr>
+</tbody></table></div>
+<p>The category <strong>Voice</strong> (Enable Voice, Push To Talk, Voice Over Relay, Max Voice Kilobytes Per Second) is described in <a href="voice-chat.html#182-settings">Section 18.2</a>.</p>
+<h2 id="311-overriding-from-the-command-line-and-the-environment">3.11 Overriding from the command line and the environment<a class="anc" href="#311-overriding-from-the-command-line-and-the-environment" aria-label="Link to this section">#</a></h2>
+<p>A packaged game and, above all, a dedicated server often need other values than the project files: a test table, another port, a different server name. These command-line switches win over Project Settings:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Overrides</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr id="nectrynmasterurl-address">
+<td data-r="Switch"><code>-Nectryn<wbr>Master<wbr>Url=&lt;address&gt;</code></td>
+<td data-r="Overrides"><strong>Server Address</strong></td>
+<td data-r="Use">Point a build at a test or local table.</td>
+</tr>
+<tr id="nectrynaddress-host">
+<td data-r="Switch"><code>-Nectryn<wbr>Address=&lt;host&gt;</code></td>
+<td data-r="Overrides"><strong>Advertised Address</strong></td>
+<td data-r="Use">The address a dedicated server announces.</td>
+</tr>
+<tr id="nectrynport-port">
+<td data-r="Switch"><code>-Nectryn<wbr>Port=&lt;port&gt;</code></td>
+<td data-r="Overrides"><strong>Game Port</strong></td>
+<td data-r="Use">Announce the port your router forwards, when it is not the port the game opens. To choose the port the game opens, use Unreal&#39;s <code>-Port=</code>; the table then gets that one by itself.</td>
+</tr>
+<tr id="nectrynservername-name">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Name=&lt;name&gt;</code></td>
+<td data-r="Overrides"><strong>Server Name</strong></td>
+<td data-r="Use">The name a dedicated server shows in the list.</td>
+</tr>
+</tbody></table></div>
+<p>Environment variable: <code>NECTRYN_<wbr>SERVER_<wbr>KEY</code> holds the dedicated server&#39;s key (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>). Prefer it, or <code>-Nectryn<wbr>Server<wbr>Key<wbr>File=&lt;file&gt;</code>, to putting the key on the command line, because the engine writes the whole command line to its log.</p>
+<p>The complete list of switches, with the ones that have nothing to do with configuration (player profile, nickname, queue polling, invite carrier), is in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>.</p>
+<h2 id="312-table-settings-that-affect-the-game">3.12 Table settings that affect the game<a class="anc" href="#312-table-settings-that-affect-the-game" aria-label="Link to this section">#</a></h2>
+<p>These settings live on the table (the <code>[vars]</code> block of <code>wrangler.toml</code>, <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>), not in Project Settings. <strong>Change nothing here for a first test.</strong> The first rows change what a player can see or do; the last ones (backup, alerts, access log) are for whoever runs the table, and the game never notices them:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Table setting</th>
+<th>Default</th>
+<th>What it means for the game</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-status-page">
+<td data-r="Table setting"><code>NECTRYN_<wbr>STATUS_<wbr>PAGE</code></td>
+<td data-r="Default"><code>key</code></td>
+<td data-r="What it means for the game"><code>off</code>, <code>key</code> or <code>public</code>. The page at the table&#39;s address needs a server key by default (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="nectryn-relay-max-sessions">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>SESSIONS</code></td>
+<td data-r="Default"><code>20</code></td>
+<td data-r="What it means for the game">Relay sessions at the same time. Over it, a new relay is refused with <code>503</code> and the player sees the join fail (<a href="connection.html#5-connection">Section 5</a>).</td>
+</tr>
+<tr id="nectryn-relay-max-messages-per-minute">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>MESSAGES_<wbr>PER_<wbr>MINUTE</code></td>
+<td data-r="Default"><code>12000</code></td>
+<td data-r="What it means for the game">Per relay session; the excess is dropped.</td>
+</tr>
+<tr id="nectryn-relay-flood-messages-per-minute">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>FLOOD_<wbr>MESSAGES_<wbr>PER_<wbr>MINUTE</code></td>
+<td data-r="Default"><code>12000</code></td>
+<td data-r="What it means for the game">A player who alone sends more than this in a minute, in a room that received more than twice its own cap, is closed and kept out of that room for 5 minutes. The host is never closed for this (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="nectryn-relay-max-message-bytes">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>MESSAGE_<wbr>BYTES</code></td>
+<td data-r="Default"><code>2048</code></td>
+<td data-r="What it means for the game">Biggest relay message. Whoever sends a bigger one is closed, the host too. Raise it only if your game uses packets bigger than Unreal&#39;s 1024 bytes.</td>
+</tr>
+<tr id="nectryn-relay-join-timeout">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>JOIN_<wbr>TIMEOUT</code></td>
+<td data-r="Default"><code>60s</code></td>
+<td data-r="What it means for the game">A connection that says nothing for this long is closed (twice this time if it speaks and the host never answers). Raise it if your host can freeze for longer in a heavy load.</td>
+</tr>
+<tr id="nectryn-relay-hostless">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>HOSTLESS</code></td>
+<td data-r="Default"><code>120s</code></td>
+<td data-r="What it means for the game">How long players on the relay wait for a host that is gone. If your game uses a <code>Connection<wbr>Timeout</code> above 120 seconds, raise this to at least the same time.</td>
+</tr>
+<tr id="nectryn-relay-gone">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>GONE</code></td>
+<td data-r="Default"><code>60s</code></td>
+<td data-r="What it means for the game">How long a relay room stays open after its session left the table.</td>
+</tr>
+<tr id="nectryn-relay-daily-messages">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>DAILY_<wbr>MESSAGES</code></td>
+<td data-r="Default"><code>1000000</code></td>
+<td data-r="What it means for the game">Per UTC day for the whole table; at the cap everyone on the relay is closed until 00:00 UTC.</td>
+</tr>
+<tr id="nectryn-relay-daily-messages-per-address">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>DAILY_<wbr>MESSAGES_<wbr>PER_<wbr>ADDRESS</code></td>
+<td data-r="Default">off (the package&#39;s file says <code>500000</code>)</td>
+<td data-r="What it means for the game">The part of that day for the sessions one address hosts.</td>
+</tr>
+<tr id="nectryn-relay-voice-games">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>VOICE_<wbr>GAMES</code></td>
+<td data-r="Default">empty</td>
+<td data-r="What it means for the game">Game Ids with voice through the relay; they get the larger limits (150,000 per minute per room, 50 million per day, a separate budget). See <a href="the-session-table.html#1317-relay-rooms-of-4-and-8-players-and-the-limit-for-voice-games">Section 13.17</a>.</td>
+</tr>
+<tr id="nectryn-game-daily-sessions">
+<td data-r="Table setting"><code>NECTRYN_<wbr>GAME_<wbr>DAILY_<wbr>SESSIONS</code></td>
+<td data-r="Default"><code>0</code> (off)</td>
+<td data-r="What it means for the game">New sessions per game per UTC day; over it, creating a session answers <code>429</code>.</td>
+</tr>
+<tr id="nectryn-relay-location">
+<td data-r="Table setting"><code>NECTRYN_<wbr>RELAY_<wbr>LOCATION</code></td>
+<td data-r="Default">empty</td>
+<td data-r="What it means for the game">Region hint for relay rooms: empty, <code>auto</code> or a fixed region (13.15).</td>
+</tr>
+<tr id="nectryn-cors-origins">
+<td data-r="Table setting"><code>NECTRYN_<wbr>CORS_<wbr>ORIGINS</code></td>
+<td data-r="Default">empty</td>
+<td data-r="What it means for the game">Web sites allowed to call the table from a browser. The game does not need it.</td>
+</tr>
+<tr id="nectryn-backup">
+<td data-r="Table setting"><code>NECTRYN_BACKUP</code></td>
+<td data-r="Default"><code>off</code></td>
+<td data-r="What it means for the game"><code>off</code>, <code>export</code> or <code>import</code>: lets the owner copy a game&#39;s player data out, and back into an empty store (13.12).</td>
+</tr>
+<tr id="nectryn-alert-every">
+<td data-r="Table setting"><code>NECTRYN_<wbr>ALERT_<wbr>EVERY</code></td>
+<td data-r="Default"><code>1h</code></td>
+<td data-r="What it means for the game">Spacing of the limit alerts sent to your webhook when the secret <code>NECTRYN_<wbr>ALERT_<wbr>URL</code> is set (13.13).</td>
+</tr>
+<tr id="nectryn-access-log">
+<td data-r="Table setting"><code>NECTRYN_<wbr>ACCESS_<wbr>LOG</code></td>
+<td data-r="Default"><code>false</code></td>
+<td data-r="What it means for the game">Keeps which address used the table and when (13.14).</td>
+</tr>
+<tr id="nectryn-access-log-days">
+<td data-r="Table setting"><code>NECTRYN_<wbr>ACCESS_<wbr>LOG_<wbr>DAYS</code></td>
+<td data-r="Default"><code>183</code></td>
+<td data-r="What it means for the game">Days an access record is kept.</td>
+</tr>
+<tr id="nectryn-access-log-countries">
+<td data-r="Table setting"><code>NECTRYN_<wbr>ACCESS_<wbr>LOG_<wbr>COUNTRIES</code></td>
+<td data-r="Default">empty</td>
+<td data-r="What it means for the game">Country codes whose requests are recorded; empty means all.</td>
+</tr>
+</tbody></table></div>
+<p>Each cap accepts <code>0</code> to turn it off. <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a> lists the other relay settings: the number of connections in a room, and the limits per address and per player, which come turned off. The full description, with the error answers, is in <a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>; what the session list shows to everyone is in <a href="the-session-table.html#1311-what-is-public">Section 13.11</a>.</p>
+<h2 id="313-files-the-plugin-writes">3.13 Files the plugin writes<a class="anc" href="#313-files-the-plugin-writes" aria-label="Link to this section">#</a></h2>
+<p>Under the game&#39;s <code>Saved\Nectryn</code> folder:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr id="profile-key-json">
+<td data-r="File"><code>&lt;profile&gt;.&lt;key&gt;.<wbr>json</code></td>
+<td data-r="What it holds">The player&#39;s account for the main window. <code>&lt;key&gt;</code> comes from the table address and Game Id. The account token inside is protected (<a href="players-and-accounts.html#71-who-is-a-player-identity">Section 7.1</a>).</td>
+</tr>
+<tr id="profile-key-window-n-json">
+<td data-r="File"><code>&lt;profile&gt;.&lt;key&gt;.<wbr>window&lt;N&gt;.<wbr>json</code></td>
+<td data-r="What it holds">The same for extra Play In Editor windows (N from 2 to 8).</td>
+</tr>
+<tr id="profile-local-json">
+<td data-r="File"><code>&lt;profile&gt;.<wbr>Local.<wbr>json</code></td>
+<td data-r="What it holds">The player id Unreal sees and the nickname kept on this PC (main window only).</td>
+</tr>
+<tr id="profile-key-device-json">
+<td data-r="File"><code>&lt;profile&gt;.&lt;key&gt;.<wbr>device.<wbr>json</code></td>
+<td data-r="What it holds">This PC&#39;s own player, kept while signed in with Google (signing out brings it back).</td>
+</tr>
+<tr id="lost-date">
+<td data-r="File"><code>.<wbr>lost-&lt;date&gt;</code></td>
+<td data-r="What it holds">Lost-account cards, never deleted.</td>
+</tr>
+<tr id="bad-date-refused-date">
+<td data-r="File"><code>.<wbr>bad-&lt;date&gt;</code>, <code>.<wbr>refused-&lt;date&gt;</code></td>
+<td data-r="What it holds">A damaged file, or a file the table refused, set aside rather than overwritten.</td>
+</tr>
+</tbody></table></div>
+<p><code>&lt;profile&gt;</code> is <code>Player</code>, or <code>Server</code> for dedicated servers and commandlets, or whatever you give in <code>-Nectryn<wbr>Player<wbr>Profile=</code> (useful to run several test clients on one PC). Delete <code>Saved\Nectryn</code> to start as a brand-new player. Never ask a player to send you this folder; see <a href="players-and-accounts.html#71-who-is-a-player-identity">Section 7.1</a>.</p>
+<h2 id="314-a-sensible-starting-configuration">3.14 A sensible starting configuration<a class="anc" href="#314-a-sensible-starting-configuration" aria-label="Link to this section">#</a></h2>
+<p>For a new project you usually only touch these:</p>
+<ol>
+<li><strong>Server Address</strong>: your table.</li>
+<li><strong>Game Id</strong>: a short unique name, then add it to the table&#39;s <code>NECTRYN_GAMES</code> if you use accounts.</li>
+<li><strong>Game Port</strong>: leave it. If your router forwards a different port to the game, use <code>-NectrynPort=</code> (<a href="#34-hosting">3.4</a>).</li>
+<li><strong>Use Player Data</strong>: on, if you want saved nicknames, rejoin, friends, party chat or ratings. Parties themselves work without it. The table must have your <strong>Game Id</strong> in <code>NECTRYN_GAMES</code> and something in <code>NECTRYN_<wbr>PLAYER_<wbr>FIELDS</code>, which comes filled in.</li>
+<li>Leave <strong>Enable Relay Fallback</strong> off until you have measured how many players cannot connect directly.</li>
+</ol>
+<h2 id="315-screens">3.15 Screens<a class="anc" href="#315-screens" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Setting (ini name)</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting (ini name)"><strong>Screen Style</strong> (<code>ScreenStyle</code>)</td>
+<td data-r="Default">empty</td>
+<td data-r="What it does">The asset with the colors, the letters and the background of the starter screens. Empty uses the built-in look. <strong>Set for Me</strong> fills it with <code>Style_Nectryn</code> when it is empty (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>). Choose <code>Style_Hangar</code> for the second look. <a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a> shows how to change the style.</td>
+</tr>
+</tbody></table></div>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="installation.html" rel="prev"><small>Previous</small>2. Installation</a><a class="prox" href="hosting-and-joining.html" rel="next"><small>Next</small>4. Hosting and Joining</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#31-where-the-settings-live">3.1 Where the settings live</a></li><li><a href="#32-master-server-the-table-address">3.2 Master Server (the table address)</a></li><li><a href="#33-game-identity">3.3 Game Identity</a></li><li><a href="#34-hosting">3.4 Hosting</a></li><li><a href="#35-reaching-the-host">3.5 Reaching the Host</a></li><li><a href="#36-relay-hole-punch-direct-attempt-and-relay">3.6 Relay (hole punch, direct attempt and relay)</a></li><li><a href="#37-rejoin-and-ping">3.7 Rejoin and Ping</a></li><li><a href="#38-player-data-and-account">3.8 Player Data and Account</a></li><li><a href="#39-friends">3.9 Friends</a></li><li><a href="#310-images">3.10 Images</a></li><li><a href="#311-overriding-from-the-command-line-and-the-environment">3.11 Overriding from the command line and the environment</a></li><li><a href="#312-table-settings-that-affect-the-game">3.12 Table settings that affect the game</a></li><li><a href="#313-files-the-plugin-writes">3.13 Files the plugin writes</a></li><li><a href="#314-a-sensible-starting-configuration">3.14 A sensible starting configuration</a></li><li><a href="#315-screens">3.15 Screens</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

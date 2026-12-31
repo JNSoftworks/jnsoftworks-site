@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Players and Accounts · Nectryn guide</title>
+<meta name="description" content="Everything in this section is optional. A game that only lists and joins sessions needs none of it: every player gets a nickname kept on their own PC and…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/players-and-accounts.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Players and Accounts · Nectryn guide"><meta property="og:description" content="Everything in this section is optional. A game that only lists and joins sessions needs none of it: every player gets a nickname kept on their own PC and…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/players-and-accounts.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html" aria-current="page">7. Players and Accounts</a><ul><li><a href="#71-who-is-a-player-identity">7.1 Who is a player? Identity</a></li><li><a href="#72-nickname">7.2 Nickname</a></li><li><a href="#73-account-setup-first-login">7.3 Account setup (first login)</a></li><li><a href="#74-sign-in-device-or-google-and-other-providers">7.4 Sign in: Device or Google (and other providers)</a></li><li><a href="#75-the-players-drawer-profile-fields-and-who-owns-each-one">7.5 The players drawer: profile fields and who owns each one</a></li><li><a href="#76-lost-account-and-recovery">7.6 Lost account and recovery</a></li><li><a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">7.7 Setting up Google sign-in (for the developer of the table)</a></li><li><a href="#78-images-only-the-coordinate-travels">7.8 Images: only the coordinate travels</a></li><li><a href="#79-where-the-players-password-is-kept-windows-linux-mac">7.9 Where the player&#x27;s password is kept (Windows, Linux, Mac)</a></li><li><a href="#710-signing-in-with-google-on-a-phone-id-token">7.10 Signing in with Google on a phone (ID token)</a></li><li><a href="#711-a-guest-only-when-the-player-chooses">7.11 A guest only when the player chooses</a></li><li><a href="#712-the-session-token-for-your-own-services-c-only">7.12 The session token, for your own services (C++ only)</a></li><li><a href="#713-deleting-the-account-without-the-game-web-page">7.13 Deleting the account without the game (web page)</a></li></ul></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="7-players-and-accounts">7. Players and Accounts</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#71-who-is-a-player-identity">7.1 Who is a player? Identity</a></li><li><a href="#72-nickname">7.2 Nickname</a></li><li><a href="#73-account-setup-first-login">7.3 Account setup (first login)</a></li><li><a href="#74-sign-in-device-or-google-and-other-providers">7.4 Sign in: Device or Google (and other providers)</a></li><li class="n4"><a href="#if-your-own-server-keeps-the-players-progress">If your own server keeps the player&#x27;s progress</a></li><li><a href="#75-the-players-drawer-profile-fields-and-who-owns-each-one">7.5 The players drawer: profile fields and who owns each one</a></li><li><a href="#76-lost-account-and-recovery">7.6 Lost account and recovery</a></li><li><a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">7.7 Setting up Google sign-in (for the developer of the table)</a></li><li><a href="#78-images-only-the-coordinate-travels">7.8 Images: only the coordinate travels</a></li><li><a href="#79-where-the-players-password-is-kept-windows-linux-mac">7.9 Where the player&#x27;s password is kept (Windows, Linux, Mac)</a></li><li><a href="#710-signing-in-with-google-on-a-phone-id-token">7.10 Signing in with Google on a phone (ID token)</a></li><li><a href="#711-a-guest-only-when-the-player-chooses">7.11 A guest only when the player chooses</a></li><li><a href="#712-the-session-token-for-your-own-services-c-only">7.12 The session token, for your own services (C++ only)</a></li><li><a href="#713-deleting-the-account-without-the-game-web-page">7.13 Deleting the account without the game (web page)</a></li></ul></details><!--g--><p>Everything in this section is <strong>optional</strong>. A game that only lists and joins sessions needs none of it: every player gets a nickname kept on their own PC and that is that. Turn the pieces on when you want trusted levels, unique names, ratings, rejoining after a drop, friends, or a player who keeps the same identity on every PC.</p>
+<p>Most of it hangs on one switch: Project Settings → Plugins → Nectryn → <strong>Use Player Data</strong> (category <em>Player Data</em>, off by default). With it on, the plugin creates a player on the session table, and sends it whenever the game hosts, searches or queues. The table side needs the <em>players drawer</em> turned on (see <a href="#75-the-players-drawer-profile-fields-and-who-owns-each-one">7.5</a> and <a href="the-session-table.html#13-the-session-table">Section 13</a>); on a table without the drawer, everything that depends on the table&#39;s copy simply reads as unknown, and the nickname stays on the PC.</p>
+<blockquote class="aviso">
+<p><strong>Warning: this switch also turns on the written chat</strong>, also between strangers in the same match. The table that comes with the plugin asks for no terms and mutes nobody automatically until you set <code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code> and <code>NECTRYN_<wbr>MUTE_<wbr>REPORTS</code>. To keep the chat off, use <code>NECTRYN_<wbr>CHAT_<wbr>STARTS_<wbr>ON</code> or <code>NECTRYN_<wbr>CHAT_<wbr>ROOM</code>. <a href="configuration.html#38-player-data-and-account">Section 3.8</a> says what each one does, and <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a> has them all.</p>
+</blockquote>
+<h2 id="71-who-is-a-player-identity">7.1 Who is a player? Identity<a class="anc" href="#71-who-is-a-player-identity" aria-label="Link to this section">#</a></h2>
+<p>A player is, for the table, three things: an <strong>id</strong> (a short code), a <strong>password</strong> (a long random secret, shown by the table once, at creation) and a set of <strong>fields</strong>. The plugin creates the id and password on the first run, keeps them in a small file, and sends them with each request; the table keeps only a one-way fingerprint of each password, never the password itself.</p>
+<ul>
+<li><strong>Where the file lives.</strong> <code>Saved/<wbr>Nectryn/&lt;profile&gt;.&lt;key&gt;.<wbr>json</code> for the main window, and <code>&lt;profile&gt;.&lt;key&gt;.<wbr>window&lt;N&gt;.<wbr>json</code> for extra windows (PIE with several players, for example). The key comes from the table address and the Game Id, so switching between a local table and the published one never mixes players. <code>-Nectryn<wbr>Player<wbr>Profile=<wbr>Name</code> on the command line picks another profile, which is the easy way to be several different players on one machine.</li>
+<li><strong>Extra windows</strong> (players 2 to 8 of a PIE session) each have their own player on the table, always the same one from run to run. They start with a name like <code>Player-3F2A</code>, can rename themselves in the game, but the new name is not saved.</li>
+<li><strong>Dedicated servers and commandlets</strong> have no player of their own on the table.</li>
+<li><strong>Without an account</strong> the player is tied to the PC: deleting <code>Saved/Nectryn</code> or moving to another computer makes a new player (rating back to 1000). <a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">Section 7.7</a> (Google sign-in) is what ties a player to a person instead.</li>
+<li><strong>The token is protected.</strong> The account token in the file is no longer plain text. On Windows it is protected with Windows&#39; data protection (file format 3), so only the same Windows user on the same PC can read it. On Linux it is sealed with a key kept in the system keyring (libsecret) or, if the keyring does not answer, a key tied to the machine; on Mac with the keychain (<a href="#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>; the Mac code is not compiled or tested yet). Copying the file to another PC or user on Windows does not carry the account along. If such a file is found, the plugin sets it aside (its name gets <code>.bad-</code> plus the date and time added to the end), starts a new player and writes a clear line in the log. If Windows cannot protect the token, the file is saved as plain text with a warning in the log, and the plugin tries again on the next save.</li>
+<li><strong>Never ask a player for the <code>Saved\Nectryn</code> folder.</strong> The file holds the key to that player&#39;s account. For support, ask for the log and the player&#39;s nickname instead (<a href="faq-and-troubleshooting.html#173-before-you-ask-for-help">Section 17.3</a>).</li>
+<li><strong>Older builds.</strong> A build made before this change cannot read the new file. If a player starts an older build of the game on the same PC, it creates a new player; the account itself stays on the table, and the newer build finds it again.</li>
+<li>The file is never deleted by the plugin. A damaged file is kept as <code>.<wbr>bad-&lt;date&gt;</code>, and a player the table no longer knows is kept as <code>.<wbr>lost-&lt;date&gt;</code> (see <a href="#76-lost-account-and-recovery">7.6</a>).</li>
+</ul>
+<p>Useful nodes: <code>Player Data - Get My Player Id</code>, <code>Player Data - Get My Profile</code> (event <code>On My Profile Loaded</code>: <code>Was Successful</code>, <code>Player Id</code>, <code>Fields</code>). Console: <code>Nectryn.<wbr>Identity</code> and <code>Nectryn.<wbr>Account</code> print the current state, <code>Nectryn.<wbr>Profile</code> prints the profile.</p>
+<blockquote>
+<p>The player id is sent only to the table you configured. It is not the Steam id, not an IP, and not shown to other players (they see the nickname).</p>
+</blockquote>
+<figure><button type="button" data-g="img/07-settings-account-7db9.webp" aria-label="Enlarge the picture"><img src="img/07-settings-account-7db9.webp" alt="Player Data and Account settings" width="760" height="620" loading="lazy" decoding="async"></button></figure>
+<p>The settings for accounts are in <a href="configuration.html#38-player-data-and-account">Section 3.8</a>.</p>
+<h2 id="72-nickname">7.2 Nickname<a class="anc" href="#72-nickname" aria-label="Link to this section">#</a></h2>
+<p>The nickname is the name other players see: in the session list as the host&#39;s name, in the player list, and as the Unreal player name.</p>
+<p><strong>Rules</strong> (the same in the game and on the table). <code>Account - Sanitize Nickname</code> applies them and returns the clean text:</p>
+<ul>
+<li>at most <strong>20</strong> characters;</li>
+<li>leading and trailing spaces are cut, and runs of spaces become one;</li>
+<li>invisible and control characters are removed;</li>
+<li>the characters <code>?</code> <code>#</code> <code>=</code> <code>&amp;</code> <code>&quot;</code> are removed. (Taking <code>#</code> out is what makes a name with a tag, see below, impossible to fake.)</li>
+</ul>
+<p>A name that is empty after cleaning is refused. If a player has no usable name, the game uses <code>Player-</code> followed by the last 4 characters of the id, such as <code>Player-3F2A</code>.</p>
+<p id="changing-it"><strong>Changing it.</strong> <code>Account - Get My Nickname</code> reads it and <code>Account - Set My Nickname</code> (<code>New Nickname</code>) changes it. The result arrives on <code>On Nickname Changed</code> (<code>Was Successful</code>, <code>Final Nickname</code>, <code>Error</code>). With a player on the table the new name is saved there and reaches the session list; without one it is saved on the PC. A player can change the name as often as they like, within the table&#39;s own write limit (10 saves per minute per player). If the window changes player before the table answers (a sign-in, a sign-out, or a guest deleted somewhere else), the event answers with <code>Was Successful</code> off and &quot;not saved for this player: the window changed player before the table answered; try again&quot; (from 1.6.0 on). <code>On Account Setup Complete</code> does the same.</p>
+<p id="which-name-rules-does-the-table-use"><strong>Which name rules does the table use?</strong> The developer of the table chooses with <code>NECTRYN_<wbr>NICKNAME_<wbr>MODE</code> (<a href="the-session-table.html#13-the-session-table">Section 13</a>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr id="free-default">
+<td data-r="Mode"><code>free</code> (default)</td>
+<td data-r="What it means">Any nickname, repeated or not.</td>
+</tr>
+<tr id="unique">
+<td data-r="Mode"><code>unique</code></td>
+<td data-r="What it means">One owner per nickname inside the game. Asking for a taken name fails with &quot;nickname already taken&quot; and a free <strong>suggestion</strong> (up to 15 letters of the name, a <code>-</code> and 4 characters, like <code>Marco-3F2A</code>); the event <code>On Nickname Taken</code> (<code>Requested Nickname</code>, <code>Suggestion</code>) lets your screen offer it. Upper/lower case, look-alike wide letters and invisible characters do not count as differences.</td>
+</tr>
+<tr id="tagged">
+<td data-r="Mode"><code>tagged</code></td>
+<td data-r="What it means">Each nickname gets a number from <code>0001</code> to <code>9999</code>, and the pair is unique: <code>marco #4432</code> and <code>marco #2345</code> can both exist. The table draws the tag when the name is given. <code>Account - Get My Nickname Tag</code> returns the tag (empty outside this mode) and <code>Account - Get My Display Name</code> returns <code>marco #4432</code> (or just the nickname outside this mode). Inside Unreal the player name stays the plain nickname, because it must fit in 20 characters.</td>
+</tr>
+</tbody></table></div>
+<p>In <code>unique</code> and <code>tagged</code> modes, the host name in the session list is the table&#39;s nickname (not whatever the game declared), and the info carries <strong>Host Name Checked</strong> (true = &quot;this is the account nickname of that player&quot;) and <strong>Host Display Name</strong> (the full text). The starter screens show &quot;(unique name)&quot; beside the host. That mark means the <em>name</em> is the account&#39;s, not that the host is trustworthy; a dedicated server&#39;s trust is the separate &quot;Verified dedicated server&quot; mark (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</p>
+<p id="keeping-the-name-clean-in-game"><strong>Keeping the name clean in-game.</strong> Use <code>Nectryn<wbr>Player<wbr>State</code> (a Blueprint-able child of <code>PlayerState</code>) as the Player State Class of your Game Mode so that a name a player changes after joining (<code>Set Name</code>, <code>Server<wbr>Change<wbr>Name</code>) is cleaned with the same rules. If your Game Mode uses another class, the plugin logs a warning once and you can call <code>Account - Sanitize Nickname</code> in your own override instead.</p>
+<figure><button type="button" data-g="img/07-profile-nickname-4497.webp" aria-label="Enlarge the picture"><img src="img/07-profile-nickname-4497.webp" alt="The Profile screen of the starter screens: the nickname box with Save, the account state line, the player id and the players-drawer fields (Level, Region)" width="1100" height="825" loading="lazy" decoding="async"></button></figure>
+<h2 id="73-account-setup-first-login">7.3 Account setup (first login)<a class="anc" href="#73-account-setup-first-login" aria-label="Link to this section">#</a></h2>
+<p>When a new account is created on the table, its setup is <em>pending</em>: the nickname is only a suggestion and the profile fields are empty. Two ways to finish it:</p>
+<ul>
+<li><strong>Your game shows a setup screen</strong> (the default). Project Settings → Plugins → Nectryn → <strong>Ask For Account Setup On First Login</strong> (category <em>Account</em>, default on). While the setup is pending, the event <code>On Account Setup Needed</code> (<code>Suggested Nickname</code>) fires at every start, so your game can show its own screen and finish with <code>Account - Complete Account Setup</code> (<code>Nickname</code>, <code>Fields</code>). The answer comes on <code>On Account Setup Complete</code> (<code>Was Successful</code>, <code>Final Nickname</code>, <code>Error</code>, <code>Rejected</code>); <code>Rejected</code> lists fields the player is not allowed to write. A taken name fires <code>On Nickname Taken</code> with a suggestion, and nothing is saved.</li>
+<li><strong>No screen.</strong> With the setting off, the table keeps the suggested nickname and the setup completes by itself.</li>
+</ul>
+<p>Helper nodes:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr id="account-is-account-setup-pending-also-outputs-suggested-nickname">
+<td data-r="Node"><code>Account - Is Account Setup Pending</code> (also outputs <code>Suggested Nickname</code>)</td>
+<td data-r="Use">Ask at any time, for example when the menu opens (the event may have fired before your screen existed).</td>
+</tr>
+<tr id="account-postpone-account-setup">
+<td data-r="Node"><code>Account - Postpone Account Setup</code></td>
+<td data-r="Use">The player pressed &quot;Later&quot;: the screen closes now and the event comes again at the next start.</td>
+</tr>
+<tr id="account-get-account-state-and-event-on-account-state">
+<td data-r="Node"><code>Account - Get Account State</code> and event <code>On Account State Changed</code></td>
+<td data-r="Use">The state: <strong>Off</strong> (player data off, dedicated server, or no free window slot), <strong>Loading</strong>, <strong>Ready</strong>, <strong>Setup Pending</strong>, <strong>Saved On This PC Only</strong> (the table does not keep accounts), <strong>Not Found On Table</strong>, <strong>Unavailable</strong> (table down, password refused) and <strong>Sign In Needed</strong> (a table that only allows sign-in).</td>
+</tr>
+</tbody></table></div>
+<p>The suggestion is the Google first name for Google accounts, otherwise a generated one. When the choice is automatic (the suggestion, or a setup completed by the table), a taken name never fails: the table picks the free variant.</p>
+<p>The starter screens have the whole thing built: <code>WB_<wbr>Account<wbr>Setup</code> (&quot;Set up your account&quot;: nickname box already filled with the suggestion, a region list, <strong>Confirm</strong> and <strong>Later</strong>), opened by <code>WB_MainMenu</code> when a setup is pending; see <a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>.</p>
+<figure><button type="button" data-g="img/07-account-setup-9d0f.webp" aria-label="Enlarge the picture"><img src="img/07-account-setup-9d0f.webp" alt="The &quot;Set up your account&quot; screen of the starter screens" width="1032" height="906" loading="lazy" decoding="async"></button></figure>
+<h2 id="74-sign-in-device-or-google-and-other-providers">7.4 Sign in: Device or Google (and other providers)<a class="anc" href="#74-sign-in-device-or-google-and-other-providers" aria-label="Link to this section">#</a></h2>
+<p>By default a player is a <strong>Device</strong> player: the account belongs to this PC&#39;s files. With a sign-in, the account belongs to a person, and the same account on another PC is the same player (same nickname, same level, no setup screen again). Sign-in needs a table with player data (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</p>
+<p><code>Account - Login With</code> (<code>Provider</code>) takes one of <code>Device</code>, <code>Google</code>, <code>Steam</code>, <code>Epic</code> or <code>Game Center</code>:</p>
+<ul>
+<li><strong>Google</strong> is built into the plugin for Windows, Mac and Linux desktops. On a phone the game gets Google&#39;s own proof and hands it over with <code>Account - Login With Platform Proof</code> (<a href="#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>). On a desktop it opens the system browser on Google&#39;s page; the game listens on this PC only (<code>127.0.0.1</code>) for the browser&#39;s answer; the table checks the account with Google and returns the player id and a new password for this PC. The game never holds the Google client secret, and the Google first name is only a suggestion that the player confirms on the setup screen. If the account is new on the table, <code>On Account Setup Needed</code> fires before <code>On Login Complete</code>.</li>
+<li><strong>Steam, Epic, Game Center</strong> are signed in with a proof the platform provides: Steam through the NectrynSteam module (<a href="friends.html#9-friends">Section 9</a>), Epic and Game Center with <code>Account - Login With Platform Proof</code> (<code>Provider</code>, <code>Proof</code>: <code>Id Token</code> for Epic; <code>Id Token</code> and <code>Nonce</code> for Google on a phone, <a href="#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>; <code>Public Key Url</code>, <code>Signature</code>, <code>Salt</code>, <code>Timestamp</code>, <code>Player Id</code> and <code>Bundle Id</code> for Game Center). A platform account that no player has yet is linked to the player this PC already plays; one that another player already has signs in to that player. A proof can be used once.</li>
+<li><strong>Device</strong> goes back to this PC&#39;s own player (same as <code>Account - Logout</code> when signed in with Google).</li>
+</ul>
+<p>There is no sign-in with an e-mail and a password.</p>
+<figure><button type="button" data-g="img/07-sign-in-flow-b61c-g.webp" aria-label="Enlarge the picture"><img src="img/07-sign-in-flow-b61c.webp" alt="Google sign-in step by step: the login state on the left, what goes between the game, the browser and the table, and every result On Login Complete can bring" width="1100" height="1081" loading="lazy" decoding="async"></button></figure>
+<p>Settings (category <em>Player Data and Account</em>): <code>Allow Sign In With Google</code> (on), <code>Allow Sign In With Google ID Token</code> (off, for phones, <a href="#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>), <code>Create Guest Player Only On Request</code> (off, <a href="#711-a-guest-only-when-the-player-chooses">Section 7.11</a>), <code>Sign In Timeout Seconds</code> (300) and <code>Sign In Done Page Text</code>. All are explained in <a href="configuration.html#38-player-data-and-account">Section 3.8</a>. The table must offer Google too (7.7).</p>
+<p>Nodes around the sign-in:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="account-is-provider-available-provider-output-reason">
+<td data-r="Node"><code>Account - Is Provider Available</code> (<code>Provider</code>, output <code>Reason</code>)</td>
+<td data-r="Meaning">True when this window can sign in that way now; <code>Reason</code> says why not (only the main window can sign in, the table does not offer it, Steam is not running...).</td>
+</tr>
+<tr id="account-get-login-provider">
+<td data-r="Node"><code>Account - Get Login Provider</code></td>
+<td data-r="Meaning">Google, Steam, Epic or Game Center when signed in that way, otherwise Device. It is for showing on the screen: a guest linked to Steam can show as Device (see &quot;Accounts that have Steam&quot; below).</td>
+</tr>
+<tr id="account-get-login-state-on-login-state-changed">
+<td data-r="Node"><code>Account - Get Login State</code> / <code>On Login State Changed</code></td>
+<td data-r="Meaning">Idle, Starting, Waiting For Browser, Finishing, Signing Out.</td>
+</tr>
+<tr id="account-get-sign-in-link">
+<td data-r="Node"><code>Account - Get Sign In Link</code></td>
+<td data-r="Meaning">The Google page address, only while <em>Waiting For Browser</em>. Use it for a &quot;copy this link&quot; box when no browser opened (the starter screens show it after 3 seconds).</td>
+</tr>
+<tr id="account-cancel-login">
+<td data-r="Node"><code>Account - Cancel Login</code></td>
+<td data-r="Meaning">Stops a sign-in waiting for the browser (result <em>Cancelled</em>).</td>
+</tr>
+<tr id="account-logout">
+<td data-r="Node"><code>Account - Logout</code></td>
+<td data-r="Meaning">Signs this PC out of its account and goes back to the PC&#39;s own player. Event <code>On Logout Complete</code> (<code>Was Successful</code>, <code>Signed Out Elsewhere</code>, <code>Error</code>).</td>
+</tr>
+<tr id="account-get-signed-in-pc-count">
+<td data-r="Node"><code>Account - Get Signed In PC Count</code></td>
+<td data-r="Meaning">How many PCs are signed in to this account.</td>
+</tr>
+<tr id="account-sign-out-other-pcs">
+<td data-r="Node"><code>Account - Sign Out Other PCs</code></td>
+<td data-r="Meaning">Asks for a new sign-in (to confirm it is the same person) and signs out every other PC: Google in the browser, or a new Steam ticket when the account has Steam (from 1.6.0 on). On a phone: <code>Account - Sign Out Other PCs With Platform Proof</code> (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>).</td>
+</tr>
+<tr id="account-delete-my-account">
+<td data-r="Node"><code>Account - Delete My Account</code></td>
+<td data-r="Meaning">Asks for a new sign-in, then deletes the account on the table and returns to the PC&#39;s own player: Google in the browser, or a new Steam ticket when the account has Steam (from 1.6.0 on, see &quot;Accounts that have Steam&quot; below). <strong>Always ask the player to confirm before you call it.</strong> Some things stay for a while; see &quot;What stays after an account is deleted&quot; below. On a phone: <code>Account - Delete My Account With Platform Proof</code> (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>). Without the game: a web page (<a href="#713-deleting-the-account-without-the-game-web-page">7.13</a>).</td>
+</tr>
+<tr id="account-can-delete-my-account-now-outputs-can-delete">
+<td data-r="Node"><code>Account - Can Delete My Account Now</code> (outputs <code>Can Delete</code>, <code>Result</code>, <code>Reason</code>)</td>
+<td data-r="Meaning">Says whether <code>Account - Delete My Account</code> would start now (new in 1.7.0; see below). On a phone: <code>Account - Can Delete My Account With Platform Proof Now</code> (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>).</td>
+</tr>
+<tr id="account-get-login-action">
+<td data-r="Node"><code>Account - Get Login Action</code></td>
+<td data-r="Meaning">Says which call <code>On Login Complete</code> answers (new in 1.7.0; see below).</td>
+</tr>
+</tbody></table></div>
+<p>The event <code>On Login Complete</code> (<code>Result</code>, <code>Provider</code>, <code>New Player</code>, <code>Error</code>) ends every sign-in. <code>Result</code> is one of <strong>Success, Cancelled, Denied In Browser, Timed Out, Not Available, In Match, Already In Progress, Browser Failed, Table Unreachable, Refused, Failed</strong>.</p>
+<blockquote>
+<p><strong>Note: you cannot sign in or out during a match, a queue or a party.</strong> The result is <em>In Match</em>; leave first. Only the main window can sign in. Refusals (<em>Not Available</em>, <em>In Match</em>, <em>Already In Progress</em>) arrive on the next frame, so a screen opened right after the call still hears them.</p>
+</blockquote>
+<p id="which-call-did-on-login-complete-answer"><strong>Which call did <code>On Login Complete</code> answer?</strong> (new in 1.7.0). The same event answers several calls. Read <code>Account - Get Login Action</code> inside the event:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>The event answers</th>
+</tr>
+</thead>
+<tbody><tr id="sign-in">
+<td data-r="Action"><strong>Sign In</strong></td>
+<td data-r="The event answers"><code>Account - Login With</code> (also with <code>Device</code>) or <code>Account - Login With Platform Proof</code>.</td>
+</tr>
+<tr id="sign-out-other-pcs">
+<td data-r="Action"><strong>Sign Out Other PCs</strong></td>
+<td data-r="The event answers"><code>Account - Sign Out Other PCs</code>, with or without a platform proof.</td>
+</tr>
+<tr id="delete-account">
+<td data-r="Action"><strong>Delete Account</strong></td>
+<td data-r="The event answers"><code>Account - Delete My Account</code>, with or without a platform proof.</td>
+</tr>
+<tr id="keep-current-account">
+<td data-r="Action"><strong>Keep Current Account</strong></td>
+<td data-r="The event answers"><code>Account - Keep Current Account</code>, when it needs a Google sign-in (<a href="#76-lost-account-and-recovery">7.6</a>).</td>
+</tr>
+<tr id="none">
+<td data-r="Action"><strong>None</strong></td>
+<td data-r="The event answers">Nothing: <code>On Login Complete</code> has not fired yet since the game started.</td>
+</tr>
+</tbody></table></div>
+<p>A refused call has its own action too. For example, you call <code>Account - Delete My Account</code> while a sign-in is running. The event comes with <code>Already In Progress</code> and <strong>Delete Account</strong>. Later the sign-in ends, with <strong>Sign In</strong>. The value stays right when you start another call from inside the event. After the event it keeps the last action, so save it in a variable if you need it after a <code>Delay</code>. In C++, <code>FNectryn<wbr>Online<wbr>Session::<wbr>Get<wbr>Login<wbr>Action</code> gives the same value inside <code>On<wbr>Login<wbr>Complete<wbr>Native</code>.</p>
+<p><strong>Ask before you delete</strong> (new in 1.7.0). <code>Account - Can Delete My Account Now</code> answers whether <code>Account - Delete My Account</code> would start now. It only looks: it asks nothing from the table or from Steam, fires no event and starts no sign-in. When <code>Can Delete</code> is false, <code>Result</code> and <code>Reason</code> are what the delete call would answer:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Why, and what to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Result"><strong>In Match</strong></td>
+<td data-r="Why, and what to do">The player is in a session, a queue or a party. Leave it first.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Already In Progress</strong></td>
+<td data-r="Why, and what to do">Another sign-in or a sign-out is still running. Wait for it to end.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Not Available</strong></td>
+<td data-r="Why, and what to do">This player cannot delete the account this way now (for example, a guest without a sign-in). Show the <code>Reason</code>.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Table Unreachable</strong></td>
+<td data-r="Why, and what to do">The table has not told this window yet which sign-ins it offers. Ask again a little later, or call <code>Account - Delete My Account</code>, which asks the table first.</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p><strong>Warning: a yes is not a promise.</strong> The delete call can still answer <em>Failed</em> at once, when this PC cannot open the local port for the answer of the browser. The game looks again after the browser or the Steam ticket, and the table can refuse or not answer. The account is deleted only when <code>On Login Complete</code> answers <em>Success</em>. The <code>Result</code> of the node that only asks is not that answer.</p>
+</blockquote>
+<h3 id="if-your-own-server-keeps-the-players-progress">If your own server keeps the player&#39;s progress<a class="anc" href="#if-your-own-server-keeps-the-players-progress" aria-label="Link to this section">#</a></h3>
+<p>Your server must not erase anything before the account is really gone. Use this order:</p>
+<ol>
+<li><strong>Ask the node.</strong> Call <code>Account - Can Delete My Account Now</code> (on a phone, the one With Platform Proof). If <code>Can Delete</code> is false, stop and show the <code>Reason</code>. Your server does nothing yet.</li>
+<li><strong>Ask the player to confirm.</strong></li>
+<li><strong>Get your server ready.</strong> For example, mark that player&#39;s progress as waiting to be deleted. Erase nothing.</li>
+<li><strong>Call the node that deletes:</strong> <code>Account - Delete My Account</code>, or <code>Account - Delete My Account With Platform Proof</code> on a phone.</li>
+<li><strong>Wait for <code>On Login Complete</code></strong> with <code>Account - Get Login Action</code> = <strong>Delete Account</strong>. Only on <em>Success</em> does your server erase for good.</li>
+</ol>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>On Login Complete</code> answers</th>
+<th>What your server does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="On Login Complete answers"><em>Success</em></td>
+<td data-r="What your server does">Erases the progress.</td>
+</tr>
+<tr>
+<td data-r="On Login Complete answers"><em>Table Unreachable</em> or <em>Failed</em>, or nothing because the game closed first</td>
+<td data-r="What your server does">Keeps the progress. The deletion was <strong>not confirmed</strong>: the account may or may not be gone.</td>
+</tr>
+<tr>
+<td data-r="On Login Complete answers">Any other result</td>
+<td data-r="What your server does">Keeps the progress and removes the &quot;waiting&quot; mark. The account was not deleted. One exception: after <em>Already In Progress</em>, if an earlier delete call of yours is still running, keep the mark and wait for its answer.</td>
+</tr>
+</tbody></table></div>
+<p>To settle a deletion that was not confirmed, your server can read the table&#39;s list of deleted accounts (<a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">Section 13.19</a>; off by default). A row with that player&#39;s id and no <code>mergedInto</code> means that the account was deleted.</p>
+<p><strong>Accounts that have Steam</strong> (new in 1.6.0). For a player signed in with Steam, a guest linked to Steam, and a player signed in with Epic or Game Center whose account has Steam too, <code>Account - Delete My Account</code> and <code>Account - Sign Out Other PCs</code> ask Steam for a new ticket and send it to the table. They need a new build of your game. The table accepts that ticket already in 1.5.0.</p>
+<blockquote class="aviso">
+<p><strong>Warning: always ask the player to confirm before you call <code>Account - Delete My Account</code>, whatever the sign-in is.</strong> With Steam no browser opens and nothing else asks: the call deletes the account at once, and there is no way back. Do not use <code>Account - Get Login Provider</code> to decide whether to ask. A guest linked to Steam that called <code>Account - Login With</code> (Device) shows as Device there, and the call still deletes the account. A game that called this node without asking, because the browser asked, has to change before it uses 1.6.0.</p>
+</blockquote>
+<ul>
+<li>Steam must be running. Without it the result is <em>Not Available</em>, with the reason in <code>Error</code>, and nothing was deleted.</li>
+<li>The Steam account must be the one of this player. With another one the result is <em>Refused</em>, and nothing changes in either account.</li>
+<li>A guest linked to Steam <strong>is</strong> the account: the name and the progress go too, and the PC starts with a new guest.</li>
+<li>If the account also has Google and Steam is not running, the browser opens to confirm with Google. A player who signed in with Google always confirms in the browser.</li>
+<li>Say &quot;account deleted&quot; only when <code>On Login Complete</code> answers <em>Success</em>. <a href="#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a> explains the other results.</li>
+<li>The profile screen of the starter screens (<code>WB_Profile</code>) shows the delete button when <code>Account - Get Login Provider</code> says <em>Google</em> or <em>Steam</em>, and asks before it deletes. A guest that linked Steam sees the button too. It does not show it when that node says <em>Device</em> (also for a guest linked to Steam that called <code>Account - Login With</code> (Device) afterwards), nor to a player signed in with Epic or Game Center: for them, put a button with a confirmation in your own screen.</li>
+</ul>
+<p id="what-stays-after-an-account-is-deleted"><strong>What stays after an account is deleted.</strong> Say this in your privacy policy:</p>
+<ul>
+<li>Reports against that player stay until <code>NECTRYN_<wbr>REPORT_<wbr>DAYS</code> (60 days), with the name the player had, the reason, the note of whoever reported and the messages in the report. The id goes. Otherwise anybody could erase the complaints against them.</li>
+<li>A scrambled code (a hash) of the sign-in stays for 24 hours, so that coming back the same day does not use another place of the daily limit. If the player was muted, it stays until the mute ends: signing in again with the same account brings the mute back. The table cannot turn that code back into the Google account.</li>
+<li>The id of the deleted player (16 letters and digits, with no name) stays for 90 days, so that a PC still signed in learns that it is out. Then it goes by itself. From version 1.6.0 on, the table keeps the id of an account that was joined to another one (<a href="#76-lost-account-and-recovery">7.6</a>) for the same 90 days. With <code>NECTRYN_<wbr>DELETED_<wbr>LIST</code> on, your own server can read those ids too (<a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">Section 13.19</a>).</li>
+</ul>
+<p>The table also keeps the internet address of whoever creates a player, writes wrong friend names or hosts through the relay, to count against the limits. Those addresses go at the end of the day (UTC). The access log, off by default, is the exception: it keeps the address together with the player id for <code>NECTRYN_<wbr>ACCESS_<wbr>LOG_<wbr>DAYS</code> (183 days, <a href="the-session-table.html#1314-access-log-address-date-time">Section 13.14</a>), also after the account is deleted.</p>
+<p>Console shortcuts for tests: <code>Nectryn.Login google|device</code>, <code>Nectryn.<wbr>Cancel<wbr>Login</code>, <code>Nectryn.Logout</code>, <code>Nectryn.<wbr>Sign<wbr>Out<wbr>Other<wbr>PCs</code>, <code>Nectryn.<wbr>Delete<wbr>Account</code>, <code>Nectryn.<wbr>Can<wbr>Delete<wbr>Account</code>. For the phone flow and the guest choice, see <a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a> and <a href="#711-a-guest-only-when-the-player-chooses">7.11</a>.</p>
+<h2 id="75-the-players-drawer-profile-fields-and-who-owns-each-one">7.5 The players drawer: profile fields and who owns each one<a class="anc" href="#75-the-players-drawer-profile-fields-and-who-owns-each-one" aria-label="Link to this section">#</a></h2>
+<p>The table keeps a small profile for each player, made of <strong>fields</strong> (name and value). Which fields exist, and <strong>who may write each one</strong>, is decided by the developer of the table in one setting:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>NECTRYN_PLAYER_FIELDS = &quot;Region=player,Level=server,Rating=rating:ranked&quot;</code></pre></div>
+<p>Each entry is <code>Name=owner</code>, and the owner is:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>Who writes it</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Owner"><strong>player</strong></td>
+<td data-r="Who writes it">The player themselves (<code>Player Data - Set My Fields</code>). Lying hurts nobody.</td>
+<td data-r="Typical use">Language, region, preferences.</td>
+</tr>
+<tr>
+<td data-r="Owner"><strong>server</strong></td>
+<td data-r="Who writes it">Only whoever holds the server key: a verified dedicated server, or your own backend (<code>Player Data - Set Player Fields (Server)</code>). The key is a secret and never goes into the game (see <a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+<td data-r="Typical use">Level, experience, unlocked items.</td>
+</tr>
+<tr>
+<td data-r="Owner"><strong>rating</strong></td>
+<td data-r="Who writes it">Nobody. The table calculates it from queue match results (<a href="matchmaking.html#68-match-results-and-rating">6.8</a>). <code>rating:ranked</code> counts only the queue named <code>ranked</code>; plain <code>rating</code> counts all queues. A new rating starts at 1000.</td>
+<td data-r="Typical use">Competitive rating.</td>
+</tr>
+</tbody></table></div>
+<figure><button type="button" data-g="img/07-players-drawer-fa95-g.webp" aria-label="Enlarge the picture"><img src="img/07-players-drawer-fa95.webp" alt="Who writes each field of the players drawer, who reads it, and why sessions can trust the @p fields" width="1100" height="1037" loading="lazy" decoding="async"></button></figure>
+<p>An empty setting turns the drawer off. The drawer works per game, so a game&#39;s Game Id must also appear in the table&#39;s <code>NECTRYN_GAMES</code> list (<a href="the-session-table.html#13-the-session-table">Section 13</a>). The server settings and the table&#39;s limits on new players and writes are in <a href="the-session-table.html#13-the-session-table">Section 13</a>.</p>
+<p id="why-it-exists"><strong>Why it exists.</strong> A level that the host <em>announces</em> can be a lie. A level in the drawer cannot: it was written by the server or calculated by the table. The table stamps the host&#39;s profile onto its session as <code>@p.&lt;field&gt;</code> variables (for example <code>@p.Level=30</code>), which a host cannot fake because names with <code>@</code> are discarded from host variables.</p>
+<p id="using-it-in-matchmaking"><strong>Using it in matchmaking.</strong> A criterion named <code>@p.&lt;field&gt;</code> with the value <code>@me</code> means &quot;compared with <em>my own</em> value of that field&quot;: the table swaps <code>@me</code> for the profile of whoever is searching. <code>Player Data - Make Profile Criterion</code> builds it, and in the queue both players&#39; attributes are stamped the same way. See <a href="matchmaking.html#62-match-criteria">6.2</a> and <a href="matchmaking.html#67-join-queue">6.7</a>. Without a profile the criterion is unknown and counts for nothing.</p>
+<p>Player nodes (category <em>Player Data</em>):</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Event</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="player-data-get-my-profile">
+<td data-r="Node"><code>Player Data - Get My Profile</code></td>
+<td data-r="Event"><code>On My Profile Loaded</code> (<code>Was Successful</code>, <code>Player Id</code>, <code>Fields</code>)</td>
+<td data-r="What it does">Reads your profile from the table.</td>
+</tr>
+<tr id="player-data-get-my-player-id">
+<td data-r="Node"><code>Player Data - Get My Player Id</code></td>
+<td data-r="Event"></td>
+<td data-r="What it does">The id as text.</td>
+</tr>
+<tr id="player-data-set-my-fields-fields">
+<td data-r="Node"><code>Player Data - Set My Fields</code> (<code>Fields</code>)</td>
+<td data-r="Event"><code>On My Fields Saved</code> (<code>Was Successful</code>, <code>Rejected</code>)</td>
+<td data-r="What it does">Writes <code>player</code> fields. Others come back in <code>Rejected</code>.</td>
+</tr>
+<tr id="player-data-report-my-result-rank-match-id">
+<td data-r="Node"><code>Player Data - Report My Result</code> (<code>Rank</code>, <code>Match Id</code>)</td>
+<td data-r="Event"><code>On Result Reported</code></td>
+<td data-r="What it does">Rating (<a href="matchmaking.html#68-match-results-and-rating">6.8</a>).</td>
+</tr>
+<tr id="player-data-make-profile-criterion">
+<td data-r="Node"><code>Player Data - Make Profile Criterion</code></td>
+<td data-r="Event"></td>
+<td data-r="What it does">The <code>@p.&lt;field&gt;=@me</code> criterion.</td>
+</tr>
+<tr id="player-data-identify-player-server-player">
+<td data-r="Node"><code>Player Data - Identify Player (Server)</code> (<code>Player</code>)</td>
+<td data-r="Event"><code>On Player Identified</code> (<code>Player</code>, <code>Was Successful</code>, <code>Player Id</code>, <code>Fields</code>)</td>
+<td data-r="What it does">Server side (dedicated): find out who an arriving player is. Automatic on a verified dedicated server.</td>
+</tr>
+<tr id="player-data-set-player-fields-server-player-id-fields">
+<td data-r="Node"><code>Player Data - Set Player Fields (Server)</code> (<code>Player Id</code>, <code>Fields</code>)</td>
+<td data-r="Event"><code>On Player Fields Saved As Server</code></td>
+<td data-r="What it does">Server side: writes <code>server</code> fields.</td>
+</tr>
+<tr id="player-data-is-connection-encrypted-player">
+<td data-r="Node"><code>Player Data - Is Connection Encrypted</code> (<code>Player</code>)</td>
+<td data-r="Event"></td>
+<td data-r="What it does">Whether the connection of that player is encrypted (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+</tr>
+</tbody></table></div>
+<p>Fields are <code>Session Variable</code> entries (name + type + value), the same struct as session variables; <code>Session Variable - Value As String</code> turns one into text for a label. Console: <code>Nectryn.<wbr>Profile</code> shows the profile, <code>Nectryn.<wbr>Profile Region=BR</code> writes a field.</p>
+<blockquote>
+<p><strong>Note: listen servers cannot identify players.</strong> Identifying a player needs the server key, which a player&#39;s PC must not have. On a listen server (the host is a player) the identification does not exist, on purpose; use a verified dedicated server (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>) when you need trusted <code>server</code> fields.</p>
+</blockquote>
+<h2 id="76-lost-account-and-recovery">7.6 Lost account and recovery<a class="anc" href="#76-lost-account-and-recovery" aria-label="Link to this section">#</a></h2>
+<p>Sometimes the table stops knowing a player: a table restored from a backup, or a test table that was reset. The plugin never silently throws the player away.</p>
+<ul>
+<li><strong>The player had nothing to lose</strong> (no chosen nickname, no progress, no fields): the old file is kept as <code>.<wbr>lost-&lt;date&gt;</code>, a new player is created and the request that failed is repeated. The event <code>On Player Not Found</code> (<code>Old Player Id</code>, <code>Old Nickname</code>, <code>Had Account</code>, <code>Started New Player</code>) tells you about the change. At most one automatic change per run.</li>
+<li><strong>The player had something to lose:</strong> they get a <strong>provisional account</strong> at once so the game keeps working (<code>Account - Is Account Provisional</code>, event <code>On Account Lost</code> with <code>Old Nickname</code> and <code>Provisional</code>), and the old account is looked for again at every start (at most once every 6 hours) for a number of days. Settings: <strong>Lost Account Recovery Days</strong> (default 30; used only when the table does not say its own number, <code>NECTRYN_<wbr>ACCOUNT_<wbr>RECOVERY_<wbr>DAYS</code>).</li>
+<li><strong>When the old account answers again</strong>, <strong>When Lost Account Returns</strong> decides: <code>Ask</code> (default; fires <code>On Lost Account Found</code> with the old and the current nickname, tag and fields), <code>Restore</code> (go back without asking) or <code>Keep Current</code> (keep the current account and take the old nickname; the old one is deleted on the table). With <code>Ask</code>, answer with <code>Account - Restore Lost Account</code> or <code>Account - Keep Current Account</code> (<code>Take Old Nickname</code>); <code>On Lost Account Resolved</code> (<code>Was Successful</code>, <code>Restored</code>, <code>Error</code>) closes it. <code>Account - Is Lost Account Found</code> can be asked directly, with all six pieces of data, when your screen opens.</li>
+<li><strong>Start from scratch:</strong> <code>Account - Start New Player</code> replaces a player that the table does not know or refuses; on a working player it does nothing.</li>
+</ul>
+<blockquote class="aviso">
+<p><strong>Warning: bind <code>On Lost Account Found</code> early.</strong> If nothing is listening, the plugin restores the old account by itself after about 20 seconds. The menu of the starter screens checks <code>Account - Is Lost Account Found</code> when it opens for exactly this reason.</p>
+</blockquote>
+<p>If the table is down at startup, the player keeps being sent in requests (a slow table never throws anyone away) and the profile is asked again after 5, 15, 60 and 300 seconds.</p>
+<p>Demo screens: <code>WB_LostAccount</code> (&quot;Your old account is back&quot;: old and current account side by side with <strong>Back to my old account</strong>, <strong>Keep this one</strong> and <strong>Keep this one and take my old name</strong>) and, in <code>WB_Profile</code>, the account state line, a &quot;provisional&quot; line, <strong>Set up now</strong> and <strong>Start a new player</strong>.</p>
+<figure><button type="button" data-g="img/07-lost-account-d0a8.webp" aria-label="Enlarge the picture"><img src="img/07-lost-account-d0a8.webp" alt="The lost-account dialog of the starter screens" width="832" height="776" loading="lazy" decoding="async"></button></figure>
+<h2 id="77-setting-up-google-sign-in-for-the-developer-of-the-table">7.7 Setting up Google sign-in (for the developer of the table)<a class="anc" href="#77-setting-up-google-sign-in-for-the-developer-of-the-table" aria-label="Link to this section">#</a></h2>
+<p>This is done once per table by whoever runs it (<a href="the-session-table.html#13-the-session-table">Section 13</a> explains the table). The game and the player never see the secret.</p>
+<blockquote>
+<p><strong>What was tested.</strong> On Windows, one person signed in with a real Google account, with an earlier version of the plugin. Everything else about Google, including deleting the account and the sign-in on a phone (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>), was tested only with a fake Google on our PCs. Try it with two accounts of your own before you announce it.</p>
+</blockquote>
+<ol>
+<li>In the Google Cloud console, pick or create a project, then configure the <strong>OAuth consent screen</strong>: app name, support e-mail, audience <strong>External</strong>, status <strong>Testing</strong> at first (add your own Google account as a test user; up to 100). Ask only for the two basic scopes, <code>openid</code> and <code>profile</code> (not the e-mail).</li>
+<li>Create a <strong>client</strong> of type <strong>Desktop app</strong>. Do <em>not</em> choose &quot;Web application&quot;: the sign-in would fail with <code>redirect_<wbr>uri_<wbr>mismatch</code>. No redirect address needs to be registered: the game uses <code>http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:&lt;any port&gt;</code>, which Google accepts for desktop apps.</li>
+<li>Google shows a <strong>client id</strong> (ends in <code>.<wbr>apps.<wbr>googleusercontent.<wbr>com</code>; not a secret) and a <strong>client secret</strong> (a secret).</li>
+<li>In the table&#39;s <code>wrangler.toml</code>, under <code>[vars]</code>, put the client id and enable Google:</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>NECTRYN_ACCOUNTS = &quot;device,google&quot;
+NECTRYN_GOOGLE_CLIENT_ID = &quot;&lt;your client id&gt;&quot;</code></pre></div>
+<ol start="5">
+<li>Store the secret with Wrangler, never in a file:</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>npx wrangler secret put NECTRYN_GOOGLE_CLIENT_SECRET</code></pre></div>
+<ol start="6">
+<li>Deploy the table (<a href="the-session-table.html#13-the-session-table">Section 13</a>), and make sure the game has <strong>Allow Sign In With Google</strong> on.</li>
+</ol>
+<p>For a phone app, create two more clients (a <strong>Web application</strong> one and an <strong>Android</strong> one) and list their ids in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>; see <a href="#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>. The secret is still needed, even when only phones sign in.</p>
+<p><code>NECTRYN_<wbr>ACCOUNTS</code> lists the sign-in methods the table offers. <code>device</code> is the plain PC player; with only <code>google</code>, the table creates no players without a sign-in, and a game window with no player shows the state <em>Sign In Needed</em>. The table also limits sign-ins per address (<code>NECTRYN_<wbr>MAX_<wbr>SIGN_<wbr>INS_<wbr>PER_<wbr>MINUTE</code>, default 10), phone sign-ins one address may have open at the same time (<code>NECTRYN_<wbr>MAX_<wbr>OPEN_<wbr>SIGN_<wbr>INS_<wbr>PER_<wbr>ADDRESS</code>, default 40) and new Google players per game per day (<code>NECTRYN_<wbr>MAX_<wbr>NEW_<wbr>GOOGLE_<wbr>PLAYERS_<wbr>PER_<wbr>DAY</code>, default 1000), all in <a href="the-session-table.html#13-the-session-table">Section 13</a>.</p>
+<p>Common problems:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr id="google-says-access-blocked-access-denied">
+<td data-r="What you see">Google says <em>Access blocked</em> / <code>access_denied</code></td>
+<td data-r="Why">The account is not on the test-users list, or the player pressed Cancel.</td>
+</tr>
+<tr id="redirect-uri-mismatch">
+<td data-r="What you see"><code>redirect_<wbr>uri_<wbr>mismatch</code></td>
+<td data-r="Why">The client was created as &quot;Web application&quot;. Create a &quot;Desktop app&quot; client.</td>
+</tr>
+<tr id="the-table-s-google-client-is-not-set-up">
+<td data-r="What you see">&quot;the table&#39;s Google client is not set up correctly&quot;</td>
+<td data-r="Why">The stored secret is not this client&#39;s. Store it again with <code>wrangler secret put</code>.</td>
+</tr>
+<tr id="this-table-does-not-offer-sign-in-with-google">
+<td data-r="What you see">&quot;this table does not offer sign-in with Google&quot;</td>
+<td data-r="Why"><code>google</code> missing from <code>NECTRYN_<wbr>ACCOUNTS</code>, or the client id or secret is missing.</td>
+</tr>
+<tr id="too-many-sign-ins-from-this-address-try-again">
+<td data-r="What you see">&quot;too many sign-ins from this address, try again in a minute&quot;</td>
+<td data-r="Why">More than the per-minute limit from one address. Wait a minute.</td>
+</tr>
+<tr id="sign-in-is-not-possible-during-a-match-a">
+<td data-r="What you see">&quot;sign-in is not possible during a match, a queue or a party; leave it first&quot;</td>
+<td data-r="Why">See the warning in 7.4.</td>
+</tr>
+<tr id="this-sign-in-nonce-is-unknown-expired-or-used">
+<td data-r="What you see">&quot;this sign-in nonce is unknown, expired or used; ask the table for a new one&quot;</td>
+<td data-r="Why">The phone sign-in nonce is older than 10 minutes, was already used, or never came from this table. Ask for a new one (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>).</td>
+</tr>
+<tr id="the-google-sign-in-could-not-be-verified-on">
+<td data-r="What you see">&quot;the Google sign-in could not be verified&quot; on a phone</td>
+<td data-r="Why">The ID token is expired, or its client ids are not in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>ID</code> / <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>, or the nonce inside it is not the table&#39;s. The nonce is not used up, so the same one can be tried again (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>).</td>
+</tr>
+<tr id="this-google-account-belongs-to-another-player">
+<td data-r="What you see">&quot;this Google account belongs to another player&quot;</td>
+<td data-r="Why">While confirming &quot;Delete my account&quot; or &quot;Sign out other PCs&quot;, the person chose a different Google account. Nothing is changed.</td>
+</tr>
+<tr id="the-browser-did-not-open">
+<td data-r="What you see">The browser did not open</td>
+<td data-r="Why">Show <code>Account - Get Sign In Link</code> so the player can copy it.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>If the secret ever lands in a chat, a file or a screenshot, create a new secret in the Google console, delete the old one and store the new one with the same command.</p>
+</blockquote>
+<p>Before launching to the public, change the consent screen from <em>Testing</em> to <em>In production</em>, so that any Google account can sign in, not only the listed test users.</p>
+<h2 id="78-images-only-the-coordinate-travels">7.8 Images: only the coordinate travels<a class="anc" href="#78-images-only-the-coordinate-travels" aria-label="Link to this section">#</a></h2>
+<p>A session can advertise an image: a banner, a map icon, a clan flag. What does <strong>not</strong> travel over the network is the picture, its path or its link. What travels is a pair of integers, <code>#img:X,Y</code>: <strong>X</strong> is the position of a data table in the setting <strong>Image Tables</strong>, <strong>Y</strong> is the <strong>Image Id</strong> written in a row of that table.</p>
+<p>The reason is safety. If a path or a link travelled, anyone hosting could make every player who opens the server list fetch any file they wanted. With a coordinate, the worst a hostile host can do is point to an image that your own game already shipped with. (It is also smaller: 8 bytes against about 36 for a typical asset path.)</p>
+<p id="setting-it-up"><strong>Setting it up.</strong> Project Settings → Plugins → Nectryn → <em>Images</em>:</p>
+<p>The settings are <code>Image Tables</code> (the list of data tables with row struct <code>Nectryn Image Row</code>; the index in this list is X), <code>Download Remote Images</code> and <code>Max Remote Image Kilobytes</code>. <a href="configuration.html#310-images">Section 3.10</a> has their defaults and limits.</p>
+<p>A row (<code>Nectryn Image Row</code>) has three fields: <code>Image Id</code> (a number you write; 0 or more), <code>Texture</code> (a soft reference to a project texture) and <code>Url</code> (a link). A table may mix the two kinds. <strong>You</strong> choose the links when building the table; the person hosting never does. The Y is the <code>Image Id</code>, not the row&#39;s position, because data table rows have no stable order: inserting a row in the middle would silently point later coordinates at wrong pictures. If two rows of one table share an id, the plugin complains in the log and ignores the second.</p>
+<p><strong>The round trip</strong> uses the subsystem <code>Nectryn Image Catalog</code> (category <code>Nectryn|Images</code>; get it from the Game Instance):</p>
+<ol>
+<li>The host calls <code>Make Image Variable</code> (<code>Variable Name</code>, <code>Texture</code>) and gets a ready <code>Session Variable</code> to add to its Custom Variables. A texture that is in no table is not advertised, with a log warning. <code>Make Image Variable From Url</code> does the same for a link that is in a table.</li>
+<li>The coordinate travels with the other session variables.</li>
+<li>The searcher receives the variable already typed as <code>Image</code> with the coordinate filled in.</li>
+<li><code>Request Image</code> (<code>Coordinate</code>, <code>On Ready</code>) returns the texture to a callback <code>(Was Successful, Image)</code>. A project row loads the asset; a link row looks in the disk cache and downloads only if missing. Several requests for the same image at once become one download. An image that cannot be read comes back as a failure, not as a broken texture.</li>
+</ol>
+<p>Also available: <code>Find Coordinate For Texture</code>, <code>Find Coordinate For Url</code>, <code>Resolve Coordinate</code> (coordinate to row), <code>Rebuild Index</code> (after changing the tables at run time) and <code>Get Indexed Image Count</code>.</p>
+<figure><button type="button" data-g="img/07-image-tables-a-5b01.webp" aria-label="Enlarge the picture"><img src="img/07-image-tables-a-5b01.webp" alt="The Image Tables setting and an image data table (settings)" width="900" height="862" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/07-image-tables-b-31bd.webp" aria-label="Enlarge the picture"><img src="img/07-image-tables-b-31bd.webp" alt="The Image Tables setting and an image data table (data table, name, ids and Texture columns)" width="660" height="240" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/07-image-tables-c-b456.webp" aria-label="Enlarge the picture"><img src="img/07-image-tables-c-b456.webp" alt="The Image Tables setting and an image data table (data table, row names and the Url column)" width="602" height="155" loading="lazy" decoding="async"></button></figure>
+<h2 id="79-where-the-players-password-is-kept-windows-linux-mac">7.9 Where the player&#39;s password is kept (Windows, Linux, Mac)<a class="anc" href="#79-where-the-players-password-is-kept-windows-linux-mac" aria-label="Link to this section">#</a></h2>
+<blockquote class="aviso">
+<p><strong>Warning: the Mac code has not been compiled or tested.</strong> The Mac way of keeping the password (the system keychain) is in the plugin, but no Mac was available to build and run it. Windows is built and tested. On Linux, a packaged game of version 1.6.0 made a player account, sealed it with the machine key and read it back on the next start (Ubuntu 24.04 inside Windows, WSL2, with no keyring installed). The keyring itself was tested only through a simulation on Windows (below). Build and test on a Mac before you ship there.</p>
+</blockquote>
+<p>The player&#39;s password (the <code>token</code> of <a href="#71-who-is-a-player-identity">Section 7.1</a>) and the rejoin pass (<code>.rejoin</code>, <a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>) are never written to disk as plain text. Each system locks them its own way. The rest of the file (player id, nickname) stays readable.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>How it is locked</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="System">Windows</td>
+<td data-r="How it is locked">Windows&#39; own data protection (DPAPI). Valid for that Windows user only.</td>
+<td data-r="File">Format 3</td>
+</tr>
+<tr>
+<td data-r="System">Linux</td>
+<td data-r="How it is locked">First the system keyring (libsecret, the Secret Service of GNOME and KDE). The plugin keeps only one random 32-byte key per game there and seals the files with it. If there is no keyring, or it does not answer within 3 seconds, a key tied to the machine is used: made from <code>/<wbr>etc/<wbr>machine-id</code> (or <code>/<wbr>var/<wbr>lib/<wbr>dbus/<wbr>machine-id</code>), a salt file <code>Saved/<wbr>Nectryn/<wbr>Machine.<wbr>seal</code> (32 bytes, readable only by its owner) and the Game Id. The cipher is the engine&#39;s AES-256-GCM. A dedicated server uses the machine key directly.</td>
+<td data-r="File">Format 4, <code>sealedWith</code> = <code>libsecret</code> or <code>machine</code></td>
+</tr>
+<tr>
+<td data-r="System">Mac</td>
+<td data-r="How it is locked">A key kept in the user&#39;s keychain, available only after the first unlock and only on this Mac. <strong>Not tested.</strong> An unsigned build may ask for keychain access after an update (also not tested).</td>
+<td data-r="File">Format 4, <code>sealedWith</code> = <code>keychain</code></td>
+</tr>
+</tbody></table></div>
+<p id="how-the-linux-keyring-never-freezes-the-game"><strong>How the Linux keyring never freezes the game</strong></p>
+<ul>
+<li>libsecret is loaded only when needed (<code>libsecret-1.<wbr>so.<wbr>0</code>), so it is not part of the build. Without it the game uses the machine key and writes one log line saying why.</li>
+<li>The game asks the keyring in a background task, once per run, as it starts. It waits at most 3 seconds. With no answer (for example the keyring is asking for the user&#39;s password), it seals with the machine key for the rest of that run. The waiting task never holds the game or stops it from closing.</li>
+<li>If the keyring answers later, files sealed with the keyring open right away, without restarting the game. What was sealed during the run stays on the machine key.</li>
+<li>Two game windows opened together on the first run do not write two different keys: fetching and writing the key is behind a file lock.</li>
+<li>The game reads both kinds of file (<code>libsecret</code> and <code>machine</code>). An account saved with the machine key keeps opening, and is saved again with the keyring once it answers.</li>
+</ul>
+<p id="when-the-keyring-has-lost-the-key"><strong>When the keyring has lost the key</strong></p>
+<p>The keyring may answer but not hold the key: it is locked or was reset, or the <code>Saved</code> folder was copied from another PC or user. Then the player&#39;s file is <strong>not</strong> overwritten and the game does <strong>not</strong> create a new player by itself: it runs without the player&#39;s data and uses the machine key for anything new in this run. The log shows an error that says so and gives the full path of the folder. Nothing fixes itself; there are two ways out:</p>
+<ul>
+<li>Put the key back in the keyring.</li>
+<li>Or remove from <code>Saved/Nectryn</code> the files sealed with the keyring. The next run then creates a new player.</li>
+</ul>
+<p>If the keyring did not answer at all in this run, the file is also left as it is, and the game runs without player data until the keyring answers (in this run or the next). While the answer has not come (at most 3 seconds), the player shows as loading; the game keeps running.</p>
+<p>The keyring support was compiled for Linux, and its decisions (the keyring answers, is late, or is missing) were tested on Windows with a stand-in keyring. It has <strong>not been tested on a real Linux desktop yet</strong>.</p>
+<p id="what-you-will-see-as-a-studio"><strong>What you will see as a studio</strong></p>
+<ul>
+<li>The files are the same as before (<code>Saved/<wbr>Nectryn/&lt;profile&gt;.&lt;key&gt;.<wbr>json</code> and <code>.rejoin</code>). Instead of <code>token</code> they hold <code>tokenSealed</code>; on Linux and Mac also <code>sealedWith</code>.</li>
+<li>Copying the file to another PC or user does not carry the account: it does not open there. The game sets it aside as <code>&lt;file&gt;.<wbr>bad-&lt;date&gt;</code>, writes one warning to the log and creates a new player for that table. A <code>.rejoin</code> pass that does not open is deleted.</li>
+<li>Deleting <code>Saved/<wbr>Nectryn/<wbr>Machine.<wbr>seal</code> (Linux) has the same effect for files sealed with the machine key: the plugin makes a new salt, and what was sealed with the old one no longer opens.</li>
+<li>A <code>Machine.seal</code> or <code>Reserve.seal</code> file with the wrong size (a damaged file) is remade right away with new random bytes, with one warning in the log. What was sealed with the old one no longer opens.</li>
+<li>Reinstalling Linux (a new <code>machine-id</code>) also means a new player. Players who signed in with Google get their account back by signing in again (<a href="#76-lost-account-and-recovery">Section 7.6</a>).</li>
+<li>If the system cannot seal (no <code>machine-id</code>, no encryption module, keychain refused), the file stays in format 2 with the <code>token</code> as plain text, readable only by its owner (permission 0600), and the log shows one warning per run. In that case the rejoin pass is sealed with the <strong>reserve key</strong> instead (see below), so the account file is the only one left readable as text.</li>
+<li><strong>Rejoin pass and the reserve key.</strong> When the normal protection fails, the <code>.rejoin</code> pass is sealed with a reserve key kept in <code>Saved/<wbr>Nectryn/<wbr>Reserve.<wbr>seal</code> (readable only by its owner), so the player can still return after the game closes. It is weaker (anyone who can read this user&#39;s files can open the pass) but never plain text, and the log shows one warning per run. The player&#39;s account <strong>never</strong> uses the reserve; only the pass does, because it is good for one match and expires by itself. If even the reserve fails, the pass lasts only while the game runs.</li>
+<li>The <code>.rejoin</code> file starts with the mark <code>NRJ1:&lt;method&gt;</code> (<code>dpapi</code>, <code>machine</code>, <code>libsecret</code>, <code>keychain</code> or <code>reserve</code>) followed by the sealed data. An old pass without the mark opens with the method of older versions: on Linux the machine key, on Windows and Mac the system method. The pass is deleted when the player returns to the match.</li>
+<li><strong>Windows file permissions.</strong> Nectryn&#39;s files in <code>Saved/Nectryn</code> (<code>Machine.seal</code>, <code>Reserve.seal</code>, the player files and the rejoin pass) are readable only by the Windows user who owns them. This is set before any secret byte is written. Two Windows users who share the same project folder in the Editor cannot read each other&#39;s files. In a packaged game nothing changes, since every user has their own <code>Saved</code> folder.</li>
+<li>No log shows the password, the pass or the key, only the reason of a failure.</li>
+<li>A file sealed on Windows does not open on Linux or Mac, and the other way round (<code>sealedWith</code> records the method).</li>
+</ul>
+<p id="testing-it-not-in-shipping-builds"><strong>Testing it (not in Shipping builds)</strong></p>
+<ul>
+<li><code>-Nectryn<wbr>Test<wbr>Sealer=<wbr>machine</code> makes Windows use the Linux sealer, so you can test without a Linux machine.</li>
+<li><code>-Nectryn<wbr>Test<wbr>Machine<wbr>Id=&lt;32 hex characters&gt;</code> replaces the <code>machine-id</code>. With two different ids you can watch the file refuse to open &quot;on another machine&quot;.</li>
+<li>Console <code>Nectryn.<wbr>Seal<wbr>Self<wbr>Test</code> runs the sealer&#39;s checks (key derivation test vector, cipher round trip, tampered file, wrong key) and writes one log line per check.</li>
+</ul>
+<h2 id="710-signing-in-with-google-on-a-phone-id-token">7.10 Signing in with Google on a phone (ID token)<a class="anc" href="#710-signing-in-with-google-on-a-phone-id-token" aria-label="Link to this section">#</a></h2>
+<p>On a phone the game does not open a browser. The Android system (Credential Manager) shows the Google account picker and gives the game a signed <strong>Google ID token</strong>. The game hands that token to Nectryn, and the table checks it with Google. This path needs <strong>no client secret in the game</strong> and no browser, and it works on every platform the game can get a token on (Android, iOS or Windows), not only on phones.</p>
+<p id="the-three-steps-in-the-game"><strong>The three steps in the game</strong></p>
+<ol>
+<li>Call <code>Account - Request Google Sign In Nonce</code>. The table makes a single-use number (the <strong>nonce</strong>, 32 letters and digits) and the event <code>On Google Nonce</code> (<code>Was Successful</code>, <code>Nonce</code>, <code>Error</code>) delivers it. The nonce is good for <strong>10 minutes</strong> and for <strong>one</strong> sign-in.</li>
+<li>Pass that nonce, unchanged, to Google when the game asks for the ID token (on Android: <code>Get<wbr>Google<wbr>Id<wbr>Option.<wbr>Builder().<wbr>set<wbr>Nonce(nonce)</code>). Google puts it inside the token. Nectryn ships no Java or Kotlin code for this step, because the Credential Manager belongs to your Android app; the game does this part and passes the token to Unreal.</li>
+<li>Call <code>Account - Login With Platform Proof</code> with <code>Provider</code> = <code>Google</code> and a proof whose <code>Id Token</code> is Google&#39;s token and whose <code>Nonce</code> is the number from step 1. The sign-in ends in <code>On Login Complete</code>, the same event as every other sign-in. A Google account that no player has yet makes a <strong>new player</strong>. The guest this device had is left aside, with its own name and progress, and comes back when the player signs out. (Epic and Game Center are different: an account that is new to the table is linked to the guest, which goes on with everything it has.)</li>
+</ol>
+<p>An empty <code>Id Token</code> or <code>Nonce</code> ends in <code>On Login Complete</code> with <em>Failed</em> at once, without asking the table. A token Google refused does not use up the nonce: ask Google again and retry. After a successful sign-in the nonce is gone; ask for a new one for the next sign-in.</p>
+<p id="when-the-game-opens-without-internet"><strong>When the game opens without internet.</strong> The table tells the game which sign-ins it offers. Until it answers, <code>Account - Is Provider Available</code> says no, with the <code>Reason</code> <em>the table has not answered yet</em>. While the player is at <strong>Sign In Needed</strong>, the game asks again by itself: after 5 seconds, then less often, up to once a minute. No event says that <code>Account - Is Provider Available</code> changed, so do not turn the sign-in button off because of that <code>Reason</code>. Leave it on: a tap asks the table at once and goes on with the sign-in. If the table still does not answer, <code>On Google Nonce</code> comes with <code>Was Successful</code> off, or <code>On Login Complete</code> with <em>Table Unreachable</em>, and the player can tap again.</p>
+<p id="deleting-the-account-and-signing-out-other-devices-without"><strong>Deleting the account and signing out other devices, without a browser</strong></p>
+<p><code>Account - Delete My Account</code> and <code>Account - Sign Out Other PCs</code> (<a href="#74-sign-in-device-or-google-and-other-providers">7.4</a>) ask Google again in the browser, or Steam for a new ticket when the account has Steam. A phone has these two nodes in their place:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="account-delete-my-account-with-platform-proof-provider-proof">
+<td data-r="Node"><code>Account - Delete My Account With Platform Proof</code> (<code>Provider</code>, <code>Proof</code>)</td>
+<td data-r="What it does">Deletes this account on the table and goes back to the device&#39;s own guest. A guest that linked this account (Steam, Epic or Game Center) <strong>is</strong> the account: its name and progress go too, and the device starts with a new guest.</td>
+</tr>
+<tr id="account-can-delete-my-account-with-platform-proof-now">
+<td data-r="Node"><code>Account - Can Delete My Account With Platform Proof Now</code> (<code>Provider</code>)</td>
+<td data-r="What it does">Says whether the node above would start now (new in 1.7.0).</td>
+</tr>
+<tr id="account-sign-out-other-pcs-with-platform-proof-provider">
+<td data-r="Node"><code>Account - Sign Out Other PCs With Platform Proof</code> (<code>Provider</code>, <code>Proof</code>)</td>
+<td data-r="What it does">Signs every other PC or phone out of this account. This one stays signed in, unless the answer gets lost (<em>Table Unreachable</em>): then the others may be out already, and this one may have to sign in again.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Before you delete</strong> (new in 1.7.0), call <code>Account - Can Delete My Account With Platform Proof Now</code> with the same <code>Provider</code>, before you get the proof. It works like <code>Account - Can Delete My Account Now</code> (<a href="#74-sign-in-device-or-google-and-other-providers">7.4</a>): same outputs, same <code>Result</code> values. <code>Not Available</code> also comes when this player did not sign in with that <code>Provider</code>. It does not check any proof, so a yes is not a promise: the delete call still refuses a proof with something missing, and the table can refuse it or not answer. If your own server keeps the player&#39;s progress, follow the order in 7.4.</p>
+<ol>
+<li>Ask the player to confirm, and say what goes away. There is no way back from a deleted account.</li>
+<li>Get a <strong>fresh</strong> proof the same way as for the sign-in: a new nonce, then a new token from Google. The proof of the sign-in was used up.</li>
+<li>Call the node with <code>Provider</code> = <code>Google</code> and that proof. Both nodes also take Epic and Game Center. They do not take Steam: for it, call the two nodes of 7.4.</li>
+</ol>
+<p>The proof must be of the same account this player signed in with. With another one, the answer is <em>Refused</em> and nothing changes. If the account was already deleted from another device, the answer is <em>Failed</em>, &quot;the table did not confirm whether the account was deleted&quot;, and this device is signed out. When you sign out the other devices and the account is gone, the answer is also <em>Failed</em>, and the <code>Error</code> says so. If another device had signed this one out and the game did not know it yet, the fresh proof still counts: this device stays signed in and the other one goes out. If the game knew it already, the answer is <em>Not Available</em>, because the player is no longer signed in here. A player who is not signed in with that provider gets <em>Not Available</em>. Both nodes end in <code>On Login Complete</code>. After a deletion, <code>On Logout Complete</code> comes right after it.</p>
+<blockquote class="aviso">
+<p><strong>Warning: say &quot;account deleted&quot; only when <code>On Login Complete</code> of that call answers <em>Success</em>.</strong> Do not use <code>On Logout Complete</code> for it: that event also comes when the player signs out, or is signed out from another device. With any other result, show the <code>Error</code>:</p>
+<ul>
+<li><em>Refused</em>, <em>Not Available</em>, <em>In Match</em>, <em>Already In Progress</em> or <em>Cancelled</em>: nothing was deleted.</li>
+<li><em>Table Unreachable</em> or <em>Failed</em>: read the <code>Error</code>. The connection can drop after the request left, and then the table cannot always confirm what happened. Say that the deletion was <strong>not confirmed</strong>.</li>
+</ul>
+<p>After a <em>Table Unreachable</em>, the game keeps asking. When it finds out that this device is no longer signed in, <code>On Logout Complete</code> comes with <code>Was Successful</code> off, maybe only the next time the game opens. The same goes for <code>Account - Delete My Account</code>.</p>
+</blockquote>
+<p>After a deletion with <code>Create Guest Player Only On Request</code> on (<a href="#711-a-guest-only-when-the-player-chooses">7.11</a>), a device that has no guest of its own makes none by itself: the player is back at <strong>Sign In Needed</strong>.</p>
+<p>Merging accounts still goes through the browser flow of 7.4.</p>
+<p><strong>Project Settings</strong> (<em>Player Data and Account</em>): turn on <code>Use Player Data</code> and <code>Allow Sign In With Google ID Token</code> (<code>b<wbr>Allow<wbr>Google<wbr>Id<wbr>Token<wbr>Sign<wbr>In</code>, off by default). While it is off, <code>Account - Login With Platform Proof</code> refuses Google. <code>Account - Is Provider Available</code> (Google) answers yes when either the browser or the token path is available; on a phone with the setting off, its <code>Reason</code> tells you to turn it on.</p>
+<p><strong>On the table</strong> (<a href="the-session-table.html#13-the-session-table">Section 13</a>): <code>NECTRYN_<wbr>ACCOUNTS</code> with <code>google</code>, the secret <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>SECRET</code>, and your app&#39;s client ids in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>, separated by commas: the <strong>Web application</strong> client (the one the game gives Google as the server client id) and the <strong>Android</strong> client. The table accepts a token only when it is signed by Google, not expired, made for one of those ids and carrying the nonce the table issued. The two requests behind the nodes are <code>POST /<wbr>api/<wbr>players/<wbr>login/<wbr>nonce</code> and <code>POST /<wbr>api/<wbr>players/<wbr>login</code>; you do not call them yourself. Phone sign-ins count in the same daily limit of new Google players as desktop ones (<code>NECTRYN_<wbr>MAX_<wbr>NEW_<wbr>GOOGLE_<wbr>PLAYERS_<wbr>PER_<wbr>DAY</code>, <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</p>
+<p><strong>A sketch of the Android side</strong> (not compiled by Nectryn; adapt it to your app):</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Kotlin</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="c">// Called on the Android UI thread; nonce comes from On Google Nonce.</span>
+val option = GetGoogleIdOption.Builder()
+    .setServerClientId(WEB_CLIENT_ID)       <span class="c">// the Web application client id</span>
+    .setFilterByAuthorizedAccounts(<span class="k">true</span>)    <span class="c">// false on the second try</span>
+    .setNonce(nonce)                         <span class="c">// the table&#x27;s nonce, unchanged</span>
+    .build()
+<span class="c">// ... getCredentialAsync(...) -&gt; GoogleIdTokenCredential.createFrom(cred.data).idToken</span>
+<span class="c">// hand idToken + nonce to Unreal -&gt; Account - Login With Platform Proof (Google)</span></code></pre></div>
+<p>If the first try ends in <code>No<wbr>Credential<wbr>Exception</code>, ask again with <code>set<wbr>Filter<wbr>By<wbr>Authorized<wbr>Accounts(false)</code>. The Gradle libraries are <code>androidx.<wbr>credentials:<wbr>credentials</code>, <code>androidx.<wbr>credentials:<wbr>credentials-play-services-auth</code> and <code>com.<wbr>google.<wbr>android.<wbr>libraries.<wbr>identity.<wbr>googleid:<wbr>googleid</code>.</p>
+<blockquote>
+<p><strong>Note: do the whole sign-in within 10 minutes.</strong> The nonce lives for 10 minutes. If the player takes longer on the account picker, ask for a new nonce and start again.</p>
+</blockquote>
+<p id="testing-without-a-phone"><strong>Testing without a phone.</strong> In a test build the console commands <code>Nectryn.<wbr>Google<wbr>Nonce</code> (asks for a nonce) and <code>Nectryn.<wbr>Login<wbr>Proof google &lt;file&gt;</code> (signs in with an ID token and nonce read from a JSON file) run the same two calls. <code>Nectryn.<wbr>Delete<wbr>Account<wbr>Proof google &lt;file&gt;</code> and <code>Nectryn.<wbr>Sign<wbr>Out<wbr>Other<wbr>PCs<wbr>Proof google &lt;file&gt;</code> read the same kind of file and run the two nodes above (<a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>).</p>
+<h2 id="711-a-guest-only-when-the-player-chooses">7.11 A guest only when the player chooses<a class="anc" href="#711-a-guest-only-when-the-player-chooses" aria-label="Link to this section">#</a></h2>
+<p>By default Nectryn makes this PC&#39;s guest (<strong>Device</strong>) player by itself the first time it needs one. A game that wants a &quot;Sign in&quot; screen first, with guest play as a visible choice, turns on <code>Create Guest Player Only On Request</code> (<code>b<wbr>Create<wbr>Guest<wbr>Player<wbr>Only<wbr>On<wbr>Request</code>, off by default, category <em>Player Data and Account</em>; it needs <code>Use Player Data</code>).</p>
+<p>With it on:</p>
+<ul>
+<li>When this window has no stored player for this table and game, the plugin makes none. <code>Account - Get Account State</code> says <strong>Sign In Needed</strong> and the log shows one line. Hosting, joining and listing still work, as for a game without a player.</li>
+<li>The game shows its screen. If the player picks &quot;play as a guest&quot;, call <code>Account - Play Online As Guest</code>: it makes the guest player now (if the table allows <code>device</code>) and the result arrives through <code>On Account State Changed</code> and the other account events, like any new player. If the player signs in instead (<a href="#74-sign-in-device-or-google-and-other-providers">7.4</a> or <a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>), no guest is made.</li>
+<li>A player already stored on this PC, whether an earlier guest or an earlier sign-in, is used as always. A lost account that comes back (<a href="#76-lost-account-and-recovery">7.6</a>) still comes back by itself. <code>Account - Play Online As Guest</code> does nothing when the window already has a player.</li>
+</ul>
+<p>On a table whose <code>NECTRYN_<wbr>ACCOUNTS</code> has no <code>device</code> (<a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">Section 7.7</a>), no guest can be made at all.</p>
+<h2 id="712-the-session-token-for-your-own-services-c-only">7.12 The session token, for your own services (C++ only)<a class="anc" href="#712-the-session-token-for-your-own-services-c-only" aria-label="Link to this section">#</a></h2>
+<p>Your own web service sometimes needs to know <strong>who</strong> a player is, for example a stats service that must not believe a player id sent by the game. For that, <code>UNectryn<wbr>Subsystem</code> has one C++ function that is <strong>not</strong> a Blueprint node, on purpose:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>C++</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">FString</span> <span class="t">UNectrynSubsystem</span>::GetPlayerSessionToken() <span class="k">const</span>;</code></pre></div>
+<p>It returns the local player&#39;s session token on the table, and an <strong>empty string</strong> while there is no player (for example player data off, or the state <code>Sign In Needed</code>). Your service can check it with the table: <code>GET /<wbr>api/<wbr>players/&lt;player id&gt;</code> with the header <code>X-Session-Token</code>.</p>
+<blockquote class="aviso">
+<p><strong>Warning: this token is the account&#39;s password on the table.</strong> Whoever holds it can act as that player. Send it <strong>only over HTTPS</strong>, <strong>only to a service of your own game</strong>, and let that service check it and <strong>not store it</strong>. <strong>Never write it to a log, never show it on screen, never put it in a screenshot, a crash report or a chat message.</strong> Do not hand it to a third party, and never ask a player for it (the same goes for the <code>Saved\Nectryn</code> files, <a href="#71-who-is-a-player-identity">Section 7.1</a>). If a token leaks, the player signs in again (a sign-in makes a new password; <a href="#74-sign-in-device-or-google-and-other-providers">7.4</a>).</p>
+</blockquote>
+<p>In your own code, build the request, send it and drop the string; do not keep it in a variable that outlives the call.</p>
+<p>The plugin&#39;s own code never writes the session token to the log: it travels only in the <code>X-Session-Token</code> header, and the error messages that could contain it replace the value with <code>(token)</code>. Unreal&#39;s own HTTP log can show request headers at the <code>VeryVerbose</code> level, so do not turn the HTTP log up to <code>VeryVerbose</code> in a shipping build.</p>
+<h2 id="713-deleting-the-account-without-the-game-web-page">7.13 Deleting the account without the game (web page)<a class="anc" href="#713-deleting-the-account-without-the-game-web-page" aria-label="Link to this section">#</a></h2>
+<blockquote>
+<p><strong>New in 1.6.0.</strong> It is only in the session table: publish your table again. The page does not need a new build of the game. One detail does: what a guest&#39;s device does after its account was deleted somewhere else (see &quot;What the player sees&quot; below).</p>
+</blockquote>
+<p>A player who uninstalled your game cannot use the delete button inside it. Your table can offer a web page for that. The player signs in with Google there, sees the account and deletes it. The page is <strong>off</strong> until you turn it on.</p>
+<p id="why-you-may-need-it"><strong>Why you may need it.</strong> Google Play asks every app that lets players create an account for two things: a way to delete the account inside the app, and a web link where the player can ask for it without installing the app again. See <a href="https://support.google.com/googleplay/android-developer/answer/13327111" rel="noopener">Google&#39;s page about account deletion</a> (read on 26 December 2026). This page can be that link. The way inside the app is in 7.4 and 7.10. This is a summary, not legal advice, and Nectryn does not support Android in this version (<a href="installation.html#21-requirements">Section 2.1</a>).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>The page does</th>
+<th>The page does not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="The page does">Finds the account linked to the Google account that signs in, and deletes it from your table.</td>
+<td data-r="The page does not">Find guests, or players who sign in only with Steam, Epic or Game Center. See &quot;Players without Google&quot; below.</td>
+</tr>
+<tr>
+<td data-r="The page does">Deletes the same things as <code>Account - Delete My Account</code> (<a href="#74-sign-in-device-or-google-and-other-providers">7.4</a>). If the account also has a Steam, Epic or Game Center sign-in, that link goes too.</td>
+<td data-r="The page does not">Delete what your own server keeps. Your server learns about it from the list in <a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">Section 13.19</a>. For a deletion made inside the game, see the order in 7.4.</td>
+</tr>
+<tr>
+<td data-r="The page does">Says what is deleted, what stays, and for how many days.</td>
+<td data-r="The page does not">Show your e-mail or your privacy policy. It only says &quot;contact the developer&quot;, so keep a contact on your store page.</td>
+</tr>
+<tr>
+<td data-r="The page does">Never creates an account.</td>
+<td data-r="The page does not">Speak other languages. It is in English.</td>
+</tr>
+</tbody></table></div>
+<p id="turn-it-on"><strong>Turn it on</strong></p>
+<p>You need a published table (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>) and the Google sign-in of 7.7.</p>
+<ol>
+<li>Open the <strong>same Google Cloud project</strong> as the game&#39;s sign-in. Create a <strong>client</strong> of the type <strong>Web application</strong>. The &quot;Desktop app&quot; client of 7.7 does not work here.</li>
+<li>In that client, under <strong>Authorized JavaScript origins</strong>, add the address of your table with no path and no <code>/</code> at the end: <code>https://<wbr>my-table.<wbr>example.<wbr>workers.<wbr>dev</code>. If the table also has its own domain (<a href="the-session-table.html#1316-the-table-on-your-own-domain">Section 13.16</a>), add the address you will give to the players.</li>
+<li>Copy the <strong>client id</strong>. The page needs no client secret.</li>
+<li>In the table&#39;s <code>wrangler.toml</code>, under <code>[vars]</code>:</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>NECTRYN_DELETE_PAGE = &quot;true&quot;
+NECTRYN_DELETE_PAGE_CLIENT_ID = &quot;&lt;the client id of step 3&gt;&quot;
+NECTRYN_DELETE_PAGE_NAMES = &#x27;{&quot;MyGame&quot;:&quot;My Game: Online&quot;}&#x27;</code></pre></div>
+<ol start="5">
+<li>Run <code>npx wrangler deploy</code>.</li>
+<li>Open <code>https://<wbr>my-table.<wbr>example.<wbr>workers.<wbr>dev/<wbr>delete-account?game=<wbr>My<wbr>Game</code> in a browser. The title must say <strong>Delete your My Game: Online account</strong>, with a Google button under it.</li>
+<li>Delete a <strong>test account</strong> of your own from start to end before you give the link to anybody.</li>
+</ol>
+<p><code>NECTRYN_<wbr>DELETE_<wbr>PAGE_<wbr>NAMES</code> is the name the page shows for each Game Id. Write it as on your store page, because Google asks the page to name the app or the developer as the store does. Without it, the page shows the Game Id.</p>
+<p>Before you launch, the consent screen of the Google project must be <strong>In production</strong> (<a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">7.7</a>). While it is in <em>Testing</em>, only your test users can sign in.</p>
+<p id="the-link-for-google-play"><strong>The link for Google Play.</strong> In the Play Console, open the <strong>Data safety</strong> form (on the <strong>App content</strong> page). In the questions about data deletion, paste the whole address, with your Game Id after <code>?game=</code>:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>https://my-table.example.workers.dev/delete-account?game=MyGame</code></pre></div>
+<p>Without <code>?game=</code>, the page only says that it is not available. You can put the same link on your site and in your privacy policy.</p>
+<p id="what-the-player-sees"><strong>What the player sees</strong></p>
+<ol>
+<li>A <strong>Sign in with Google</strong> button, and a list of what is deleted and what stays.</li>
+<li>The account of that Google account: the nickname and the account id. The buttons are <strong>Delete this account</strong> and <strong>Use another Google account</strong>. If there is no account, the page says so, and nothing is created.</li>
+<li>After <strong>Delete this account</strong>, a last step: sign in once more with the <strong>same</strong> Google account, or press <strong>Cancel</strong>. That second sign-in deletes the account for good.</li>
+<li><strong>Your account was deleted.</strong> The page says this only when the table confirmed it.</li>
+</ol>
+<figure><button type="button" data-g="img/07-delete-page-c9c6-g.webp" aria-label="Enlarge the picture"><img src="img/07-delete-page-c9c6.webp" alt="The page to delete an account: sign in, check the account, deleted" width="1100" height="340" loading="lazy" decoding="async"></button></figure>
+<p>If the answer gets lost, for example because the connection dropped, the page says that the deletion <strong>could not be confirmed</strong>. It lets the player look the account up again right there. Looking it up on the page never creates an account.</p>
+<blockquote class="aviso">
+<p><strong>Warning: do not tell players to open the game to see whether the account is gone.</strong> Signing in to the game after a deletion starts a new, empty account.</p>
+</blockquote>
+<p>Devices that were still signed in to a deleted account are signed out, as after a deletion inside the game.</p>
+<p><strong>A guest whose account was deleted somewhere else</strong> (by you, or on another device, also when the guest is linked to Steam, Epic or Game Center) gets a new player by itself. The next time the game opens on that device, the table says that the account was deleted. The game then keeps the old player file with <code>.<wbr>lost-&lt;date&gt;</code> in its name, never looks for that account again, and starts a new guest. <code>On Logout Complete</code> fires with <code>Was Successful</code> and <code>Signed Out Elsewhere</code> on and &quot;the account was deleted&quot; in <code>Error</code>. The table remembers this for 90 days: a device that opens the game only after that hears that the table does not know the player, and the rules of lost accounts apply (<a href="#76-lost-account-and-recovery">7.6</a>), without that event. With <strong>Create Guest Player Only On Request</strong> on, no guest is made: the account state is <strong>Sign In Needed</strong> until your game asks for one. If the game learns it during a match, in a queue or in a party, player data is off until the game leaves them, and the player changes then. If that device was signed in to another account, the same happens after <code>Account - Logout</code>, when the old guest would come back. It changes a player by itself once; only after another sign-in or sign-out can it do that again, so it never goes in a circle. If you later load a backup that has the deleted account (<a href="the-session-table.html#1312-backup-and-export">Section 13.12</a>), that device does not go back to it by itself: the old player file stays there, with <code>.<wbr>lost-&lt;date&gt;</code> in its name, and the game does not ask for that account again.</p>
+<p>This needs <strong>both</strong> version 1.6.0 of the table (publish it again) and a new build of your game. With an older table or an older build, the account state on that device is <code>Unavailable</code> each time the game opens, until your game calls <code>Account - Start New Player</code> (<a href="#76-lost-account-and-recovery">7.6</a>).</p>
+<p>A password that only changed is not a deletion, and neither is a table that does not answer: the game keeps the player file, as before. When the password of a guest linked to Steam, Epic or Game Center changed, <code>Account - Login With</code> (the same platform) brings the player back.</p>
+<p id="players-without-google"><strong>Players without Google</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>How the player signs in</th>
+<th>How the account is deleted</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="How the player signs in">Guest (no sign-in)</td>
+<td data-r="How the account is deleted">You delete it when the player asks (<a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a>).</td>
+</tr>
+<tr>
+<td data-r="How the player signs in">Steam</td>
+<td data-r="How the account is deleted">In the game, with <code>Account - Delete My Account</code> (<a href="#74-sign-in-device-or-google-and-other-providers">7.4</a>, from 1.6.0 on).</td>
+</tr>
+<tr>
+<td data-r="How the player signs in">Epic or Game Center</td>
+<td data-r="How the account is deleted">In the game, with <code>Account - Delete My Account With Platform Proof</code> (<a href="#710-signing-in-with-google-on-a-phone-id-token">7.10</a>).</td>
+</tr>
+</tbody></table></div>
+<p>A player with Steam, Epic or Game Center who can still open the game deletes the account there. One who cannot open it any more can ask you. The table does not prove who is asking, so you decide with what you know, and a deletion has no way back (<a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a>).</p>
+<p>Accounts that nobody uses can also go by themselves after some time: <code>NECTRYN_<wbr>ACCOUNT_<wbr>INACTIVE_<wbr>DAYS</code> (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</p>
+<p id="when-it-does-not-work"><strong>When it does not work</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr id="404-page-not-found">
+<td data-r="What you see"><code>404 page not found</code></td>
+<td data-r="Why"><code>NECTRYN_<wbr>DELETE_<wbr>PAGE</code> is not <code>&quot;true&quot;</code>, <code>NECTRYN_<wbr>DELETE_<wbr>PAGE_<wbr>CLIENT_<wbr>ID</code> is empty, or the table was not deployed after the change.</td>
+</tr>
+<tr id="this-page-is-not-available">
+<td data-r="What you see">&quot;This page is not available&quot;</td>
+<td data-r="Why"><code>?game=</code> is missing, or that Game Id is not in <code>NECTRYN_GAMES</code>.</td>
+</tr>
+<tr id="the-title-shows-the-game-id-not-the-name">
+<td data-r="What you see">The title shows the Game Id, not the name</td>
+<td data-r="Why"><code>NECTRYN_<wbr>DELETE_<wbr>PAGE_<wbr>NAMES</code> is empty, has another Game Id or is not valid JSON. The table&#39;s log says when the JSON is wrong.</td>
+</tr>
+<tr id="google-refuses-the-sign-in">
+<td data-r="What you see">Google refuses the sign-in</td>
+<td data-r="Why">Check that the client is a &quot;Web application&quot; and that <strong>Authorized JavaScript origins</strong> has the exact address in the browser. In <em>Testing</em>, check the list of test users.</td>
+</tr>
+<tr id="the-google-sign-in-did-not-load">
+<td data-r="What you see">&quot;The Google sign-in did not load&quot;</td>
+<td data-r="Why">The connection, or a content blocker in the browser.</td>
+</tr>
+<tr id="too-many-tries-from-your-network">
+<td data-r="What you see">&quot;Too many tries from your network&quot;</td>
+<td data-r="Why">More than <code>NECTRYN_<wbr>MAX_<wbr>SIGN_<wbr>INS_<wbr>PER_<wbr>MINUTE</code> (10) from one address. One deletion uses two of them, and sign-ins in the game count too.</td>
+</tr>
+<tr id="that-sign-in-expired-or-was-already-used">
+<td data-r="What you see">&quot;That sign-in expired or was already used&quot;</td>
+<td data-r="Why">More than 10 minutes passed. The player signs in again on the page.</td>
+</tr>
+</tbody></table></div>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="matchmaking.html" rel="prev"><small>Previous</small>6. Matchmaking</a><a class="prox" href="party.html" rel="next"><small>Next</small>8. Party</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#71-who-is-a-player-identity">7.1 Who is a player? Identity</a></li><li><a href="#72-nickname">7.2 Nickname</a></li><li><a href="#73-account-setup-first-login">7.3 Account setup (first login)</a></li><li><a href="#74-sign-in-device-or-google-and-other-providers">7.4 Sign in: Device or Google (and other providers)</a></li><li class="n4"><a href="#if-your-own-server-keeps-the-players-progress">If your own server keeps the player&#x27;s progress</a></li><li><a href="#75-the-players-drawer-profile-fields-and-who-owns-each-one">7.5 The players drawer: profile fields and who owns each one</a></li><li><a href="#76-lost-account-and-recovery">7.6 Lost account and recovery</a></li><li><a href="#77-setting-up-google-sign-in-for-the-developer-of-the-table">7.7 Setting up Google sign-in (for the developer of the table)</a></li><li><a href="#78-images-only-the-coordinate-travels">7.8 Images: only the coordinate travels</a></li><li><a href="#79-where-the-players-password-is-kept-windows-linux-mac">7.9 Where the player&#x27;s password is kept (Windows, Linux, Mac)</a></li><li><a href="#710-signing-in-with-google-on-a-phone-id-token">7.10 Signing in with Google on a phone (ID token)</a></li><li><a href="#711-a-guest-only-when-the-player-chooses">7.11 A guest only when the player chooses</a></li><li><a href="#712-the-session-token-for-your-own-services-c-only">7.12 The session token, for your own services (C++ only)</a></li><li><a href="#713-deleting-the-account-without-the-game-web-page">7.13 Deleting the account without the game (web page)</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

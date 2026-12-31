@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends · Nectryn guide</title>
+<meta name="description" content="Nectryn gives every player a friend list that lives on the table, per game. With it a game can offer: adding friends by nickname or by a short code…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/friends.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Friends · Nectryn guide"><meta property="og:description" content="Nectryn gives every player a friend list that lives on the table, per game. With it a game can offer: adding friends by nickname or by a short code…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/friends.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html" aria-current="page">9. Friends</a><ul><li><a href="#91-settings">9.1 Settings</a></li><li><a href="#92-the-state-of-the-friend-list">9.2 The state of the friend list</a></li><li><a href="#93-friend-list-friend-code-and-requests">9.3 Friend list, friend code and requests</a></li><li><a href="#94-presence">9.4 Presence</a></li><li><a href="#95-joining-a-friends-session">9.5 Joining a friend&#x27;s session</a></li><li><a href="#96-invites-nectryns-own">9.6 Invites (Nectryn&#x27;s own)</a></li><li><a href="#97-chat-and-reports">9.7 Chat and reports</a></li><li><a href="#98-steam-what-you-must-set-up">9.8 Steam: what you must set up</a></li><li><a href="#99-inviting-and-joining-through-steam">9.9 Inviting and joining through Steam</a></li><li><a href="#910-epic-and-game-center">9.10 Epic and Game Center</a></li><li><a href="#911-limits-table-options">9.11 Limits (table options)</a></li><li><a href="#912-common-questions">9.12 Common questions</a></li></ul></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="9-friends">9. Friends</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#91-settings">9.1 Settings</a></li><li><a href="#92-the-state-of-the-friend-list">9.2 The state of the friend list</a></li><li><a href="#93-friend-list-friend-code-and-requests">9.3 Friend list, friend code and requests</a></li><li><a href="#94-presence">9.4 Presence</a></li><li><a href="#95-joining-a-friends-session">9.5 Joining a friend&#x27;s session</a></li><li><a href="#96-invites-nectryns-own">9.6 Invites (Nectryn&#x27;s own)</a></li><li><a href="#97-chat-and-reports">9.7 Chat and reports</a></li><li class="n4"><a href="#add-a-chat-to-your-game">Add a chat to your game</a></li><li class="n4"><a href="#the-ready-panel">The ready panel</a></li><li class="n4"><a href="#the-nodes-and-events">The nodes and events</a></li><li class="n4"><a href="#when-a-message-gets-no-answer">When a message gets no answer</a></li><li class="n4"><a href="#how-the-rooms-chat-works">How the room&#x27;s chat works</a></li><li class="n4"><a href="#limits">Limits</a></li><li class="n4"><a href="#blocking">Blocking</a></li><li class="n4"><a href="#reports-with-proof">Reports, with proof</a></li><li class="n4"><a href="#automatic-mute">Automatic mute</a></li><li class="n4"><a href="#chat-terms">Chat terms</a></li><li class="n4"><a href="#what-google-play-asks-of-a-game-with-chat">What Google Play asks of a game with chat</a></li><li><a href="#98-steam-what-you-must-set-up">9.8 Steam: what you must set up</a></li><li><a href="#99-inviting-and-joining-through-steam">9.9 Inviting and joining through Steam</a></li><li><a href="#910-epic-and-game-center">9.10 Epic and Game Center</a></li><li><a href="#911-limits-table-options">9.11 Limits (table options)</a></li><li><a href="#912-common-questions">9.12 Common questions</a></li></ul></details><!--g--><p>Nectryn gives every player a friend list that lives on the table, per game. With it a game can offer: adding friends by nickname or by a short code, seeing what each friend is doing, joining a friend&#39;s session, inviting friends, written chat (between friends, in the party and in the match), and reporting a player. Friends who own the game on Steam can also appear in the list by themselves.</p>
+<blockquote>
+<p><strong>Note: what you need.</strong> The friends list belongs to the player&#39;s <em>account</em>, so it needs <strong>Use Player Data</strong> on (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>) and a table with friends (<a href="the-session-table.html#13-the-session-table">Section 13</a>; the one that comes with Nectryn has them). On an older table, or for a player whose account is &quot;Saved On This PC Only&quot;, the friends state is <code>Not Supported</code> and nothing else in your game changes. Dedicated servers never use friends. You do not need Steam or Epic for any of this: those only add <em>extra</em> ways to find and invite people (<a href="#98-steam-what-you-must-set-up">9.8</a> to 9.10).</p>
+</blockquote>
+<blockquote>
+<p><strong>Note: Nectryn ships no friends screen.</strong> The starter screens (<a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>) have no friends window. This section lists the nodes you build one from. The whole friends layer sits on top of the nodes below; your game decides how it looks.</p>
+</blockquote>
+<h2 id="91-settings">9.1 Settings<a class="anc" href="#91-settings" aria-label="Link to this section">#</a></h2>
+<p>Project Settings → Plugins → Nectryn, category <strong>Friends</strong>:</p>
+<p><a href="configuration.html#39-friends">Section 3.9</a> has the full table of defaults and limits. In short:</p>
+<ul>
+<li><code>Use Friends</code> (on) gives the player a friend list; it needs <code>Use Player Data</code>.</li>
+<li><code>Max Pending Invites</code> and <code>Invite Lifetime Seconds</code> are capped by the table&#39;s own <code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>INVITES</code> and <code>NECTRYN_<wbr>INVITE_<wbr>TTL</code>.</li>
+<li><code>Import Platform Friends</code>, <code>Auto Accept Platform Invites</code>, <code>Set Platform Join Info Automatically</code>, <code>Platform Invites</code> and <code>Join Platform Invites While Busy</code> control the Steam side (9.9).</li>
+<li><code>Chat Enabled</code> (on): off makes every send node of the chat answer <code>Chat Off</code> at once.</li>
+</ul>
+<figure><button type="button" data-g="img/09-project-settings-friends-77a4.webp" aria-label="Enlarge the picture"><img src="img/09-project-settings-friends-77a4.webp" alt="The Friends category in Project Settings" width="760" height="640" loading="lazy" decoding="async"></button></figure>
+<h2 id="92-the-state-of-the-friend-list">9.2 The state of the friend list<a class="anc" href="#92-the-state-of-the-friend-list" aria-label="Link to this section">#</a></h2>
+<p><code>Friends - Get State</code> returns where the list stands, and <code>On Friends State Changed</code> fires on every change.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="off">
+<td data-r="State"><code>Off</code></td>
+<td data-r="Meaning"><code>Use Friends</code> is off, or the game has no player account.</td>
+</tr>
+<tr id="not-supported">
+<td data-r="State"><code>Not Supported</code></td>
+<td data-r="Meaning">The table does not offer friends (an older table, <code>NECTRYN_<wbr>FRIENDS</code> off, or an account saved on this PC only).</td>
+</tr>
+<tr id="waiting-for-account">
+<td data-r="State"><code>Waiting For Account</code></td>
+<td data-r="Meaning">The account is loading, its setup is pending, or a sign-in is changing the player.</td>
+</tr>
+<tr id="connecting">
+<td data-r="State"><code>Connecting</code></td>
+<td data-r="Meaning">The first list is on its way.</td>
+</tr>
+<tr id="online">
+<td data-r="State"><code>Online</code></td>
+<td data-r="Meaning">The list is live.</td>
+</tr>
+<tr id="reconnecting">
+<td data-r="State"><code>Reconnecting</code></td>
+<td data-r="Meaning">The live updates were lost; the last list stays and it reconnects by itself.</td>
+</tr>
+<tr id="unavailable">
+<td data-r="State"><code>Unavailable</code></td>
+<td data-r="Meaning">The table cannot be reached, or another window of this player took over the live updates. It tries again by itself.</td>
+</tr>
+</tbody></table></div>
+<p>Show the friends screen only while the state is <code>Online</code> or <code>Reconnecting</code>.</p>
+<h2 id="93-friend-list-friend-code-and-requests">9.3 Friend list, friend code and requests<a class="anc" href="#93-friend-list-friend-code-and-requests" aria-label="Link to this section">#</a></h2>
+<p>Every player has a <strong>friend id</strong> (16 characters, public, never changes) and a <strong>friend code</strong> written like <code>K7Q2-MX9A</code> that other players type to send that player a request.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="friends-get-friends">
+<td data-r="Node"><code>Friends - Get Friends</code></td>
+<td data-r="What it does">The friend list as the table last sent it (array of <code>Nectryn Friend</code>). <code>On Friends Changed</code> fires whenever it changes.</td>
+</tr>
+<tr id="friends-get-friend-friend-id">
+<td data-r="Node"><code>Friends - Get Friend</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">One friend, if in the list.</td>
+</tr>
+<tr id="friends-get-requests">
+<td data-r="Node"><code>Friends - Get Requests</code></td>
+<td data-r="What it does">Open requests. <code>Incoming</code> is true for those sent <em>to</em> this player. A request nobody answers ends after 30 days (<code>NECTRYN_<wbr>FRIEND_<wbr>REQUEST_<wbr>DAYS</code>).</td>
+</tr>
+<tr id="friends-get-blocked">
+<td data-r="Node"><code>Friends - Get Blocked</code></td>
+<td data-r="What it does">Players this player blocked.</td>
+</tr>
+<tr id="friends-get-my-friend-code-friends-get-my-friend">
+<td data-r="Node"><code>Friends - Get My Friend Code</code> / <code>Friends - Get My Friend Id</code></td>
+<td data-r="What it does">The player&#39;s own code and id. Empty until the first list arrives.</td>
+</tr>
+<tr id="friends-new-friend-code">
+<td data-r="Node"><code>Friends - New Friend Code</code></td>
+<td data-r="What it does">Replaces the code; the old one stops working at once (at most 5 new codes per hour).</td>
+</tr>
+<tr id="friends-send-request-nickname-or-code">
+<td data-r="Node"><code>Friends - Send Request</code> (<code>Nickname Or Code</code>)</td>
+<td data-r="What it does">Sends a request to a nickname (on a table with tagged nicknames, with the tag: <code>ana #1234</code>), a friend code (letter case, spaces and dashes do not matter) or a friend id. If that player had already asked this one, they become friends at once.</td>
+</tr>
+<tr id="friends-accept-request-friends-decline-request-friend-id">
+<td data-r="Node"><code>Friends - Accept Request</code> / <code>Friends - Decline Request</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Answer an incoming request. The sender is not told about a decline; the request just disappears.</td>
+</tr>
+<tr id="friends-cancel-request-friend-id">
+<td data-r="Node"><code>Friends - Cancel Request</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Takes back a request this player sent.</td>
+</tr>
+<tr id="friends-remove-friend-friend-id">
+<td data-r="Node"><code>Friends - Remove Friend</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Ends the friendship on both sides.</td>
+</tr>
+<tr id="friends-block-player-friends-unblock-player-friend-id">
+<td data-r="Node"><code>Friends - Block Player</code> / <code>Friends - Unblock Player</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Block ends the friendship and requests and stops requests, messages and invites both ways, silently. Unblock does not bring anything back.</td>
+</tr>
+<tr id="friends-set-allow-requests-ballow">
+<td data-r="Node"><code>Friends - Set Allow Requests</code> (<code>bAllow</code>)</td>
+<td data-r="What it does">Off: nobody can send this player a request.</td>
+</tr>
+<tr id="friends-set-import-platform-friends-bimport">
+<td data-r="Node"><code>Friends - Set Import Platform Friends</code> (<code>bImport</code>)</td>
+<td data-r="What it does">Whether Steam friends who play this game join the list by themselves. Off also ends friendships that exist only through the platform.</td>
+</tr>
+<tr id="friends-refresh">
+<td data-r="Node"><code>Friends - Refresh</code></td>
+<td data-r="What it does">Asks the table for the list now.</td>
+</tr>
+</tbody></table></div>
+<p id="events"><strong>Events.</strong> <code>On Friend Request Received</code> (<code>Request</code>) and <code>On Friend Request Gone</code> (<code>Friend Id</code>, <code>Became Friends</code>) tell you about requests. <strong>Every action answers with <code>On Friends Action Complete</code></strong> (<code>Action</code>, <code>Result</code>, <code>Friend Id</code>, <code>Error</code>). <code>Action</code> says which node it was (<code>Send Request</code>, <code>Accept</code>, <code>Decline</code>, <code>Cancel</code>, <code>Remove</code>, <code>Block</code>, <code>Unblock</code>, <code>New Friend Code</code>, <code>Set Options</code>, <code>Sync Platform</code>).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="success">
+<td data-r="Result"><code>Success</code></td>
+<td data-r="Meaning">Done.</td>
+</tr>
+<tr id="became-friends">
+<td data-r="Result"><code>Became Friends</code></td>
+<td data-r="Meaning">The request turned into a friendship (the other player had already asked, or accepted).</td>
+</tr>
+<tr id="already-friends">
+<td data-r="Result"><code>Already Friends</code></td>
+<td data-r="Meaning">They are friends already.</td>
+</tr>
+<tr id="not-found">
+<td data-r="Result"><code>Not Found</code></td>
+<td data-r="Meaning">No such player. It is also the answer for a player who takes no requests, so nobody can find out who exists.</td>
+</tr>
+<tr id="limit-reached">
+<td data-r="Result"><code>Limit Reached</code></td>
+<td data-r="Meaning">A friend list is full (default 200). A request you tried to accept stays.</td>
+</tr>
+<tr id="too-many-tries">
+<td data-r="Result"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Ten wrong names or codes from one network address in 10 minutes.</td>
+</tr>
+<tr id="too-fast">
+<td data-r="Result"><code>Too Fast</code></td>
+<td data-r="Meaning">Too many actions in a short time.</td>
+</tr>
+<tr id="setup-pending">
+<td data-r="Result"><code>Setup Pending</code></td>
+<td data-r="Meaning">The account setup (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>) is not finished yet.</td>
+</tr>
+<tr id="not-supported-not-available">
+<td data-r="Result"><code>Not Supported</code> / <code>Not Available</code></td>
+<td data-r="Meaning">The table has no friends, or the action is off.</td>
+</tr>
+<tr id="failed">
+<td data-r="Result"><code>Failed</code></td>
+<td data-r="Meaning">Anything else; <code>Error</code> says what.</td>
+</tr>
+</tbody></table></div>
+<p id="what-nectryn-friend-holds"><strong>What <code>Nectryn Friend</code> holds.</strong> <code>Friend Id</code>, <code>Display Name</code>, <code>Nickname</code>, <code>Tag</code>, <code>Presence</code>, <code>Status Text</code>, <code>Joinable</code>, <code>Full</code>, <code>From Nectryn</code>, <code>From Platforms</code> (the platforms the friendship also exists on) and <code>Unread Messages</code>.</p>
+<h2 id="94-presence">9.4 Presence<a class="anc" href="#94-presence" aria-label="Link to this section">#</a></h2>
+<p>Friends see each other&#39;s presence and nobody else does: <strong>Offline</strong>, <strong>In Menu</strong>, <strong>In Queue</strong>, <strong>In Hub</strong>, <strong>In Match</strong>, plus a short text. A blocked player neither sees nor is seen.</p>
+<p>By default the plugin decides on its own (<code>Auto</code>): <em>In Menu</em> with no session and no queue, <em>In Queue</em> while in the matchmaking queue, <em>In Hub</em> when hosting or joined in a session that is not full and not private, and <em>In Match</em> in a full or private session. <code>In Hub</code> means &quot;in an open session&quot; and <code>In Match</code> means &quot;in a closed one&quot;; they are only names. Your screen can show any words: a game with a waiting room could write &quot;In the lobby&quot; for <code>In Hub</code>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="presence-set-my-activity-activity-status-text">
+<td data-r="Node"><code>Presence - Set My Activity</code> (<code>Activity</code>, <code>Status Text</code>)</td>
+<td data-r="What it does">Overrides <code>Auto</code> with In Menu, In Queue, In Hub or In Match and a text of at most 64 characters (&quot;Wave 7, Desert&quot;). <code>Auto</code> goes back to the plugin&#39;s decision. Up to 30 changes per minute reach friends; past that the table sends only the last one.</td>
+</tr>
+<tr id="presence-get-my-presence">
+<td data-r="Node"><code>Presence - Get My Presence</code></td>
+<td data-r="What it does">What the game shows friends now, the status text, and whether the player is appearing offline.</td>
+</tr>
+<tr id="presence-appear-offline-appear-offline">
+<td data-r="Node"><code>Presence - Appear Offline</code> (<code>Appear Offline</code>)</td>
+<td data-r="What it does">Friends see this player as Offline. He still receives presence, messages and invites, and can chat; sending a message does show that friend that the player is there.</td>
+</tr>
+<tr id="on-friend-presence-changed-friend">
+<td data-r="Node"><code>On Friend Presence Changed</code> (<code>Friend</code>)</td>
+<td data-r="What it does">A friend&#39;s presence changed.</td>
+</tr>
+</tbody></table></div>
+<p>Two fields tell you whether to show a <strong>Join</strong> button: <code>Joinable</code> is true when the friend hosts a Public or Friends Only session, or is a guest in a Public one; <code>Full</code> is true when the session has no room.</p>
+<figure><button type="button" data-g="img/09-friends-blueprint-a-45b8.webp" aria-label="Enlarge the picture"><img src="img/09-friends-blueprint-a-45b8.webp" alt="Blueprint graph: friend list, presence event and Join Friend (left)" width="660" height="770" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/09-friends-blueprint-b-ce88.webp" aria-label="Enlarge the picture"><img src="img/09-friends-blueprint-b-ce88.webp" alt="Blueprint graph: friend list, presence event and Join Friend (middle)" width="660" height="520" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/09-friends-blueprint-c-1b5f.webp" aria-label="Enlarge the picture"><img src="img/09-friends-blueprint-c-1b5f.webp" alt="Blueprint graph: friend list, presence event and Join Friend (right)" width="670" height="450" loading="lazy" decoding="async"></button></figure>
+<h2 id="95-joining-a-friends-session">9.5 Joining a friend&#39;s session<a class="anc" href="#95-joining-a-friends-session" aria-label="Link to this section">#</a></h2>
+<p><code>Friends - Join Friend</code> (<code>Friend Id</code>, <code>Password</code>) joins the session the friend is in, the same way <code>Session - Join By Code</code> does (a session this game hosts is left when the travel starts). Give <code>Password</code> only if that session has one. The answer is <code>On Join Friend Complete</code> (<code>Join Result</code>, <code>Session Info</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Join Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="joined">
+<td data-r="Join Result"><code>Joined</code></td>
+<td data-r="Meaning">The travel started.</td>
+</tr>
+<tr id="not-found-2">
+<td data-r="Join Result"><code>Not Found</code></td>
+<td data-r="Meaning">That player is not your friend.</td>
+</tr>
+<tr id="not-joinable">
+<td data-r="Join Result"><code>Not Joinable</code></td>
+<td data-r="Meaning">The friend is in a private session, or nowhere.</td>
+</tr>
+<tr id="full">
+<td data-r="Join Result"><code>Full</code></td>
+<td data-r="Meaning">The session is full.</td>
+</tr>
+<tr id="other-version">
+<td data-r="Join Result"><code>Other Version</code></td>
+<td data-r="Meaning">The friend plays a different game version.</td>
+</tr>
+<tr id="too-many-tries-2">
+<td data-r="Join Result"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Asked too often; try again later.</td>
+</tr>
+<tr id="password-missing-password-wrong">
+<td data-r="Join Result"><code>Password Missing</code> / <code>Password Wrong</code></td>
+<td data-r="Meaning">The session has a password.</td>
+</tr>
+<tr id="not-supported-failed">
+<td data-r="Join Result"><code>Not Supported</code> / <code>Failed</code></td>
+<td data-r="Meaning">No friends on this table, or anything else.</td>
+</tr>
+</tbody></table></div>
+<p id="friends-only-sessions"><strong>Friends Only sessions.</strong> A host can restrict who finds the session. <code>Access</code> is a field of the session you create (and <code>Session - Set Access</code> changes it later):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Access</code></th>
+<th>Who finds the session</th>
+</tr>
+</thead>
+<tbody><tr id="public">
+<td data-r="Access"><code>Public</code></td>
+<td data-r="Who finds the session">Everybody.</td>
+</tr>
+<tr id="friends-only">
+<td data-r="Access"><code>Friends Only</code></td>
+<td data-r="Who finds the session">Only the host&#39;s friends: in <code>Find Game Sessions</code>, in <code>Friends - Join Friend</code>, in invites and with its code. <code>Join Best Session</code> and the queue never pick it.</td>
+</tr>
+<tr id="private">
+<td data-r="Access"><code>Private</code></td>
+<td data-r="Who finds the session">Only with the session code or an invite. (A session that is not listed is Private whatever this says.)</td>
+</tr>
+</tbody></table></div>
+<p>A player who accepts an invite may join even a Friends Only or Private session, but only that player, and only for about a minute (the time of the travel).</p>
+<h2 id="96-invites-nectryns-own">9.6 Invites (Nectryn&#39;s own)<a class="anc" href="#96-invites-nectryns-own" aria-label="Link to this section">#</a></h2>
+<p>An invite is a ticket on the table: the host sends it, the guest sees it, accepts or declines, and the host&#39;s row follows along. It works for a <strong>session</strong> (<code>Kind</code> = <code>Hub</code>, the plugin&#39;s name for &quot;the session this game hosts&quot;) or for the host&#39;s <strong>party</strong> (<code>Kind</code> = <code>Party</code>; accepting joins the party, <a href="party.html#8-party">Section 8</a>). The ticket points at the session, not at its code, so the host can change the session code (<code>Session - New Code</code>) without breaking pending invites.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="invite-send-friend-id-kind">
+<td data-r="Node"><code>Invite - Send</code> (<code>Friend Id</code>, <code>Kind</code>)</td>
+<td data-r="What it does">Invites a friend. For <code>Hub</code> the session must already be on the table. An online friend gets <code>On Invite Received</code> at once; an offline friend gets it when they open the game, if the invite has not expired.</td>
+</tr>
+<tr id="invite-create-ticket-kind">
+<td data-r="Node"><code>Invite - Create Ticket</code> (<code>Kind</code>)</td>
+<td data-r="What it does">Makes an invite text (<code>+nectryn_<wbr>invite</code> and a ticket) to send through any other app (chat, Discord, a copy and paste). <code>On Invite Ticket Created</code> (<code>Result</code>, <code>Ticket Text</code>) fires at the end.</td>
+</tr>
+<tr id="invite-open-ticket-ticket-text">
+<td data-r="Node"><code>Invite - Open Ticket</code> (<code>Ticket Text</code>)</td>
+<td data-r="What it does">The receiving side: opens a ticket text. The invite then appears in <code>Invite - Get Received Invites</code>.</td>
+</tr>
+<tr id="invite-cancel-invite-id">
+<td data-r="Node"><code>Invite - Cancel</code> (<code>Invite Id</code>)</td>
+<td data-r="What it does">The host takes an invite back (give the ticket text instead to stop a ticket). The guest gets <code>On Invite Closed</code> with <code>Cancelled</code>.</td>
+</tr>
+<tr id="invite-accept-invite-id">
+<td data-r="Node"><code>Invite - Accept</code> (<code>Invite Id</code>)</td>
+<td data-r="What it does">The guest accepts and joins at once. The result arrives in <code>On Invite Accept Complete</code> (same results as joining by code).</td>
+</tr>
+<tr id="invite-decline-invite-id">
+<td data-r="Node"><code>Invite - Decline</code> (<code>Invite Id</code>)</td>
+<td data-r="What it does">The guest declines; the host&#39;s row turns <code>Declined</code> at once.</td>
+</tr>
+<tr id="invite-get-sent-invites">
+<td data-r="Node"><code>Invite - Get Sent Invites</code></td>
+<td data-r="What it does">The host&#39;s rows: waiting, or answered in the last 10 minutes. <code>Seconds Left</code> counts down by itself.</td>
+</tr>
+<tr id="invite-get-received-invites">
+<td data-r="Node"><code>Invite - Get Received Invites</code></td>
+<td data-r="What it does">The invites waiting for an answer.</td>
+</tr>
+</tbody></table></div>
+<p id="events-2"><strong>Events.</strong> <code>On Invite Received</code> (<code>Invite</code>), <code>On Invite Updated</code> (<code>Invite</code>), <code>On Invite Closed</code> (<code>Invite Id</code>, <code>State</code>), <code>On Sent Invites Changed</code> (<code>Invites</code>; also once a second while any is pending, for countdowns), <code>On Invite Action Complete</code> (<code>Result</code>, <code>Invite</code>) and <code>On Invite Accept Complete</code> (<code>Join Result</code>, <code>Session Info</code>).</p>
+<p id="states-of-an-invite"><strong>States of an invite:</strong> <code>Pending</code>, <code>Accepted</code>, <code>Declined</code>, <code>Expired</code> (nobody answered in time), <code>Cancelled</code> (the host cancelled, left the session or party, or closed the session).</p>
+<p id="on-invite-action-complete-results"><strong><code>On Invite Action Complete</code> results:</strong> <code>Sent</code>, <code>Not Friends</code>, <code>Not In Session</code>, <code>Too Many Pending</code>, <code>Too Fast</code>, <code>Opened</code>, <code>Not Found</code>, <code>Expired</code>, <code>Cancelled</code>, <code>Not Supported</code>, <code>Declined</code>, <code>Failed</code>.</p>
+<p id="what-nectryn-invite-holds"><strong>What <code>Nectryn Invite</code> holds.</strong> <code>Invite Id</code>, <code>Kind</code>, <code>I Am Host</code>, <code>Other Friend Id</code>, <code>Other Display Name</code>, <code>State</code>, <code>Seconds Left</code>, <code>Carrier</code> (<code>Nectryn</code>, <code>Steam</code>, <code>Other</code>, <code>Epic</code>, <code>Game Center</code>: who delivered it), <code>Came From Platform</code>, <code>Current Players</code> and <code>Max Players</code> (to show &quot;2/4&quot;; 0 when unknown).</p>
+<p>Rules: a host can have at most <code>Max Pending Invites</code> pending (the table&#39;s default is 2, up to 8) and sends at most 30 invites an hour. Blocked players can neither send nor receive invites. When the host leaves the session or the party, the pending invites are cancelled by themselves. A guest who has the game open on two PCs answers with the first one; on the other the invite just closes.</p>
+<h2 id="97-chat-and-reports">9.7 Chat and reports<a class="anc" href="#97-chat-and-reports" aria-label="Link to this section">#</a></h2>
+<p>Players can write to each other in three places. Each one has its own node, and all of them use the same events.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Node</th>
+<th>Who reads it</th>
+</tr>
+</thead>
+<tbody><tr id="friend">
+<td data-r="Where"><strong>Friend</strong></td>
+<td data-r="Node"><code>Chat - Send</code> (<code>Friend Id</code>, <code>Text</code>)</td>
+<td data-r="Who reads it">One friend.</td>
+</tr>
+<tr id="party">
+<td data-r="Where"><strong>Party</strong></td>
+<td data-r="Node"><code>Chat - Send To Party</code> (<code>Text</code>)</td>
+<td data-r="Who reads it">Everybody in the party who has an account and is connected (<a href="party.html#8-party">Section 8</a>).</td>
+</tr>
+<tr id="room">
+<td data-r="Where"><strong>Room</strong></td>
+<td data-r="Node"><code>Chat - Send To Room</code> (<code>Text</code>)</td>
+<td data-r="Who reads it">Everybody in the same game world, the host included, who has an account and is connected.</td>
+</tr>
+</tbody></table></div>
+<p>The chat of the party and of the room is new in version 1.4.0. It needs a new build of your game <strong>and</strong> the table of this version. An older table answers <code>Not Supported</code>; the chat between friends keeps working on it.</p>
+<blockquote>
+<p><strong>Note: who can write.</strong> Writing and reading need a player account, so the game needs <code>Use Player Data</code> on and the friends state must be <code>Online</code> (<a href="#92-the-state-of-the-friend-list">9.2</a>). Without an account there would be nobody to block, report or mute.</p>
+</blockquote>
+<h3 id="add-a-chat-to-your-game">Add a chat to your game<a class="anc" href="#add-a-chat-to-your-game" aria-label="Link to this section">#</a></h3>
+<p>This builds a chat for everybody in the match. For the party, use <code>Chat - Send To Party</code> in step 3; the rest is the same.</p>
+<ol>
+<li><strong>Make the widget.</strong> Create a Widget Blueprint with a <strong>Scroll Box</strong> for the lines, an <strong>Editable Text Box</strong>, a <strong>Send</strong> button and a <strong>Text</strong> for notices. Add it to the screen on each player&#39;s own game.</li>
+<li><strong>Listen.</strong> In <code>Event Construct</code>, get the <code>Nectryn Subsystem</code> and bind <code>On Chat Message Received</code>, <code>On Chat Message Sent</code> and <code>On Chat Status Changed</code>. Then call <code>Chat - Get Status</code> once: the event fires only when something changes, and the chat may already be ready. In <code>Event Destruct</code>, unbind the three.</li>
+<li><strong>Send.</strong> When <strong>Send</strong> is clicked, call <code>Chat - Send To Room</code> with the text. Save the <code>Message Id</code> it returns together with the text, in a <strong>Map</strong> variable.</li>
+<li><strong>Show your own line.</strong> In <code>On Chat Message Sent</code>, find the text by its <code>Message Id</code>. If <code>Result</code> is <code>Delivered</code>, add the line to the Scroll Box. The table does not send your own message back. For any other result, show a notice (table below). For <code>Failed</code>, you can also show a <strong>Try Again</strong> button (see &quot;When a message gets no answer&quot;).</li>
+<li><strong>Show the others.</strong> In <code>On Chat Message Received</code>, break <code>Message</code>. If <code>Channel</code> is <code>Room</code>, add <code>Display Name</code> and <code>Text</code> to the Scroll Box, and add the whole <code>Message</code> to an array: a report needs it.</li>
+<li><strong>Follow the status.</strong> In <code>On Chat Status Changed</code>, turn <strong>Send</strong> on only when <code>Room Ready</code> is true, <code>Needs Terms</code> is false, <code>Muted Seconds</code> is 0 and <code>Chat - Is Enabled</code> is true. When <code>Needs Terms</code> is true, show your terms. When <code>Chat - Is Enabled</code> is false, this player&#39;s own chat is off: say so, and offer a button that calls <code>Chat - Set Enabled</code>. When <code>Chat - Is Available</code> (<code>Channel</code> = <code>Room</code>) is false, this game has no such chat: hide the text box. Read that one when the screen opens and again in <code>On Friends State Changed</code>, because it is true until the table has answered.</li>
+<li><strong>Add Report and Block to each line.</strong> <em>Report</em> calls <code>Report - Send</code> with the <code>Friend Id</code> of the message, a <code>Reason</code> and the array of step 5. <em>Block</em> calls <code>Friends - Block Player</code> with the same <code>Friend Id</code>.</li>
+</ol>
+<p id="try-it"><strong>Try it.</strong> Open two copies of the game with two accounts (<a href="the-starter-screens.html#165-trying-it-with-two-players-on-one-pc">Section 16.5</a>, part B), host in one and join in the other. Type <code>Nectryn.<wbr>Chat<wbr>Room hello</code> in the console of the first. The second one gets <code>On Chat Message Received</code> with <code>Channel</code> = <code>Room</code>. A message sent with a command does not appear in the chat panel of the player who sent it: look for the result in that player&#39;s log. The other player&#39;s panel shows it.</p>
+<h3 id="the-ready-panel">The ready panel<a class="anc" href="#the-ready-panel" aria-label="Link to this section">#</a></h3>
+<p>You do not have to build the screen. <strong>Nectryn Chat Panel</strong> is a widget that already does everything in this section. The lobby of the starter screens (<code>WB_Lobby</code>) has it, on the right (at the bottom left in the Classic Look). It needs <code>Use Player Data</code> on, like every chat here.</p>
+<blockquote>
+<p><strong>The starter screens have no friend list.</strong> So the lobby&#39;s panel shows only <strong>Room</strong> and <strong>Party</strong>, and a message from a friend does not appear there. To chat with a friend, make your own list with the Friends nodes (<a href="#93-friend-list-friend-code-and-requests">Section 9.3</a>) and call <code>Chat Panel - Open Friend</code> from it.</p>
+</blockquote>
+<p>To use it in your own screen, open your Widget Blueprint, find <strong>Nectryn Chat Panel</strong> in the Palette, under <strong>Nectryn</strong>, and drag it in. It connects itself; there is nothing to wire.</p>
+<ul>
+<li>It has a <strong>Room</strong> tab and a <strong>Party</strong> tab. A <strong>friend</strong> tab appears when you call <code>Chat Panel - Open Friend</code>.</li>
+<li>The player clicks a name to <strong>Block</strong>, <strong>Report</strong> or <strong>Report and Block</strong>. The report always goes out before the block, and if the report fails the player is not blocked yet: blocking erases the messages, and the player can try again.</li>
+<li>When the table asks for your chat terms, the panel shows them with an <strong>Accept</strong> button in place of the text box. <strong>Terms Text</strong>, in the Details panel, comes with a short example in English. It is only an example: replace it with your own terms.</li>
+<li>When the player is muted, it shows for how long.</li>
+<li>When the player&#39;s own chat is off, it says so and shows a <strong>Turn on the chat</strong> button. To turn it off, call <code>Chat - Set Enabled</code> from your settings screen.</li>
+<li>When there is no chat to use, the text box goes away and one line says why: the account is not ready (for example, no nickname yet), the game has no player accounts, or that chat is turned off in the project or on the table. With <code>Use Player Data</code> off, the line tells you to turn it on; in a Shipping build it only says that there is no chat.</li>
+<li>A text that is too long is cut at the limit, and the panel says so. The player can read it again before sending.</li>
+<li>Notices such as &quot;Report sent.&quot; go away by themselves after about 8 seconds. &quot;You are writing too fast&quot; stays for the time the player has to wait, when that is longer, up to 30 seconds.</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node, event or property</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="chat-panel-show-room-chat-panel-show-party">
+<td data-r="Node, event or property"><code>Chat Panel - Show Room</code>, <code>Chat Panel - Show Party</code></td>
+<td data-r="What it does">Opens that tab.</td>
+</tr>
+<tr id="chat-panel-open-friend-friend-id">
+<td data-r="Node, event or property"><code>Chat Panel - Open Friend</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Opens the friend tab with this friend, with the saved conversation when the table keeps history.</td>
+</tr>
+<tr id="chat-panel-clear-messages">
+<td data-r="Node, event or property"><code>Chat Panel - Clear Messages</code></td>
+<td data-r="What it does">Empties every tab, for example when another player signs in. Nothing is deleted on the table.</td>
+</tr>
+<tr id="chat-panel-refresh-look">
+<td data-r="Node, event or property"><code>Chat Panel - Refresh Look</code></td>
+<td data-r="What it does">Applies the look properties again after you change them while the game runs.</td>
+</tr>
+<tr id="on-unread-changed-total">
+<td data-r="Node, event or property"><code>On Unread Changed</code> (<code>Total</code>)</td>
+<td data-r="What it does">The number of unread messages in the tabs changed. Use it for a badge on your chat button.</td>
+</tr>
+<tr id="terms-text-max-messages">
+<td data-r="Node, event or property"><code>Terms Text</code>, <code>Max Messages</code></td>
+<td data-r="What it does">Your chat terms (replace the example); how many messages each tab keeps (100).</td>
+</tr>
+<tr id="use-screen-style">
+<td data-r="Node, event or property"><code>Use Screen Style</code></td>
+<td data-r="What it does">Takes the font, the colors and the corners from the screen style (<a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a>). A tab that cannot be used, and the hint in the empty text box, take the color <strong>Text Dim</strong>. The panel&#39;s own colors are then not used. Off by default; on in the lobby of the new look.</td>
+</tr>
+<tr id="font-size-panel-width-panel-height-touch-size-and">
+<td data-r="Node, event or property"><code>Font Size</code>, <code>Panel Width</code>, <code>Panel Height</code>, <code>Touch Size</code> and the colors</td>
+<td data-r="What it does">The look, under <strong>Nectryn &gt; Chat Panel &gt; Look</strong>.</td>
+</tr>
+</tbody></table></div>
+<p>In C++, include <code>Nectryn<wbr>Chat<wbr>Panel.<wbr>h</code>; the class is <code>UNectryn<wbr>Chat<wbr>Panel</code>. The nodes below are for a screen of your own.</p>
+<h3 id="the-nodes-and-events">The nodes and events<a class="anc" href="#the-nodes-and-events" aria-label="Link to this section">#</a></h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node or event</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="chat-send-chat-send-to-party-chat-send-to">
+<td data-r="Node or event"><code>Chat - Send</code>, <code>Chat - Send To Party</code>, <code>Chat - Send To Room</code> → <code>Message Id</code></td>
+<td data-r="What it does">Send a text and return an id at once, so <code>On Chat Message Sent</code> can be matched to it.</td>
+</tr>
+<tr id="on-chat-message-sent-message-id-result-retry-after">
+<td data-r="Node or event"><code>On Chat Message Sent</code> (<code>Message Id</code>, <code>Result</code>, <code>Retry After Seconds</code>)</td>
+<td data-r="What it does">Fires once for each message, with one of the results below. It fires again after <code>Chat - Send Again</code>.</td>
+</tr>
+<tr id="chat-send-again-message-id-message-id">
+<td data-r="Node or event"><code>Chat - Send Again</code> (<code>Message Id</code>) → <code>Message Id</code></td>
+<td data-r="What it does">Tries again a message that ended in <code>Failed</code>, with the same id. An empty text means that nothing was sent (see &quot;When a message gets no answer&quot;).</td>
+</tr>
+<tr id="on-chat-message-received-message">
+<td data-r="Node or event"><code>On Chat Message Received</code> (<code>Message</code>)</td>
+<td data-r="What it does">Somebody wrote. A <code>Nectryn Chat Message</code> has <code>Message Id</code>, <code>Friend Id</code>, <code>Display Name</code>, <code>Text</code>, <code>Sent At</code>, <code>From Me</code>, <code>Was Offline</code>, <code>Channel</code> (<code>Friend</code>, <code>Party</code> or <code>Room</code>) and <code>Proof</code>. <code>Friend Id</code> is who wrote it, also when that player is not a friend.</td>
+</tr>
+<tr id="chat-get-status-needs-terms-terms-version-muted-seconds">
+<td data-r="Node or event"><code>Chat - Get Status</code> → <code>Needs Terms</code>, <code>Terms Version</code>, <code>Muted Seconds</code>, <code>Room Ready</code></td>
+<td data-r="What it does">What this player can do now. <code>Needs Terms</code>: the player must accept your terms first. <code>Muted Seconds</code>: how long the player cannot write; 0 means they can. <code>Room Ready</code>: <code>Chat - Send To Room</code> can deliver.</td>
+</tr>
+<tr id="on-chat-status-changed-needs-terms-muted-seconds-room">
+<td data-r="Node or event"><code>On Chat Status Changed</code> (<code>Needs Terms</code>, <code>Muted Seconds</code>, <code>Room Ready</code>)</td>
+<td data-r="What it does">One of those changed. It does not fire every second: for a countdown, read <code>Chat - Get Status</code> on a timer.</td>
+</tr>
+<tr id="chat-accept-terms">
+<td data-r="Node or event"><code>Chat - Accept Terms</code></td>
+<td data-r="What it does">Tells the table that the player accepts your terms. Call it from the button under them, never by yourself.</td>
+</tr>
+<tr id="chat-mark-read-friend-id">
+<td data-r="Node or event"><code>Chat - Mark Read</code> (<code>Friend Id</code>)</td>
+<td data-r="What it does">Friends only. Call it when a conversation is open on screen; it sets <code>Unread Messages</code> of that friend to 0.</td>
+</tr>
+<tr id="chat-set-enabled-benabled">
+<td data-r="Node or event"><code>Chat - Set Enabled</code> (<code>bEnabled</code>)</td>
+<td data-r="What it does">The player turns their own chat on or off, everywhere. Off: they cannot write, party and room messages do not reach them, and friends who write to them get <code>Chat Off</code>.</td>
+</tr>
+<tr id="chat-is-enabled">
+<td data-r="Node or event"><code>Chat - Is Enabled</code></td>
+<td data-r="What it does">Whether the player&#39;s own chat is on. False before the first friend list arrives. <code>On Chat Status Changed</code> fires when it changes.</td>
+</tr>
+<tr id="chat-is-available-channel">
+<td data-r="Node or event"><code>Chat - Is Available</code> (<code>Channel</code>)</td>
+<td data-r="What it does">Whether this game has this kind of chat at all (<code>Friend</code>, <code>Party</code> or <code>Room</code>). False when <code>Chat Enabled</code> or <code>Use Player Data</code> is off, or when the table has it turned off. Use it to hide a tab or a text box. It does not look at the player&#39;s own choice, the terms or a mute. True until the table has answered.</td>
+</tr>
+<tr id="chat-get-max-length">
+<td data-r="Node or event"><code>Chat - Get Max Length</code></td>
+<td data-r="What it does">The longest text the table takes (300 by default). Longer texts answer <code>Too Long</code> without asking the table.</td>
+</tr>
+<tr id="chat-is-history-on">
+<td data-r="Node or event"><code>Chat - Is History On</code></td>
+<td data-r="What it does">Whether the table keeps the history of chats between friends.</td>
+</tr>
+<tr id="chat-load-history-friend-id-before-count">
+<td data-r="Node or event"><code>Chat - Load History</code> (<code>Friend Id</code>, <code>Before</code>, <code>Count</code>)</td>
+<td data-r="What it does">Loads the saved conversation with a friend, newest first, in pages of 1 to 100 (50 by default). <code>On Chat History Loaded</code> (<code>Friend Id</code>, <code>Messages</code>, <code>Has More</code>) always fires once. For the next page call again with <code>Before</code> set to <code>Sent At</code> of the oldest message you have, while <code>Has More</code> is true.</td>
+</tr>
+<tr id="chat-filter-text-with-platform-text-friend-id">
+<td data-r="Node or event"><code>Chat - Filter Text With Platform</code> (<code>Text</code>, <code>Friend Id</code>)</td>
+<td data-r="What it does">The text as the platform&#39;s own filter shows it (Steam hides the words the player chose not to see); unchanged when no platform is available.</td>
+</tr>
+<tr id="report-send-friend-id-reason-note-shown-messages">
+<td data-r="Node or event"><code>Report - Send</code> (<code>Friend Id</code>, <code>Reason</code>, <code>Note</code>, <code>Shown Messages</code>)</td>
+<td data-r="What it does">Reports a player to you, the game&#39;s owner. <code>On Report Sent</code> says whether it worked.</td>
+</tr>
+<tr id="report-get-last-result-result-retry-after-seconds">
+<td data-r="Node or event"><code>Report - Get Last Result</code> → <code>Result</code>, <code>Retry After Seconds</code></td>
+<td data-r="What it does">How the last report ended, as a fixed value: <code>Sent</code>, <code>Too Many</code> (wait <code>Retry After Seconds</code>), <code>Not Found</code>, <code>Not Connected</code>, <code>Not Supported</code> or <code>Failed</code>. Read it in <code>On Report Sent</code> to show the answer in your own language: <code>Error</code> is always in English.</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="delivered">
+<td data-r="Result"><code>Delivered</code></td>
+<td data-r="Meaning">The table sent it to somebody. Party and room: you also get <code>Delivered</code> when the only other player there blocked the writer, or was blocked by the writer, and nobody reads it. This is on purpose: another answer would give the block away.</td>
+</tr>
+<tr id="nobody-here">
+<td data-r="Result"><code>Nobody Here</code></td>
+<td data-r="Meaning">Party and room: nobody else there can read it now.</td>
+</tr>
+<tr id="not-in-group">
+<td data-r="Result"><code>Not In Group</code></td>
+<td data-r="Meaning">Party: this game is in no party, or joined it without an account. Room: this game is in no session, or the host has <code>Chat Enabled</code> off.</td>
+</tr>
+<tr id="muted">
+<td data-r="Result"><code>Muted</code></td>
+<td data-r="Meaning">The player cannot write for now. <code>Retry After Seconds</code> says for how long.</td>
+</tr>
+<tr id="terms-needed">
+<td data-r="Result"><code>Terms Needed</code></td>
+<td data-r="Meaning">The player must accept your chat terms first.</td>
+</tr>
+<tr id="too-fast-2">
+<td data-r="Result"><code>Too Fast</code></td>
+<td data-r="Meaning">Too many messages. <code>Retry After Seconds</code> says how long to wait.</td>
+</tr>
+<tr id="too-long">
+<td data-r="Result"><code>Too Long</code></td>
+<td data-r="Meaning">More letters than <code>Chat - Get Max Length</code>, or more than 5 line breaks.</td>
+</tr>
+<tr id="chat-off">
+<td data-r="Result"><code>Chat Off</code></td>
+<td data-r="Meaning">Chat is off in the project (<code>Chat Enabled</code>), for this player, for the friend, or on the table.</td>
+</tr>
+<tr id="saved-for-later-friend-offline-not-friends">
+<td data-r="Result"><code>Saved For Later</code>, <code>Friend Offline</code>, <code>Not Friends</code></td>
+<td data-r="Meaning">Friends only: the friend is offline and the table keeps the message (history on); the friend is offline and nothing is kept; you are not friends. A friend who is set to appear offline <strong>does</strong> get the message, but the answer is still <code>Friend Offline</code>, so as not to give them away. On your screen write &quot;may not get this message&quot;, not &quot;was not delivered&quot;.</td>
+</tr>
+<tr id="not-connected">
+<td data-r="Result"><code>Not Connected</code></td>
+<td data-r="Meaning">Friends are off, or the account or the first friend list is not ready yet.</td>
+</tr>
+<tr id="not-supported-2">
+<td data-r="Result"><code>Not Supported</code></td>
+<td data-r="Meaning">The table has no friends, or it is older than 1.4.0 and has no party and room chat.</td>
+</tr>
+<tr id="failed-history-unavailable">
+<td data-r="Result"><code>Failed</code>, <code>History Unavailable</code></td>
+<td data-r="Meaning">Anything else, such as an empty text or no answer after the tries below; the log says why.</td>
+</tr>
+</tbody></table></div>
+<h3 id="when-a-message-gets-no-answer">When a message gets no answer<a class="anc" href="#when-a-message-gets-no-answer" aria-label="Link to this section">#</a></h3>
+<p>The connection can drop, or the table can take more than 10 seconds to answer. You do not have to do anything: the plugin sends the message again by itself, with the same <code>Message Id</code>, for about 40 seconds. The table knows the id, so nobody reads the message twice. Only after that does <code>On Chat Message Sent</code> fire with <code>Failed</code>.</p>
+<p>Messages written while the connection is down wait for it. Then they leave in order, a few at a time, so that they do not end in <code>Too Fast</code>. In the room, this works as long as it is still the same room.</p>
+<p id="a-try-again-button"><strong>A Try Again button.</strong> Show it next to a message that ended in <code>Failed</code>, and call <code>Chat - Send Again</code> with its <code>Message Id</code>. The message goes to the same friend, party or room, and <code>On Chat Message Sent</code> fires again at the end with the same id. The ready chat panel does not have this button.</p>
+<p><code>Chat - Send Again</code> returns an empty text, and sends nothing, when:</p>
+<ul>
+<li>the message is not one of the last 20 that failed. The plugin forgets them when the game closes or changes player;</li>
+<li>this game left that party or that room;</li>
+<li>the message may have arrived, and the table can no longer tell: 5 minutes after it was first sent, or, in the room, after the key changed because a player left.</li>
+</ul>
+<p>Then take the button away. The player can write the message again.</p>
+<p id="two-exceptions"><strong>Two exceptions</strong></p>
+<ul>
+<li><strong>In the room, when a player leaves,</strong> the key changes (see below). A message still without an answer at that moment is not sent again: it ends in <code>Failed</code>.</li>
+<li><strong>With a table older than 1.5.0,</strong> nothing is sent again by itself: a message without an answer ends in <code>Failed</code> after 10 seconds. <code>Chat - Send Again</code> works, but if the message had arrived, the others read it twice.</li>
+</ul>
+<h3 id="how-the-rooms-chat-works">How the room&#39;s chat works<a class="anc" href="#how-the-rooms-chat-works" aria-label="Link to this section">#</a></h3>
+<p>The messages go from each player to the table and from the table to the others. <strong>They never pass through the host.</strong> The host is one player&#39;s PC: it could read, change or hide what the others write.</p>
+<p>The host only hands a secret key to the players connected to it. The table delivers to whoever shows that key. The plugin does this by itself, in any session, listed or not.</p>
+<ul>
+<li><strong>When somebody leaves or is kicked, the key changes</strong>, so that player stops reading. A message sent in that moment waits about a second before it goes out.</li>
+<li><strong>When the party changes, the table knows at once.</strong> A member who was kicked stops reading right away.</li>
+<li>One room holds up to 128 players in the chat, and up to 16 from the same internet address. A player over that sees <code>Room Ready</code> false.</li>
+</ul>
+<h3 id="limits">Limits<a class="anc" href="#limits" aria-label="Link to this section">#</a></h3>
+<p>The table applies these limits, so a changed game cannot skip them. They count messages to friends, to the party and to the room <strong>together</strong>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Limit">Letters in a message</td>
+<td data-r="Value">300 (<code>NECTRYN_<wbr>CHAT_<wbr>MAX_<wbr>LENGTH</code>)</td>
+</tr>
+<tr>
+<td data-r="Limit">Messages a minute, per player</td>
+<td data-r="Value">30 (<code>NECTRYN_<wbr>CHAT_<wbr>PER_<wbr>MINUTE</code>)</td>
+</tr>
+<tr>
+<td data-r="Limit">Messages in 5 seconds, per player</td>
+<td data-r="Value">5 (fixed)</td>
+</tr>
+<tr>
+<td data-r="Limit">Line breaks in a message</td>
+<td data-r="Value">5 (fixed)</td>
+</tr>
+</tbody></table></div>
+<p id="what-is-kept"><strong>What is kept.</strong> Party and room messages are not stored on the table. Chats between friends are not stored either, unless you turn on the history (<code>NECTRYN_<wbr>CHAT_<wbr>HISTORY</code> = <code>table</code> keeps it inside the table&#39;s own database, <code>url</code> sends an encrypted copy to an address you control; <a href="the-session-table.html#13-the-session-table">Section 13</a>). A report stores the messages sent with it (below). The plugin never writes the text of a message to the log.</p>
+<p id="there-is-no-filter-for-bad-words"><strong>There is no filter for bad words.</strong> Your game receives the text as it was written. <code>Chat - Filter Text With Platform</code> helps on Steam; elsewhere, filter the text in your game before you show it.</p>
+<h3 id="blocking">Blocking<a class="anc" href="#blocking" aria-label="Link to this section">#</a></h3>
+<p><code>Friends - Block Player</code> works with the <code>Friend Id</code> of any message, also of a player who is not a friend. From then on the two do not read each other in any of the three chats, even in the same party or match. Neither of them is told. <code>Friends - Get Blocked</code> lists the blocked players and <code>Friends - Unblock Player</code> ends a block.</p>
+<h3 id="reports-with-proof">Reports, with proof<a class="anc" href="#reports-with-proof" aria-label="Link to this section">#</a></h3>
+<p><code>Report - Send</code> works for any player whose <code>Friend Id</code> was seen in a message. <code>Reason</code> is <code>Spam</code>, <code>Harassment</code>, <code>Cheating</code> or <code>Other</code>, and <code>Note</code> has at most 500 characters. In <code>Shown Messages</code>, pass the messages exactly as <code>On Chat Message Received</code> gave them. You can pass the whole list: the plugin sends only the messages of the reported player and the reporter&#39;s own, the last 30. A player can send 10 reports a day.</p>
+<p>Each message of the party and of the room carries a <strong>proof</strong>, a seal made by the table. When the report arrives, the table checks the seal. So you can tell a true message from an invented one, although the table kept no conversation. If you change the text or drop the <code>Proof</code> field, the proof fails. The report still arrives, but its messages are not marked as proven.</p>
+<blockquote>
+<p><strong>Tip: report first, block after.</strong> Blocking ends a friendship. A report about a friend made after the block may no longer count for the automatic mute below.</p>
+</blockquote>
+<p>You read the reports from the table (<a href="the-session-table.html#1318-reading-reports-and-muting-a-player">Section 13.18</a>, which also shows how to try it on your own PC). They stay there for 60 days (<code>NECTRYN_<wbr>REPORT_<wbr>DAYS</code>).</p>
+<h3 id="automatic-mute">Automatic mute<a class="anc" href="#automatic-mute" aria-label="Link to this section">#</a></h3>
+<p>The table can stop a player from writing when enough others complain. It is <strong>off</strong> until you set <code>NECTRYN_<wbr>MUTE_<wbr>REPORTS</code> (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</p>
+<p>Example: with <code>NECTRYN_<wbr>MUTE_<wbr>REPORTS = &quot;5&quot;</code>, <code>NECTRYN_<wbr>MUTE_<wbr>DAYS = &quot;7&quot;</code> and <code>NECTRYN_<wbr>MUTE_<wbr>HOURS = &quot;24&quot;</code>, a player reported by 5 different players within 7 days cannot write for 24 hours. They can still play and read. Their messages answer <code>Muted</code>, and <code>On Chat Status Changed</code> fires.</p>
+<p>A report counts only when:</p>
+<ul>
+<li>the reason is <code>Spam</code> or <code>Harassment</code>;</li>
+<li>it comes from a friend of the reported player, or brings a proven message from that player;</li>
+<li>it comes from another player <strong>and</strong> another network than the reports already counted. Accounts that share a network count as one: the network of the report, and the one where the message arrived. Without a proven message, the table uses the connections the account has open at that moment;</li>
+<li>the account that reports is at least 24 hours old (<code>NECTRYN_<wbr>MUTE_<wbr>MIN_<wbr>ACCOUNT_<wbr>HOURS</code>).</li>
+</ul>
+<p>A report that does not count still arrives: you can read it.</p>
+<p>You can also mute a player yourself, or let one write again, with one command (<a href="the-session-table.html#1318-reading-reports-and-muting-a-player">Section 13.18</a>).</p>
+<blockquote>
+<p><strong>Limits you should know.</strong></p>
+<ul>
+<li><strong>Do not use a low number.</strong> Someone with several internet connections, or a VPN, can still add up reports against a player. We suggest 5, not 3.</li>
+<li><strong>A new account escapes a mute.</strong> The mute belongs to the account. Deleting it and signing in again with the same Google, Steam, Epic or Game Center account brings the mute back, but a player with no sign-in can always start a new player. If this matters in your game, offer only sign-ins (<code>NECTRYN_<wbr>ACCOUNTS</code> without <code>device</code>).</li>
+<li><strong>After two accounts are joined into one, older proofs stop being valid.</strong> A report with those messages still arrives, but they are not marked as proven.</li>
+<li><strong>The table does not judge what was written.</strong> It counts reports. Somebody on your side should read them.</li>
+</ul>
+</blockquote>
+<h3 id="chat-terms">Chat terms<a class="anc" href="#chat-terms" aria-label="Link to this section">#</a></h3>
+<p>You can make every player accept your chat terms before writing. The terms are yours to write: the text that comes in the ready panel is only an example.</p>
+<ol>
+<li>Build a panel with your terms and an <strong>Accept</strong> button, or put your terms in <strong>Terms Text</strong> of the ready panel, which does steps 1 and 2 for you. Show it when <code>Needs Terms</code> is true. <code>Terms Version</code> says which version the table asks for.</li>
+<li>On <strong>Accept</strong>, call <code>Chat - Accept Terms</code>. <code>On Chat Status Changed</code> fires with <code>Needs Terms</code> false once the table has the answer.</li>
+<li>Publish that version of the game.</li>
+<li><strong>Only then</strong> set the version on the table, for example <code>NECTRYN_<wbr>CHAT_<wbr>TERMS = &quot;2026-12&quot;</code>, and deploy.</li>
+</ol>
+<blockquote class="aviso">
+<p><strong>Warning:</strong> with <code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code> set, players of an older build without the panel cannot accept, so they cannot write to anybody, friends included.</p>
+</blockquote>
+<p>When you change the terms, change the version too, and every player is asked again. To test the panel, set the version on the table of your own PC.</p>
+<h3 id="what-google-play-asks-of-a-game-with-chat">What Google Play asks of a game with chat<a class="anc" href="#what-google-play-asks-of-a-game-with-chat" aria-label="Link to this section">#</a></h3>
+<p>Google Play calls chat &quot;user-generated content&quot; and has rules for it: <a href="https://support.google.com/googleplay/android-developer/answer/9876937" rel="noopener">User Generated Content policy</a> (read on 25 December 2026). In short:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Google Play asks for</th>
+<th>What Nectryn gives</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody><tr id="players-accept-your-terms-before-they-write">
+<td data-r="Google Play asks for">Players accept your terms before they write.</td>
+<td data-r="What Nectryn gives"><code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code>, <code>Needs Terms</code> and <code>Chat - Accept Terms</code>.</td>
+<td data-r="What you do">Write the terms, saying what is not allowed, and show them.</td>
+</tr>
+<tr id="a-way-to-report-messages-and-players-inside-the">
+<td data-r="Google Play asks for">A way to report messages and players inside the game.</td>
+<td data-r="What Nectryn gives"><code>Report - Send</code>.</td>
+<td data-r="What you do">Put the button on the screen.</td>
+</tr>
+<tr id="a-way-to-block-a-player-inside-the-game">
+<td data-r="Google Play asks for">A way to block a player inside the game.</td>
+<td data-r="What Nectryn gives"><code>Friends - Block Player</code>.</td>
+<td data-r="What you do">Put the button on the screen.</td>
+</tr>
+<tr id="moderation-that-goes-on-somebody-acts-on-what-is">
+<td data-r="Google Play asks for">Moderation that goes on: somebody acts on what is reported.</td>
+<td data-r="What Nectryn gives">The list of reports, the automatic mute and the mute command.</td>
+<td data-r="What you do">Read the reports often and act on them.</td>
+</tr>
+</tbody></table></div>
+<p>This is a summary, not legal advice, and the policy can change: read the page before you publish. Nectryn does not support Android in this version (<a href="installation.html#21-requirements">Section 2.1</a>). Other stores have rules of their own.</p>
+<h2 id="98-steam-what-you-must-set-up">9.8 Steam: what you must set up<a class="anc" href="#98-steam-what-you-must-set-up" aria-label="Link to this section">#</a></h2>
+<blockquote>
+<p><strong>Not tested yet with a real Steam account.</strong> So far the Steam sign-in, friends and invites ran only with a fake Steam on our PCs. Try the Steam sign-in, friends and invites with two accounts on two PCs before you announce them.</p>
+</blockquote>
+<p>Steam is optional. Without it everything above works. With it, players can invite Steam friends, accept Steam invites, press &quot;Join Game&quot; in the Steam friends list, and see Steam friends who also play your game appear in their Nectryn list.</p>
+<p>It is done by the plugin&#39;s second module, <strong>NectrynSteam</strong>. It is built for Windows and Linux game builds (not for servers or the Editor), and it only wakes up when the engine&#39;s own Steam is running for the game. If Steam is not available, the log says &quot;Steam is not running for this game&quot; and everything else carries on.</p>
+<p>What you do in your project:</p>
+<figure><button type="button" data-g="img/09-steam-ini-5129.webp" aria-label="Enlarge the picture"><img src="img/09-steam-ini-5129.webp" alt="DefaultEngine.ini with the Steam blocks" width="1100" height="650" loading="lazy" decoding="async"></button></figure>
+<ol>
+<li>Enable the engine plugin <strong>Online Subsystem Steam</strong> and set the Steam block in <code>Config/<wbr>Default<wbr>Engine.<wbr>ini</code>. For example (swap the test AppID for your own):</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[OnlineSubsystem]</span>
+<span class="k">NativePlatformService</span>=Steam
+
+<span class="t">[OnlineSubsystemSteam]</span>
+<span class="k">bEnabled</span>=<span class="n">true</span>
+<span class="k">SteamDevAppId</span>=<span class="n">480</span>
+<span class="k">bRelaunchInSteam</span>=<span class="n">false</span>
+<span class="k">bUseSteamNetworking</span>=<span class="n">false</span></code></pre></div>
+<p><code>Native<wbr>Platform<wbr>Service=<wbr>Steam</code> makes Unreal create Steam at start-up while Nectryn stays the default service, so Nectryn keeps carrying the connection. <code>b<wbr>Use<wbr>Steam<wbr>Networking=<wbr>false</code> is important: it stops Steam from replacing the network layer Nectryn uses. 480 is Valve&#39;s test AppID (Spacewar); for your real game put your own AppID in <code>SteamDevAppId</code>.</p>
+<ol start="2">
+<li><p>Test builds: Steam is not used in the Editor, only in a built game. Add <code>-nosteam</code> to the command line to run without it.</p>
+</li>
+<li><p>Leave the settings in 9.1 on (they are on by default).</p>
+</li>
+</ol>
+<p>What works with the test AppID 480: invites through Steam and joining a friend from the Steam list, <strong>provided the guest already has the game open</strong> (with the game closed Steam would launch Spacewar, not your game). Steam&#39;s status text does not show in its friend list with 480.</p>
+<p>What needs your <strong>own AppID</strong> and the <strong>publisher Web API key</strong> from Steamworks: signing in with Steam (the player&#39;s Steam account is <em>proved</em> to the table), importing Steam friends (<a href="#99-inviting-and-joining-through-steam">9.9</a>), opening a closed game from an invite or the &quot;Join Game&quot; button, and the status text in Steam.</p>
+<p>To switch that on at the table (<a href="the-session-table.html#13-the-session-table">Section 13</a>): add <code>steam</code> to <code>NECTRYN_<wbr>ACCOUNTS</code> (for example <code>device,google,steam</code>) and set <code>NECTRYN_<wbr>STEAM_<wbr>APP_<wbr>ID</code> to your AppID in <code>wrangler.toml</code>, then store the key as a secret. Never put the key in a file, in the game or in chat:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>npx wrangler secret put NECTRYN_STEAM_WEBAPI_KEY</code></pre></div>
+<p>If any of the three is missing, Steam sign-in stays off and the table&#39;s log says which one. <code>Account - Is Provider Available</code> tells your game whether it can offer Steam sign-in, with a <code>Reason</code> when it cannot. The sign-in itself is <code>Account - Login With</code> (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</p>
+<p id="steam-nodes-category-nectryn-platforms"><strong>Steam nodes (category Nectryn|Platforms).</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="platform-is-available-platform-reason">
+<td data-r="Node"><code>Platform - Is Available</code> (<code>Platform</code>, <code>Reason</code>)</td>
+<td data-r="What it does">Whether <code>Steam</code>, <code>Epic</code> or <code>Game Center</code> works right now in this game.</td>
+</tr>
+<tr id="platform-get-friends-platform">
+<td data-r="Node"><code>Platform - Get Friends</code> (<code>Platform</code>)</td>
+<td data-r="What it does">The player&#39;s friends on that platform, as read from the platform: <code>Platform</code>, <code>Platform Id</code>, <code>Display Name</code> and <code>Playing This Game</code>. <code>On Platform Friends Changed</code> fires when the list changes.</td>
+</tr>
+<tr id="platform-refresh-friends-platform">
+<td data-r="Node"><code>Platform - Refresh Friends</code> (<code>Platform</code>)</td>
+<td data-r="What it does">Reads the list again now.</td>
+</tr>
+<tr id="platform-get-friend-avatar-platform-friend">
+<td data-r="Node"><code>Platform - Get Friend Avatar</code> (<code>Platform Friend</code>)</td>
+<td data-r="What it does">The friend&#39;s picture as a texture, or none while it is still on its way (ask again when <code>On Platform Friends Changed</code> fires).</td>
+</tr>
+<tr id="platform-set-join-info-automatically-bautomatic">
+<td data-r="Node"><code>Platform - Set Join Info Automatically</code> (<code>bAutomatic</code>)</td>
+<td data-r="What it does">Turns the project setting on or off while the game runs.</td>
+</tr>
+</tbody></table></div>
+<h2 id="99-inviting-and-joining-through-steam">9.9 Inviting and joining through Steam<a class="anc" href="#99-inviting-and-joining-through-steam" aria-label="Link to this section">#</a></h2>
+<p id="invite-from-your-own-list-recommended"><strong>Invite from your own list (recommended).</strong> Show the Steam friends with <code>Platform - Get Friends</code> and send with <code>Invite - Send Through Platform</code> (<code>Platform Friend</code>, <code>Kind</code>). The row shows at once in <code>Invite - Get Sent Invites</code> as Pending, with the friend&#39;s Steam name, and Steam shows the invite to the friend. Needs <code>Platform Invites</code> = <code>Game List</code> or <code>Both</code>.</p>
+<p id="invite-from-steam-s-window"><strong>Invite from Steam&#39;s window.</strong> <code>Invite - Open Platform Invite Overlay</code> (<code>Kind</code>) opens Steam&#39;s own invite window for the session this game hosts (<code>Hub</code>) or for the party (<code>Party</code>); the player picks friends there. Steam does not tell the game whom the player picked, so a row appears only when somebody takes the invite. Needs <code>Platform Invites</code> = <code>Overlay</code> or <code>Both</code>.</p>
+<p>Both end with <code>On Invite Action Complete</code>, with <code>Sent</code>, <code>Not In Session</code>, <code>Too Many Pending</code>, <code>Too Fast</code>, <code>Not Supported</code> (Steam is not available, or that way is off) or <code>Failed</code>.</p>
+<p>Only a ticket number travels through Steam, never the session code: with the code in hand a guest could join a Private session at any time, and the expiry and cancel would mean nothing.</p>
+<p id="the-friend-s-side"><strong>The friend&#39;s side.</strong> When the friend clicks Accept in Steam, the game opens the ticket on the table using the friend&#39;s Nectryn account. With <code>Auto Accept Platform Invites</code> on the friend joins at once; with it off the invite waits in <code>Invite - Get Received Invites</code> and your game asks the player. A Steam invite that is waiting for the game is dropped after 5 minutes.</p>
+<p id="during-a-match"><strong>During a match.</strong> If an invite arrives while the player is in a match, <code>On Platform Invite While Busy</code> (<code>Invite</code>) fires first. If you do nothing and <code>Join Platform Invites While Busy</code> is on, the player joins. To keep the player in the match call <code>Invite - Hold Platform Invite</code> (<code>Invite Id</code>) inside that event: the invite then waits in <code>Invite - Get Received Invites</code> for <code>Invite - Accept</code> or <code>Invite - Decline</code> later (a decline reaches the host). With the setting off, the invite always waits, as if Hold had been called.</p>
+<p id="join-game-in-the-steam-friends-list"><strong>&quot;Join Game&quot; in the Steam friends list.</strong> With <code>Set Platform Join Info Automatically</code> on, hosting a Public session lets Steam friends join by its code, hosting a Friends Only one lets friends join as friends, and a Private session, a guest or no session shows nothing to join. A Public session with <code>Allow Join By Code</code> off (<a href="hosting-and-joining.html#45-session-codes">4.5</a>) works here like a Friends Only one: only Steam friends who are also friends in Nectryn get in. With <code>Use Friends</code> off, it shows nothing to join.</p>
+<p id="importing-steam-friends"><strong>Importing Steam friends.</strong> With a real AppID and the publisher key, a player&#39;s Steam friends who also play your game appear in that player&#39;s Nectryn list by themselves, both ways: the table only believes a friendship when <em>both</em> games confirm it, and each player first proved who they are through Steam. Nothing is sent back to Steam. It syncs when the game starts and when Steam says the list changed, at most once every 10 minutes. These friendships count in the 200 limit; turning <code>Import Platform Friends</code> off (the setting or <code>Friends - Set Import Platform Friends</code>) ends the ones that exist only through Steam. Players who signed in with Google or as a device do not get Steam friends until they link Steam to the account.</p>
+<h2 id="910-epic-and-game-center">9.10 Epic and Game Center<a class="anc" href="#910-epic-and-game-center" aria-label="Link to this section">#</a></h2>
+<p>Nectryn does not ship Epic or Game Center modules. The plugin only defines the connection points (<code>ENectryn<wbr>Platform</code> has <code>Steam</code>, <code>Epic</code> and <code>Game Center</code>, and the invite carrier can be <code>Epic</code> or <code>Game Center</code>), and the table can check an Epic or a Game Center sign-in. Your game supplies the platform part.</p>
+<ul>
+<li><strong>Epic.</strong> At the table add <code>epic</code> to <code>NECTRYN_<wbr>ACCOUNTS</code> and set <code>NECTRYN_<wbr>EOS_<wbr>CLIENT_<wbr>ID</code> and <code>NECTRYN_<wbr>EOS_<wbr>DEPLOYMENT_<wbr>IDS</code> (a comma-separated list). There is no secret. In the game, get the identity token from your own EOS code (<code>EOS_<wbr>Auth_<wbr>Copy<wbr>Id<wbr>Token</code>) and call <code>Account - Login With Platform Proof</code> (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>) with it.</li>
+<li><strong>Game Center.</strong> At the table add <code>gamecenter</code> to <code>NECTRYN_<wbr>ACCOUNTS</code> and set <code>NECTRYN_<wbr>GAMECENTER_<wbr>BUNDLE_<wbr>IDS</code> (your app&#39;s bundle id, like <code>com.<wbr>company.<wbr>game</code>). There is no secret. Your iOS code gets the signature fields from Apple and passes them to <code>Account - Login With Platform Proof</code>. You need an Apple developer account and an app with Game Center on.</li>
+<li><strong>Using them for friends and invites.</strong> If your game wants friends or invites through Epic or Game Center, it registers its own implementation of the platform interface (<code>INectryn<wbr>Platform</code>, header <code>Nectryn<wbr>Platform.<wbr>h</code>) through <code>FNectryn<wbr>Platform<wbr>Registry::<wbr>Register</code>. That is C++ work: the interface asks for the sign-in proof, the friend list, &quot;is this my friend&quot;, sending an invite and opening the invite window, among others. Once registered, the same nodes (<code>Platform - Get Friends</code>, <code>Invite - Send Through Platform</code>, <code>Invite - Open Platform Invite Overlay</code>) work for that platform. <code>Platform - Is Available</code> for Epic or Game Center is true when the table allows it and, if the game registered a platform, that platform is available.</li>
+</ul>
+<p>These two paths have only been tested with fake platforms so far. Treat them as ready for you to try with a real account, not as proven in the field.</p>
+<h2 id="911-limits-table-options">9.11 Limits (table options)<a class="anc" href="#911-limits-table-options" aria-label="Link to this section">#</a></h2>
+<p>The defaults, set in <code>wrangler.toml</code> (<a href="the-session-table.html#13-the-session-table">Section 13</a>):</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-friends">
+<td data-r="Variable"><code>NECTRYN_<wbr>FRIENDS</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Off: friends routes answer 404 and the plugin reports <code>Not Supported</code>.</td>
+</tr>
+<tr id="nectryn-max-friends">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>FRIENDS</code></td>
+<td data-r="Default">200</td>
+<td data-r="What it does">Friend list size, counting imported ones (1 to 1000).</td>
+</tr>
+<tr id="nectryn-max-friend-requests-per-hour">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>FRIEND_<wbr>REQUESTS_<wbr>PER_<wbr>HOUR</code></td>
+<td data-r="Default">20</td>
+<td data-r="What it does">Requests per player per hour.</td>
+</tr>
+<tr id="nectryn-max-pending-friend-requests">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>FRIEND_<wbr>REQUESTS</code></td>
+<td data-r="Default">50</td>
+<td data-r="What it does">Open requests a player has sent.</td>
+</tr>
+<tr id="nectryn-friend-request-days">
+<td data-r="Variable"><code>NECTRYN_<wbr>FRIEND_<wbr>REQUEST_<wbr>DAYS</code></td>
+<td data-r="Default">30</td>
+<td data-r="What it does">Lifetime of an unanswered request.</td>
+</tr>
+<tr id="nectryn-friend-code-tries">
+<td data-r="Variable"><code>NECTRYN_<wbr>FRIEND_<wbr>CODE_<wbr>TRIES</code></td>
+<td data-r="Default">10</td>
+<td data-r="What it does">Wrong names, codes and tickets per network address every 10 minutes.</td>
+</tr>
+<tr id="nectryn-max-blocks">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>BLOCKS</code></td>
+<td data-r="Default">500</td>
+<td data-r="What it does">Blocks per player.</td>
+</tr>
+<tr id="nectryn-invite-ttl">
+<td data-r="Variable"><code>NECTRYN_<wbr>INVITE_<wbr>TTL</code></td>
+<td data-r="Default">2m</td>
+<td data-r="What it does">Invite lifetime (10 s to 1 h).</td>
+</tr>
+<tr id="nectryn-max-pending-invites">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>INVITES</code></td>
+<td data-r="Default">2</td>
+<td data-r="What it does">Pending invites per host (up to 8).</td>
+</tr>
+<tr id="nectryn-max-invites-per-hour">
+<td data-r="Variable"><code>NECTRYN_<wbr>MAX_<wbr>INVITES_<wbr>PER_<wbr>HOUR</code></td>
+<td data-r="Default">30</td>
+<td data-r="What it does">Invites per host per hour.</td>
+</tr>
+<tr id="nectryn-chat">
+<td data-r="Variable"><code>NECTRYN_CHAT</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Chat on or off for the whole table: friends, party and room.</td>
+</tr>
+<tr id="nectryn-chat-friends-nectryn-chat-party-nectryn-chat-room">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>FRIENDS</code>, <code>NECTRYN_<wbr>CHAT_<wbr>PARTY</code>, <code>NECTRYN_<wbr>CHAT_<wbr>ROOM</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Each kind of chat on or off on its own.</td>
+</tr>
+<tr id="nectryn-chat-starts-on">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>STARTS_<wbr>ON</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Off: the chat stays off for a player who never chose, until the game calls <code>Chat - Set Enabled</code>.</td>
+</tr>
+<tr id="nectryn-chat-max-length">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>MAX_<wbr>LENGTH</code></td>
+<td data-r="Default">300</td>
+<td data-r="What it does">Letters in one message (1 to 1000).</td>
+</tr>
+<tr id="nectryn-chat-per-minute">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>PER_<wbr>MINUTE</code></td>
+<td data-r="Default">30</td>
+<td data-r="What it does">Messages per player per minute, friends, party and room together (1 to 60; also 5 per 5 seconds).</td>
+</tr>
+<tr id="nectryn-chat-terms">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code></td>
+<td data-r="Default">empty</td>
+<td data-r="What it does">Version of your chat terms. Empty: not asked (<a href="#97-chat-and-reports">9.7</a>).</td>
+</tr>
+<tr id="nectryn-mute-reports">
+<td data-r="Variable"><code>NECTRYN_<wbr>MUTE_<wbr>REPORTS</code></td>
+<td data-r="Default">0 (off)</td>
+<td data-r="What it does">How many different players must report someone before the table mutes them (<a href="#97-chat-and-reports">9.7</a>).</td>
+</tr>
+<tr id="nectryn-mute-min-account-hours">
+<td data-r="Variable"><code>NECTRYN_<wbr>MUTE_<wbr>MIN_<wbr>ACCOUNT_<wbr>HOURS</code></td>
+<td data-r="Default">24</td>
+<td data-r="What it does">How old an account must be, in hours, for its reports to count (0 to 8760; 0: any age).</td>
+</tr>
+<tr id="nectryn-mute-days">
+<td data-r="Variable"><code>NECTRYN_<wbr>MUTE_<wbr>DAYS</code></td>
+<td data-r="Default">7</td>
+<td data-r="What it does">Within how many days those reports must arrive (1 to 60).</td>
+</tr>
+<tr id="nectryn-mute-hours">
+<td data-r="Variable"><code>NECTRYN_<wbr>MUTE_<wbr>HOURS</code></td>
+<td data-r="Default">24</td>
+<td data-r="What it does">How long the automatic mute lasts (1 to 8760).</td>
+</tr>
+<tr id="nectryn-chat-history">
+<td data-r="Variable"><code>NECTRYN_<wbr>CHAT_<wbr>HISTORY</code></td>
+<td data-r="Default">off</td>
+<td data-r="What it does"><code>off</code>, <code>table</code> or <code>url</code>.</td>
+</tr>
+<tr id="nectryn-reports">
+<td data-r="Variable"><code>NECTRYN_<wbr>REPORTS</code></td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Reports on or off.</td>
+</tr>
+</tbody></table></div>
+<h2 id="912-common-questions">9.12 Common questions<a class="anc" href="#912-common-questions" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Nothing happens when I send a request.</strong> Check <code>Friends - Get State</code>: it must be <code>Online</code>. If it says <code>Waiting For Account</code>, finish the account setup first (<code>Setup Pending</code>).</li>
+<li><strong>A friend shows Offline but is online.</strong> He may have turned on <code>Presence - Appear Offline</code>. Offline friends can still receive requests, messages and invites.</li>
+<li><strong><code>Not Found</code> when sending a request.</strong> The name or code is wrong, or the player takes no requests. The answer is the same on purpose.</li>
+<li><strong>The room&#39;s chat never becomes ready.</strong> Check that <code>Use Player Data</code> is on, that the player has an account and that <code>Friends - Get State</code> is <code>Online</code>, that the host has <code>Chat Enabled</code> on, and that the table is version 1.4.0 or newer.</li>
+<li><strong>Two windows on the same PC.</strong> Only one window of a player holds the live connection; the other shows <code>Unavailable</code> until the first one closes.</li>
+</ul>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="party.html" rel="prev"><small>Previous</small>8. Party</a><a class="prox" href="dedicated-servers.html" rel="next"><small>Next</small>10. Dedicated Servers</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#91-settings">9.1 Settings</a></li><li><a href="#92-the-state-of-the-friend-list">9.2 The state of the friend list</a></li><li><a href="#93-friend-list-friend-code-and-requests">9.3 Friend list, friend code and requests</a></li><li><a href="#94-presence">9.4 Presence</a></li><li><a href="#95-joining-a-friends-session">9.5 Joining a friend&#x27;s session</a></li><li><a href="#96-invites-nectryns-own">9.6 Invites (Nectryn&#x27;s own)</a></li><li><a href="#97-chat-and-reports">9.7 Chat and reports</a></li><li class="n4"><a href="#add-a-chat-to-your-game">Add a chat to your game</a></li><li class="n4"><a href="#the-ready-panel">The ready panel</a></li><li class="n4"><a href="#the-nodes-and-events">The nodes and events</a></li><li class="n4"><a href="#when-a-message-gets-no-answer">When a message gets no answer</a></li><li class="n4"><a href="#how-the-rooms-chat-works">How the room&#x27;s chat works</a></li><li class="n4"><a href="#limits">Limits</a></li><li class="n4"><a href="#blocking">Blocking</a></li><li class="n4"><a href="#reports-with-proof">Reports, with proof</a></li><li class="n4"><a href="#automatic-mute">Automatic mute</a></li><li class="n4"><a href="#chat-terms">Chat terms</a></li><li class="n4"><a href="#what-google-play-asks-of-a-game-with-chat">What Google Play asks of a game with chat</a></li><li><a href="#98-steam-what-you-must-set-up">9.8 Steam: what you must set up</a></li><li><a href="#99-inviting-and-joining-through-steam">9.9 Inviting and joining through Steam</a></li><li><a href="#910-epic-and-game-center">9.10 Epic and Game Center</a></li><li><a href="#911-limits-table-options">9.11 Limits (table options)</a></li><li><a href="#912-common-questions">9.12 Common questions</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

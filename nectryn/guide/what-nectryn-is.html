@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Nectryn Is · Nectryn guide</title>
+<meta name="description" content="Nectryn is an Unreal Engine plugin that lets players find each other and play together online without Steam and without Epic Online Services. You host a…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/what-nectryn-is.html">
+<meta property="og:type" content="article"><meta property="og:title" content="What Nectryn Is · Nectryn guide"><meta property="og:description" content="Nectryn is an Unreal Engine plugin that lets players find each other and play together online without Steam and without Epic Online Services. You host a…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/what-nectryn-is.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html" aria-current="page">1. What Nectryn Is</a><ul><li><a href="#11-the-three-pieces">1.1 The three pieces</a></li><li><a href="#12-how-a-game-finds-and-joins-a-session">1.2 How a game finds and joins a session</a></li><li><a href="#13-what-nectryn-does-not-need">1.3 What Nectryn does not need</a></li><li><a href="#14-nectryn-steam-or-eos">1.4 Nectryn, Steam or EOS?</a></li><li><a href="#15-where-to-go-next">1.5 Where to go next</a></li></ul></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="1-what-nectryn-is">1. What Nectryn Is</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#11-the-three-pieces">1.1 The three pieces</a></li><li><a href="#12-how-a-game-finds-and-joins-a-session">1.2 How a game finds and joins a session</a></li><li><a href="#13-what-nectryn-does-not-need">1.3 What Nectryn does not need</a></li><li><a href="#14-nectryn-steam-or-eos">1.4 Nectryn, Steam or EOS?</a></li><li><a href="#15-where-to-go-next">1.5 Where to go next</a></li></ul></details><!--g--><p>Nectryn is an Unreal Engine plugin that lets players find each other and play together online <strong>without Steam and without Epic Online Services</strong>. You host a game on your own computer (a listen server) or on a server machine (a dedicated server), the game announces itself to a very small web service, and other players see it in a list, pick it, and connect.</p>
+<p>The package gives you four things:</p>
+<ul>
+<li>an <strong>online service</strong> that Unreal treats like any other (the same slot where Steam or EOS would plug in), so the engine&#39;s own Create / Find / Join / Destroy Session nodes keep working;</li>
+<li>a set of <strong>Blueprint nodes</strong> (the <code>Nectryn</code> subsystem) for everything a multiplayer menu needs: hosting, browsing, joining, passwords, session codes, matchmaking, accounts, party, friends and invites;</li>
+<li>the <strong>session table</strong> (the plugin&#39;s <code>Table</code> folder), the small web service that lists the matches, ready to run on your PC and to publish on your own Cloudflare account (<a href="the-session-table.html#13-the-session-table">Section 13</a>);</li>
+<li><strong>starter screens</strong>: a menu, server list, lobby, party, matchmaking, profile and sign-in screens that already work. One click in the Editor copies them into your project (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>).</li>
+</ul>
+<p>The plugin also brings <strong>starter screens</strong>: a working main menu, server list, lobby, party and account screens. <strong>Help &gt; Nectryn &gt; Add Starter Screens</strong> copies them into your project (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>), and <a href="the-starter-screens.html#16-the-starter-screens">Section 16</a> explains each one.</p>
+<blockquote>
+<p><strong>Note: who this guide is for.</strong> You are a programmer or a Blueprint designer who is adding online play to a game. You do not need to know how the web service works to use the plugin, but <a href="the-session-table.html#13-the-session-table">Section 13</a> explains it for the day you want to run your own copy.</p>
+</blockquote>
+<h2 id="11-the-three-pieces">1.1 The three pieces<a class="anc" href="#11-the-three-pieces" aria-label="Link to this section">#</a></h2>
+<p>Nectryn is made of three parts. The first two are required to ship a game.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+<th>Where it runs</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Piece"><strong>The plugin</strong></td>
+<td data-r="What it is">The <code>Nectryn</code> plugin inside your Unreal project: the online service, the Blueprint nodes, the connection logic. A second small module, <code>NectrynSteam</code>, adds Steam friends and Steam invites on desktop (see <a href="installation.html#25-the-optional-nectrynsteam-module">Section 2.5</a>).</td>
+<td data-r="Where it runs">Inside the game, on every player&#39;s computer and on the dedicated server</td>
+<td data-r="Required?">Yes</td>
+</tr>
+<tr>
+<td data-r="Piece"><strong>The session table</strong></td>
+<td data-r="What it is">A small web service that keeps the list of the sessions that are open right now. With the options turned on, it also keeps accounts, friends and parties (<a href="#13-what-nectryn-does-not-need">Section 1.3</a>). Hosts tell it &quot;I am online, here is my address, I have 3 of 8 players&quot;; players ask it &quot;who is online?&quot;. It runs on Cloudflare Workers.</td>
+<td data-r="Where it runs">A web address you choose (the <code>Server Address</code> setting)</td>
+<td data-r="Required?">Yes, one table per game or shared by several games</td>
+</tr>
+<tr>
+<td data-r="Piece"><strong>A dedicated server</strong></td>
+<td data-r="What it is">Your own game, packaged as a server and started on a machine you control, so nobody has to host from home. It announces itself to the table exactly like a player host does.</td>
+<td data-r="Where it runs">A server machine (for example Linux in the cloud)</td>
+<td data-r="Required?">No, optional</td>
+</tr>
+</tbody></table></div>
+<figure><button type="button" data-g="img/01-three-pieces-7bef-g.webp" aria-label="Enlarge the picture"><img src="img/01-three-pieces-7bef.webp" alt="The three pieces and how they talk" width="1100" height="933" loading="lazy" decoding="async"></button></figure>
+<p>The table is deliberately small. It does not run your game logic, and the game itself does not pass through it unless you turn on the relay, so a small game costs almost nothing to run. The heavier things (accounts, friends, party, the meeting room used for hole punching, the relay) are optional; a game that only needs &quot;list, host, join&quot; can leave them off.</p>
+<h2 id="12-how-a-game-finds-and-joins-a-session">1.2 How a game finds and joins a session<a class="anc" href="#12-how-a-game-finds-and-joins-a-session" aria-label="Link to this section">#</a></h2>
+<p>This is the whole story from the player&#39;s side, and it is the same for a listen server and a dedicated server.</p>
+<p id="hosting"><strong>Hosting</strong></p>
+<ol>
+<li>Your Blueprint calls <strong>Create Game Session</strong> with a name, a number of player slots and any variables you want to advertise (map, mode, a password flag, anything).</li>
+<li>The plugin starts the listen server locally and registers the session with the table. The table notes the public address it sees the request come from, adds the game port, and answers with an id and an owner password.</li>
+<li>Only when that answer arrives does <strong>On Create Session Complete</strong> fire. If the table cannot be reached, the session is undone and the event fires as a failure, so the game never believes it is online when it is not.</li>
+<li>From then on the host sends a short &quot;still alive&quot; message to the table every 15 seconds (setting <code>Heartbeat Seconds</code>) with the current player count. A host that stops sending, for example because the game was closed hard, disappears from the list on its own after about 45 seconds.</li>
+</ol>
+<p id="finding-and-joining"><strong>Finding and joining</strong></p>
+<ol>
+<li><strong>Find Game Sessions</strong> asks the table for the list. The list is already filtered by your <code>Game Id</code> and <code>Game Version</code>, so players of different games or builds never see each other.</li>
+<li>Each entry becomes a search result with a name, player count, your variables, the ping and the address.</li>
+<li><strong>Join Game Session</strong> takes the address of that result and sends the player there. If the host is behind a router, the plugin tries the direct address, then a hole punch, then (if you turned it on) the relay. <a href="connection.html#5-connection">Section 5</a> explains each step.</li>
+</ol>
+<p id="shortcuts-around-the-list"><strong>Shortcuts around the list</strong></p>
+<ul>
+<li>A <strong>session code</strong> lets friends join a session that is not in the list at all (<a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>).</li>
+<li><strong>Matchmaking</strong> picks the best session for the player, or puts the player in a queue, so the menu needs no list at all (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</li>
+<li>A <strong>party</strong> moves a group of friends together (<a href="party.html#8-party">Section 8</a>), and <strong>invites</strong> bring a friend straight into your session (<a href="friends.html#9-friends">Section 9</a>).</li>
+</ul>
+<blockquote>
+<p><strong>Tip: same house, no port forwarding.</strong> When the player and the host are behind the same router, the table notices that both public addresses are equal and the plugin uses the host&#39;s local address instead. LAN play therefore works with no setup.</p>
+</blockquote>
+<h2 id="13-what-nectryn-does-not-need">1.3 What Nectryn does not need<a class="anc" href="#13-what-nectryn-does-not-need" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>No Steam and no EOS account, and no store.</strong> A player is identified by a player account that Nectryn creates itself on first launch (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>). Steam, Epic, Game Center and Google are optional extra ways to sign in, not requirements.</li>
+<li><strong>No port forwarding for the player who joins.</strong> The host side tries to open its port on the router automatically (UPnP), and the hole punch and relay cover most of the rest (<a href="connection.html#5-connection">Section 5</a>).</li>
+<li><strong>No change to your replication code.</strong> Gameplay stays ordinary Unreal networking. Nectryn only decides who connects to whom.</li>
+<li><strong>No always-on game server.</strong> A listen server hosted by a player is enough. A dedicated server is an option for games that want one (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</li>
+</ul>
+<p>Nectryn does need a <strong>session table</strong> that is reachable by every player. The table is always yours: while you try the plugin it runs on your own PC (<a href="installation.html#24-check-that-it-works">Section 2.4</a>), and to play with people elsewhere you publish it on your own Cloudflare account (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>). There is no shared table to connect to.</p>
+<p id="what-goes-through-the-table"><strong>What goes through the table</strong></p>
+<ul>
+<li><strong>Without accounts</strong>, it keeps the list of open sessions. If you use the queue or parties, it keeps those too.</li>
+<li><strong>With <code>Use Player Data</code> on</strong>, it also keeps the player accounts, their fields and their friends (Sections <a href="players-and-accounts.html#7-players-and-accounts">7</a> and <a href="friends.html#9-friends">9</a>).</li>
+<li><strong>Written chat</strong> also needs accounts, and it passes through the table. Room and party messages are not stored, except the ones a player sends with a report. Messages between friends are not stored either, unless you turn on the history (<a href="friends.html#97-chat-and-reports">Section 9.7</a>).</li>
+<li><strong>The game itself</strong> (movement, shots) goes straight between the players and the host, or the dedicated server. It passes through the table only for a player connected by the <strong>relay</strong>, which your game uses only if you turn it on (<a href="connection.html#5-connection">Section 5</a>).</li>
+</ul>
+<p>If the table goes down, nobody can find a new match, but a game already in progress goes on. Only the players connected by the relay lose the connection (<a href="what-works-without-the-table.html#15-what-works-without-the-table">Section 15</a>).</p>
+<blockquote>
+<p><strong>Note: a table on your own PC is for you only.</strong> Players in another house cannot reach it. Publish the table before you send the game to anybody, and put its address in <strong>Server Address</strong> (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>).</p>
+</blockquote>
+<h2 id="14-nectryn-steam-or-eos">1.4 Nectryn, Steam or EOS?<a class="anc" href="#14-nectryn-steam-or-eos" aria-label="Link to this section">#</a></h2>
+<p>Steam and Epic Online Services (EOS) also find players and connect them, at no charge. Here is how they differ from Nectryn.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th></th>
+<th>Nectryn</th>
+<th>Steam (Steamworks)</th>
+<th>EOS (Epic Online Services)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r=""><strong>Needs a store?</strong></td>
+<td data-r="Nectryn">No. Sell the game anywhere, or give it away.</td>
+<td data-r="Steam (Steamworks)">Yes. Steam lobbies and matchmaking need the game on Steam (an app ID) and the Steam client running.</td>
+<td data-r="EOS (Epic Online Services)">No. You register the game with Epic as a developer; it does not have to be on the Epic Games Store.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Works on phones?</strong></td>
+<td data-r="Nectryn">Not tested yet. Windows is the tested platform (see the platform table in <a href="installation.html#21-requirements">Section 2.1</a>).</td>
+<td data-r="Steam (Steamworks)">No. Steam is a PC store.</td>
+<td data-r="EOS (Epic Online Services)">Yes. Epic ships the SDK for Android and iOS.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Who runs and pays for the servers?</strong></td>
+<td data-r="Nectryn">You. The session table runs on your own Cloudflare account, and any dedicated server is yours.</td>
+<td data-r="Steam (Steamworks)">Valve, as part of Steam.</td>
+<td data-r="EOS (Epic Online Services)">Epic, as part of EOS.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Cost per 1,000 players</strong></td>
+<td data-r="Nectryn">About US$25 to 30 a month for 1,000 players online on average, more per player above that (table below). A small game fits in Cloudflare&#39;s free plan.</td>
+<td data-r="Steam (Steamworks)">No per-player fee. Valve keeps a share of each Steam sale.</td>
+<td data-r="EOS (Epic Online Services)">No fee for the services.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Who holds the player data?</strong></td>
+<td data-r="Nectryn">You, on your table.</td>
+<td data-r="Steam (Steamworks)">Valve.</td>
+<td data-r="EOS (Epic Online Services)">Epic.</td>
+</tr>
+</tbody></table></div>
+<p id="when-to-pick-which"><strong>When to pick which.</strong> If the game ships only on Steam and Valve&#39;s free services are enough, Steam is the simple answer. If you want a free cross-platform service and do not mind Epic in the middle, EOS fits. Pick Nectryn when you want no third-party account between you and your players: a game sold outside the big stores, a game that keeps its players, rules and limits on its own table, or a game that uses the engine&#39;s standard session nodes with a backend you control. Nectryn also works next to Steam: the <code>NectrynSteam</code> module adds Steam friends and invites on top (<a href="installation.html#25-the-optional-nectrynsteam-module">Section 2.5</a>).</p>
+<p id="cost-per-month-three-game-sizes"><strong>Cost per month, three game sizes.</strong> The table is the only running cost (dedicated servers, if you use them, come on top: <a href="dedicated-servers.html#10-dedicated-servers">Section 10</a> shows a small cloud machine at about US$30 a month). The numbers come from <a href="the-session-table.html#138-costs-and-free-plan-limits">Section 13.8</a>: a host online all day sends one heartbeat every 15 seconds, which is 5,760 requests and 5,760 rows written per day.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Game size (players online, average over the day)</th>
+<th>Hosts online (one per 4 players)</th>
+<th>Table use per day</th>
+<th>Cloudflare plan</th>
+<th>About per month</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Game size (players online, average over the day)">Small: about 50</td>
+<td data-r="Hosts online (one per 4 players)">about 13</td>
+<td data-r="Table use per day">about 75,000 requests and rows</td>
+<td data-r="Cloudflare plan">Free (100,000 a day)</td>
+<td data-r="About per month">US$0</td>
+</tr>
+<tr>
+<td data-r="Game size (players online, average over the day)">Medium: about 1,000</td>
+<td data-r="Hosts online (one per 4 players)">about 250</td>
+<td data-r="Table use per day">about 1.4 million</td>
+<td data-r="Cloudflare plan">Workers Paid</td>
+<td data-r="About per month">US$25 to 30</td>
+</tr>
+<tr>
+<td data-r="Game size (players online, average over the day)">Large: about 5,000</td>
+<td data-r="Hosts online (one per 4 players)">about 1,250</td>
+<td data-r="Table use per day">about 7.2 million</td>
+<td data-r="Cloudflare plan">Workers Paid</td>
+<td data-r="About per month">US$270 to 290</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: how the paid figures are counted.</strong> Cloudflare&#39;s Workers Paid plan, as checked in December 2026: US$5 a month, which includes 10 million Worker requests, 1 million Durable Object requests and 50 million rows written; after that, US$0.30, US$0.15 and US$1.00 per extra million. Each heartbeat counts once in each of the three. The figures add up to about US$3 a month for Durable Object running time and a small share for lists, joins and new players. They leave out the relay, which is billed per message and is the expensive path (<a href="the-session-table.html#138-costs-and-free-plan-limits">Section 13.8</a>). &quot;Players online&quot; is the average over the whole day; an evening peak is often 3 to 4 times higher. Check Cloudflare&#39;s current price list before you plan a budget.</p>
+</blockquote>
+<h2 id="15-where-to-go-next">1.5 Where to go next<a class="anc" href="#15-where-to-go-next" aria-label="Link to this section">#</a></h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>You want to...</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="You want to...">Put the plugin into your project</td>
+<td data-r="Read"><a href="installation.html#2-installation">Section 2</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Point the plugin at your table and tune it</td>
+<td data-r="Read"><a href="configuration.html#3-configuration">Section 3</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Build a host / browse / join menu</td>
+<td data-r="Read"><a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Know exactly what every Blueprint node does</td>
+<td data-r="Read"><a href="blueprint-reference.html#11-blueprint-reference">Section 11</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">See a finished example menu</td>
+<td data-r="Read">Sections <a href="installation.html#29-add-the-starter-screens">2.9</a> and <a href="the-starter-screens.html#16-the-starter-screens">16</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Add a written chat for friends, the party and the match</td>
+<td data-r="Read"><a href="friends.html#97-chat-and-reports">Section 9.7</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Add voice chat between players</td>
+<td data-r="Read"><a href="voice-chat.html#18-voice-chat">Section 18</a></td>
+</tr>
+<tr>
+<td data-r="You want to...">Let players sign in with Google, also on a phone</td>
+<td data-r="Read"><a href="players-and-accounts.html#7-players-and-accounts">Section 7</a> (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">7.4</a>, <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">7.10</a>)</td>
+</tr>
+<tr>
+<td data-r="You want to...">Run your own table</td>
+<td data-r="Read"><a href="the-session-table.html#13-the-session-table">Section 13</a></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: names.</strong> Nectryn calls a running game that others can join a <strong>session</strong>. Some games that use the plugin call the same thing a &quot;hub&quot; in their own menus; it is the same object. The player-visible names used throughout this guide are <em>session</em>, <em>session code</em>, <em>server list</em>, <em>party</em> and <em>friends</em>.</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="index.html" rel="prev"><small>Previous</small>Nectryn — User Guide</a><a class="prox" href="installation.html" rel="next"><small>Next</small>2. Installation</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#11-the-three-pieces">1.1 The three pieces</a></li><li><a href="#12-how-a-game-finds-and-joins-a-session">1.2 How a game finds and joins a session</a></li><li><a href="#13-what-nectryn-does-not-need">1.3 What Nectryn does not need</a></li><li><a href="#14-nectryn-steam-or-eos">1.4 Nectryn, Steam or EOS?</a></li><li><a href="#15-where-to-go-next">1.5 Where to go next</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

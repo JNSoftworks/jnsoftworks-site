@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint Reference · Nectryn guide</title>
+<meta name="description" content="This section lists every Blueprint node Nectryn adds, grouped by the category you see in the Blueprint palette. The tables below were generated from the…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/blueprint-reference.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Blueprint Reference · Nectryn guide"><meta property="og:description" content="This section lists every Blueprint node Nectryn adds, grouped by the category you see in the Blueprint palette. The tables below were generated from the…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/blueprint-reference.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html" aria-current="page">11. Blueprint Reference</a><ul><li><a href="#111-how-to-find-the-nodes">11.1 How to find the nodes</a></li><li><a href="#112-async-nodes-and-events">11.2 Async nodes and events</a></li><li><a href="#113-nodes-and-events-by-category">11.3 Nodes and events by category</a></li><li><a href="#114-enums-and-structs">11.4 Enums and structs</a></li><li><a href="#115-nodes-in-a-blueprint-graph">11.5 Nodes in a Blueprint graph</a></li></ul></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="11-blueprint-reference">11. Blueprint Reference</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#111-how-to-find-the-nodes">11.1 How to find the nodes</a></li><li><a href="#112-async-nodes-and-events">11.2 Async nodes and events</a></li><li><a href="#113-nodes-and-events-by-category">11.3 Nodes and events by category</a></li><li class="n4"><a href="#nectryn">Nectryn</a></li><li class="n4"><a href="#nectryntexts">Nectryn|Texts</a></li><li class="n4"><a href="#nectrynevents">Nectryn|Events</a></li><li class="n4"><a href="#nectrynhosting">Nectryn|Hosting</a></li><li class="n4"><a href="#nectrynsessions">Nectryn|Sessions</a></li><li class="n4"><a href="#nectrynconnection">Nectryn|Connection</a></li><li class="n4"><a href="#nectrynrejoin">Nectryn|Rejoin</a></li><li class="n4"><a href="#nectrynmatchmaking">Nectryn|Matchmaking</a></li><li class="n4"><a href="#nectrynmatchmakingbest-session">Nectryn|Matchmaking|Best Session</a></li><li class="n4"><a href="#nectrynmatchmakingqueue">Nectryn|Matchmaking|Queue</a></li><li class="n4"><a href="#nectrynaccount">Nectryn|Account</a></li><li class="n4"><a href="#nectrynimages">Nectryn|Images</a></li><li class="n4"><a href="#nectrynplayer-data">Nectryn|Player Data</a></li><li class="n4"><a href="#nectrynparty">Nectryn|Party</a></li><li class="n4"><a href="#nectrynchat">Nectryn|Chat</a></li><li class="n4"><a href="#nectrynchat-panel">Nectryn|Chat Panel</a></li><li class="n4"><a href="#nectrynlobby">Nectryn|Lobby</a></li><li class="n4"><a href="#nectrynscreens">Nectryn|Screens</a></li><li class="n4"><a href="#nectrynscreen-style">Nectryn|Screen Style</a></li><li class="n4"><a href="#nectrynfriends">Nectryn|Friends</a></li><li class="n4"><a href="#nectryninvites">Nectryn|Invites</a></li><li class="n4"><a href="#nectrynplatforms">Nectryn|Platforms</a></li><li class="n4"><a href="#nectrynpresence">Nectryn|Presence</a></li><li class="n4"><a href="#nectrynvoice">Nectryn|Voice</a></li><li class="n4"><a href="#nectryntesting">Nectryn|Testing</a></li><li><a href="#114-enums-and-structs">11.4 Enums and structs</a></li><li><a href="#115-nodes-in-a-blueprint-graph">11.5 Nodes in a Blueprint graph</a></li></ul></details><!--g--><p>This section lists every Blueprint node Nectryn adds, grouped by the category you see in the Blueprint palette. The tables below were generated from the plugin&#39;s own headers, so they follow the code of this version.</p>
+<h2 id="111-how-to-find-the-nodes">11.1 How to find the nodes<a class="anc" href="#111-how-to-find-the-nodes" aria-label="Link to this section">#</a></h2>
+<p>Nectryn lives in two Game Instance Subsystems. Both exist for as long as the game runs and need no setup:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>Get it with</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-subsystem">
+<td data-r="Subsystem"><code>Nectryn Subsystem</code></td>
+<td data-r="Get it with"><code>Get Nectryn<wbr>Subsystem</code> (right-click in any Blueprint, type <code>Nectryn</code>; once placed, the node shows the title <code>Nectryn Subsystem</code>)</td>
+<td data-r="Used for">Everything: sessions, matchmaking, party, friends, account, player data</td>
+</tr>
+<tr id="nectryn-image-catalog">
+<td data-r="Subsystem"><code>Nectryn Image Catalog</code></td>
+<td data-r="Get it with"><code>Get Nectryn<wbr>Image<wbr>Catalog</code> (the placed node shows <code>Nectryn Image Catalog</code>)</td>
+<td data-r="Used for">Images that travel as coordinates (category <code>Nectryn|Images</code>, see <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>)</td>
+</tr>
+</tbody></table></div>
+<p>Almost every node below is a function of <code>Nectryn Subsystem</code>, so it needs the subsystem as its target. Nodes marked &quot;pure&quot; in the palette (no white execution pins) only read a value. A few helper nodes are static (for example <code>Session - Normalize Code</code>) and do not need a target.</p>
+<p>The plugin also ships <code>Nectryn<wbr>Player<wbr>State</code>, a Blueprintable Player State class that applies the nickname rules to player names. It adds no nodes. Pick it as the Player State Class of your Game Mode if you want the plugin&#39;s name cleaning.</p>
+<p>The plugin also has widgets, in the Palette under <strong>Nectryn</strong>. Two work with or without the screen style: <strong>Nectryn Chat Panel</strong> (<a href="friends.html#97-chat-and-reports">Section 9.7</a>), whose nodes are in the table <code>Nectryn|Chat Panel</code> below, and <strong>Nectryn Last Message</strong> (<a href="hosting-and-joining.html#410-leaving-a-session">Section 4.10</a>), which has no nodes, only the property <strong>Clear After Showing</strong>. The others, such as <strong>Nectryn Join By Code</strong> and <strong>Nectryn Copy Code</strong>, are in <a href="the-starter-screens.html#168-use-the-style-in-your-own-screens">Section 16.8</a>.</p>
+<blockquote>
+<p><strong>Note: the NectrynSteam module adds no Blueprint nodes.</strong> Steam invites and friends work through the same <code>Nectryn|Friends</code>, <code>Nectryn|Invites</code> and <code>Nectryn|Platforms</code> nodes (see <a href="friends.html#9-friends">Section 9</a>).</p>
+</blockquote>
+<h2 id="112-async-nodes-and-events">11.2 Async nodes and events<a class="anc" href="#112-async-nodes-and-events" aria-label="Link to this section">#</a></h2>
+<p>Nectryn has no latent &quot;clock&quot; nodes and no async action classes. Any node that talks to the session table (or to another player) returns at once and delivers its answer later on an <strong>event</strong> of <code>Nectryn Subsystem</code>. In the tables these nodes are marked <strong>(async)</strong>, and the description names the event that carries the answer.</p>
+<p>To use an event, drag off the subsystem pin and choose <code>Bind Event to On ...</code> (for example <code>Bind Event to On Find Sessions Complete</code>) and wire it to a custom event. Binding before you call the node is the safer pattern for your own code, for example in <code>Event Construct</code> of a widget or in <code>Begin Play</code>. (<code>WB_ServerList</code> of the starter screens calls <code>Find Game Sessions</code> first and binds right after; that works there because the answer takes a network round trip, but do not rely on it.) Remember to unbind in <code>Destruct</code> when the widget goes away, or the event keeps calling a dead widget.</p>
+<blockquote>
+<p>The usual pattern: bind <code>On Find Sessions Complete</code>, call <code>Find Game Sessions</code>, and fill your list in the event. Never wait for the call to &quot;return&quot; the list.</p>
+</blockquote>
+<h2 id="113-nodes-and-events-by-category">11.3 Nodes and events by category<a class="anc" href="#113-nodes-and-events-by-category" aria-label="Link to this section">#</a></h2>
+<p>Each table has the node name exactly as it appears in the palette (a name like <code>Session - Set Password</code> is the real display name). The &quot;Inputs&quot; and &quot;Outputs&quot; columns list pin names, without the execution pins. Events are the delegates you bind.</p>
+<h3 id="nectryn">Nectryn<a class="anc" href="#nectryn" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="destroy-game-session-async">
+<td data-r="Node"><code>Destroy Game Session</code> <strong>(async)</strong></td>
+<td data-r="What it does">Ends the session this game hosts, or leaves the one it is in, and takes it off the table. Answer: On Destroy Session Complete.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="find-game-sessions-async">
+<td data-r="Node"><code>Find Game Sessions</code> <strong>(async)</strong></td>
+<td data-r="What it does">Asks the table for the list of open sessions (up to Max Search Results). Answer: On Find Sessions Complete with Session Info Output rows; Join Game Session uses the Session Index of a row from this list.</td>
+<td data-r="Inputs">Max Search Results</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="join-game-session-async">
+<td data-r="Node"><code>Join Game Session</code> <strong>(async)</strong></td>
+<td data-r="What it does">Joins a session from the last Find Game Sessions list. Password: only for a session that has one (Has Password); the table checks it before the travel.</td>
+<td data-r="Inputs">Session Index, Password</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="server-travel">
+<td data-r="Node"><code>Server Travel</code></td>
+<td data-r="What it does">Host only: moves the host and all connected players to another map, keeping the session (opens the level with ?listen).</td>
+<td data-r="Inputs">Level</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-destroy-session-complete">
+<td data-r="Event (bind it)"><code>On Destroy Session Complete</code></td>
+<td data-r="Fires when">The session was destroyed.</td>
+<td data-r="Parameters">-</td>
+</tr>
+<tr id="on-find-sessions-complete">
+<td data-r="Event (bind it)"><code>On Find Sessions Complete</code></td>
+<td data-r="Fires when">The session list arrived.</td>
+<td data-r="Parameters">Session Results</td>
+</tr>
+<tr id="on-join-session-complete">
+<td data-r="Event (bind it)"><code>On Join Session Complete</code></td>
+<td data-r="Fires when">The join finished; true means the travel to the host starts.</td>
+<td data-r="Parameters">Was Successful</td>
+</tr>
+<tr id="on-session-ended">
+<td data-r="Event (bind it)"><code>On Session Ended</code></td>
+<td data-r="Fires when"><strong>Guests only.</strong> The match ended without this player leaving it. <code>Reason</code>: <code>Host Left</code>, <code>Connection Lost</code>, <code>Kicked</code> or <code>Refused</code>. With automatic rejoin on, it fires only after the rejoin gave up. It fires before the engine opens the default level.</td>
+<td data-r="Parameters">Reason, Session Id, Detail (for the log, not for players)</td>
+</tr>
+<tr id="on-session-lost">
+<td data-r="Event (bind it)"><code>On Session Lost</code></td>
+<td data-r="Fires when"><strong>Guests only.</strong> The same moment as <code>On Session Ended</code>, without the reason.</td>
+<td data-r="Parameters">-</td>
+</tr>
+<tr id="session-get-last-end-reason">
+<td data-r="Event (bind it)"><code>Session - Get Last End Reason</code></td>
+<td data-r="Fires when">Why the last match this game was a guest in ended, for a menu that opens after the event already fired. <code>None</code> after joining a new match.</td>
+<td data-r="Parameters">Reason, Session Id, Detail</td>
+</tr>
+<tr id="on-join-refused">
+<td data-r="Event (bind it)"><code>On Join Refused</code></td>
+<td data-r="Fires when">A join that answered <code>Joined</code> did not get in: the host turned this player away or never answered. Fires once per join, before the engine opens the default level. Not for a rejoin, Join Best Session or the queue.</td>
+<td data-r="Parameters">Reason, Session Id, Detail</td>
+</tr>
+<tr id="session-get-last-join-refusal">
+<td data-r="Event (bind it)"><code>Session - Get Last Join Refusal</code></td>
+<td data-r="Fires when">Why the last join that had already started did not get in, for a menu that opens after the event already fired. <code>None</code> once a new join starts or works.</td>
+<td data-r="Parameters">Reason, Session Id, Detail</td>
+</tr>
+<tr id="session-clear-last-reasons">
+<td data-r="Event (bind it)"><code>Session - Clear Last Reasons</code></td>
+<td data-r="Fires when">Empties <code>Session - Get Last End Reason</code> and <code>Session - Get Last Join Refusal</code>. Call it after the menu showed the message.</td>
+<td data-r="Parameters">-</td>
+</tr>
+<tr id="session-close-for-everyone">
+<td data-r="Event (bind it)"><code>Session - Close For Everyone</code></td>
+<td data-r="Fires when"><strong>Host only.</strong> Tells every guest that the host ended the match, waits a moment, then takes the sessions this game hosts off the table. Each guest gets <code>On Session Ended</code> with <code>Host Left</code> at once and does not try to rejoin. Open the menu level after <code>On Destroy Session Complete</code>.</td>
+<td data-r="Parameters">Return Value (false when this game hosts nothing)</td>
+</tr>
+<tr id="session-open-this-level-to-players">
+<td data-r="Event (bind it)"><code>Session - Open This Level To Players</code></td>
+<td data-r="Fires when">Lets other players into the level that is already running, without loading it again. Call it after On Create Session Complete (<a href="hosting-and-joining.html#410-leaving-a-session">Section 4.10</a>).</td>
+<td data-r="Parameters">Return Value</td>
+</tr>
+<tr id="on-setup-problem">
+<td data-r="Event (bind it)"><code>On Setup Problem</code></td>
+<td data-r="Fires when">For the developer: something in the project keeps players from meeting (<code>TableOnThisPC</code>, <code>LevelNotOpen</code> or <code>PortTaken</code>). <code>PortTaken</code>: another program holds the game&#39;s port and the table could not be given the new one, because the address or port was set on purpose or the table is too old. Fires once per problem; the same line is in the Output Log and, outside shipping builds, on the screen (<code>Show Setup Problems On Screen</code>).</td>
+<td data-r="Parameters">Key, Message</td>
+</tr>
+<tr id="session-get-my-session-id">
+<td data-r="Event (bind it)"><code>Session - Get My Session Id</code></td>
+<td data-r="Fires when">The table&#39;s id of the match this game hosts or is a guest in, the same text on every PC in the match. Empty outside a match.</td>
+<td data-r="Parameters">Session Id</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectryntexts">Nectryn|Texts<a class="anc" href="#nectryntexts" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="errors.html#141-how-nectryn-reports-a-problem">Section 14.1</a>. These nodes need no target.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="text-describe-join-result">
+<td data-r="Node"><code>Text - Describe Join Result</code></td>
+<td data-r="What it does">A short line for the player about a join, ready for a text widget and for translation. The last three inputs come from the same event; leave them empty when the event has none.</td>
+<td data-r="Inputs">Result, Retry After Seconds, Host Version, My Version</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-create-failure">
+<td data-r="Node"><code>Text - Describe Create Failure</code></td>
+<td data-r="What it does">Why Create Game Session failed (Session - Get Last Create Failure).</td>
+<td data-r="Inputs">Reason</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-find-failure">
+<td data-r="Node"><code>Text - Describe Find Failure</code></td>
+<td data-r="What it does">Why Find Game Sessions failed (Session - Did Last Find Fail). Empty for None.</td>
+<td data-r="Inputs">Reason</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-rejoin-failure">
+<td data-r="Node"><code>Text - Describe Rejoin Failure</code></td>
+<td data-r="What it does">Why going back to a match failed (On Rejoin Failed).</td>
+<td data-r="Inputs">Reason</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-login-result">
+<td data-r="Node"><code>Text - Describe Login Result</code></td>
+<td data-r="What it does">How a sign-in ended (On Login Complete).</td>
+<td data-r="Inputs">Result</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-session-end">
+<td data-r="Node"><code>Text - Describe Session End</code></td>
+<td data-r="What it does">Why the match ended (On Session Ended, Session - Get Last End Reason). Empty for None.</td>
+<td data-r="Inputs">Reason</td>
+<td data-r="Outputs">Text</td>
+</tr>
+<tr id="text-describe-join-refusal">
+<td data-r="Node"><code>Text - Describe Join Refusal</code></td>
+<td data-r="What it does">Why a join that had already started did not get in (On Join Refused, Session - Get Last Join Refusal). Empty for None.</td>
+<td data-r="Inputs">Reason</td>
+<td data-r="Outputs">Text</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynevents">Nectryn|Events<a class="anc" href="#nectrynevents" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-create-session-complete">
+<td data-r="Event (bind it)"><code>On Create Session Complete</code></td>
+<td data-r="Fires when">The session was created (or not).</td>
+<td data-r="Parameters">Was Successful, Session Info</td>
+</tr>
+<tr id="on-create-session-failed">
+<td data-r="Event (bind it)"><code>On Create Session Failed</code></td>
+<td data-r="Fires when">Creating the session failed; read Session - Get Last Create Failure.</td>
+<td data-r="Parameters">-</td>
+</tr>
+<tr id="on-reachability-changed">
+<td data-r="Event (bind it)"><code>On Reachability Changed</code></td>
+<td data-r="Fires when">The reachability check changed its answer.</td>
+<td data-r="Parameters">Reachability</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynhosting">Nectryn|Hosting<a class="anc" href="#nectrynhosting" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a> (reachability: 5).</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="request-reachability-recheck-async">
+<td data-r="Node"><code>Request Reachability Recheck</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: runs the check that tells whether other players can reach this host. Answer: On Reachability Changed.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="register-connecting-player">
+<td data-r="Node"><code>Register Connecting Player</code></td>
+<td data-r="What it does">Host only: tells Nectryn a new player controller has connected, so the player counts in the session on the table. Call it from the Game Mode when a player joins.</td>
+<td data-r="Inputs">New Player</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="unregister-connecting-player">
+<td data-r="Node"><code>Unregister Connecting Player</code></td>
+<td data-r="What it does">Host only: the counterpart; call it from the Game Mode when a controller leaves.</td>
+<td data-r="Inputs">Exiting</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="kick-player">
+<td data-r="Node"><code>Kick Player</code></td>
+<td data-r="What it does">Host only: sends the player away. Reason reaches the kicked game through the engine&#39;s own path for kicked players (Client Was Kicked on its player controller, which a C++ player controller can override); empty sends the usual text, Kicked by host.</td>
+<td data-r="Inputs">Player To Kick, Reason</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="ban-player">
+<td data-r="Node"><code>Ban Player</code></td>
+<td data-r="What it does">Host only: like Kick Player, through the Game Session&#39;s Ban Player, and the player can neither rejoin nor join this session again while it runs.</td>
+<td data-r="Inputs">Player To Ban, Reason</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="get-reachability">
+<td data-r="Node"><code>Get Reachability</code></td>
+<td data-r="What it does">Whether players can reach this host from outside (Unknown, Checking, Players Can Reach You, Players Cannot Reach You).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Reachability</td>
+</tr>
+<tr id="relist-session">
+<td data-r="Node"><code>Relist Session</code></td>
+<td data-r="What it does">Host only: puts the session back on the list after it was taken off for idling (see On Session Unlisted For Idle).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Event (bind it)"><code>On Session Unlisted For Idle</code></td>
+<td data-r="Fires when">The hosted session was taken off the list because nobody was active; call Relist Session to list it again.</td>
+<td data-r="Parameters">-</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynsessions">Nectryn|Sessions<a class="anc" href="#nectrynsessions" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="create-game-session-async">
+<td data-r="Node"><code>Create Game Session</code> <strong>(async)</strong></td>
+<td data-r="What it does">Hosts a session (listen server) and lists it on the session table. Input is a Session Info Input (name, max players, custom variables, listed, access, password, allow join by code).</td>
+<td data-r="Inputs">Session Info</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-get-code">
+<td data-r="Node"><code>Session - Get Code</code></td>
+<td data-r="What it does">The code of the session this game hosts, written XXX-XXX-XXX, for friends to type in Session - Join By Code. Empty when this game hosts no session, before the table answers, for a queue match, on a table older than this plugin and while Allow Join By Code is off.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="session-new-code-async">
+<td data-r="Node"><code>Session - New Code</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: the table gives the session a new code, and the old one stops working at once. On Session New Code Complete fires at the end, and On Session Code Changed with the new code. While Allow Join By Code is off the code still changes, but both leave it empty.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-join-by-code-async">
+<td data-r="Node"><code>Session - Join By Code</code> <strong>(async)</strong></td>
+<td data-r="What it does">Finds the session with this code and joins it, also when it is off the list. Dashes, spaces and letter case do not matter. Code Not Allowed: the host turned Allow Join By Code off.</td>
+<td data-r="Inputs">Code, Password</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-release-seat">
+<td data-r="Node"><code>Session - Release Seat</code></td>
+<td data-r="What it does">Gives up a join before this game enters the session: stops the travel and gives the seat back, so another player can take it at once. Call it in the event that said Joined. False: there is no join to stop, matchmaking is running, or it is too late (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="session-normalize-code">
+<td data-r="Node"><code>Session - Normalize Code</code></td>
+<td data-r="What it does">The code written XXX-XXX-XXX when the text is a well-formed session code (dashes, spaces and letter case do not matter), otherwise empty. For a text box that checks the code before Session - Join By Code.</td>
+<td data-r="Inputs">Code</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="session-set-max-players-async">
+<td data-r="Node"><code>Session - Set Max Players</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: changes how many players the session takes, on the table at once (not at the next heartbeat) and in the running game. Below the players already inside, nobody is sent away: the game only turns new players away.</td>
+<td data-r="Inputs">Max Players</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-set-listed-async">
+<td data-r="Node"><code>Session - Set Listed</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: puts the session on the list or takes it off, on the table at once. Off the list, Find Game Sessions, Join Best Session and the queue never see it; only its code finds it (Session - Join By Code).</td>
+<td data-r="Inputs">Listed</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-get-max-players">
+<td data-r="Node"><code>Session - Get Max Players</code></td>
+<td data-r="What it does">How many players the hosted session takes (0 means no limit).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Integer</td>
+</tr>
+<tr id="session-is-listed">
+<td data-r="Node"><code>Session - Is Listed</code></td>
+<td data-r="What it does">True while the hosted session is on the public list.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="session-set-access-async">
+<td data-r="Node"><code>Session - Set Access</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: who finds the session, on the table at once. Public: everyone.</td>
+<td data-r="Inputs">Access</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-set-allow-join-by-code-async">
+<td data-r="Node"><code>Session - Set Allow Join By Code</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: whether players can join with the code of the session, on the table at once. Off: Session - Join By Code answers Code Not Allowed, and Session - Get Code is empty here. On Session Update Complete fires at the end.</td>
+<td data-r="Inputs">Allow</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-is-join-by-code-allowed">
+<td data-r="Node"><code>Session - Is Join By Code Allowed</code></td>
+<td data-r="What it does">True while the table takes players who use the code of the session this game hosts. False when this game hosts no session, for a queue match and while Allow Join By Code is off. On a table older than 1.5.0 it stays True, because that table still takes the code.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="session-set-password-async">
+<td data-r="Node"><code>Session - Set Password</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host only: sets the password players need to join, on the table at once; empty clears it. The table keeps only a salted hash and checks every join from the list, by code or through a friend; this game then lets in only players the table checked (invited players get in without it).</td>
+<td data-r="Inputs">Password</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-has-password">
+<td data-r="Node"><code>Session - Has Password</code></td>
+<td data-r="What it does">True while the session this game hosts asks for a password (set and not refused by an older table).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="session-get-last-create-failure">
+<td data-r="Node"><code>Session - Get Last Create Failure</code></td>
+<td data-r="What it does">Why the last Create Game Session failed, for On Create Session Failed: Unreachable (the table did not answer), Too Many From Address, Game Budget (the table&#39;s daily limit of new sessions for this game), Refused or Other. None after a create that worked.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Create Session Failure</td>
+</tr>
+<tr id="session-did-last-find-fail">
+<td data-r="Node"><code>Session - Did Last Find Fail</code></td>
+<td data-r="What it does">For On Find Sessions Complete: true when the search did not work, so the list in the event is the one from the search before. False when it worked, even with an empty list.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Return Value, Reason</td>
+</tr>
+<tr id="table-get-status">
+<td data-r="Node"><code>Table - Get Status</code></td>
+<td data-r="What it does">Whether the table answered the last call this game made to it: Online (any answer), Offline (no answer) or Unknown (no call yet). On Table Status Changed fires when it changes.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Table Status</td>
+</tr>
+<tr id="table-check-status-async">
+<td data-r="Node"><code>Table - Check Status</code> <strong>(async)</strong></td>
+<td data-r="What it does">Asks the table whether it is there (a small health call), at most once every 10 seconds; calls in between are folded into the one running. On Table Status Changed fires if the status changes; read Table - Get Status after it.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="session-get-access">
+<td data-r="Node"><code>Session - Get Access</code></td>
+<td data-r="What it does">The access of the session this game hosts, as the table holds it: Public, Friends Only or Private (Private for a queue match, off the list, or when the table could not keep it Friends Only). Public when this game hosts no session.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Session Access</td>
+</tr>
+<tr id="session-variable-value-as-string">
+<td data-r="Node"><code>Session Variable - Value As String</code></td>
+<td data-r="What it does">Turns any Session Variable (float, int, string, bool or image) into text, for showing in a widget.</td>
+<td data-r="Inputs">Variable</td>
+<td data-r="Outputs">String</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-table-status-changed">
+<td data-r="Event (bind it)"><code>On Table Status Changed</code></td>
+<td data-r="Fires when">The table went Online or Offline (see Table - Check Status).</td>
+<td data-r="Parameters">Status</td>
+</tr>
+<tr id="on-join-session-result">
+<td data-r="Event (bind it)"><code>On Join Session Result</code></td>
+<td data-r="Fires when">A join did not start or finished: tells why (Password Missing, Password Wrong, Too Many Tries, Full, Not Found, Failed).</td>
+<td data-r="Parameters">Result, Session Info, Retry After Seconds</td>
+</tr>
+<tr id="on-session-code-changed">
+<td data-r="Event (bind it)"><code>On Session Code Changed</code></td>
+<td data-r="Fires when">The session code of the hosted session changed.</td>
+<td data-r="Parameters">Code</td>
+</tr>
+<tr id="on-session-new-code-complete">
+<td data-r="Event (bind it)"><code>On Session New Code Complete</code></td>
+<td data-r="Fires when">Session - New Code finished.</td>
+<td data-r="Parameters">Result, Code, Retry After Seconds</td>
+</tr>
+<tr id="on-join-by-code-complete">
+<td data-r="Event (bind it)"><code>On Join By Code Complete</code></td>
+<td data-r="Fires when">Session - Join By Code finished; Result says Joined, Not Found, Full, Other Version, Password Missing, Code Not Allowed and so on.</td>
+<td data-r="Parameters">Result, Session Info, Host Version, My Version, Retry After Seconds</td>
+</tr>
+<tr id="on-session-update-complete">
+<td data-r="Event (bind it)"><code>On Session Update Complete</code></td>
+<td data-r="Fires when">A host-side session change (max players, listed, access, password, allow join by code) finished.</td>
+<td data-r="Parameters">Result, Max Players, Listed</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynconnection">Nectryn|Connection<a class="anc" href="#nectrynconnection" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="connection.html#5-connection">Section 5</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Node"><code>Connection - Get Route</code></td>
+<td data-r="What it does">How this connection reaches the host: Direct, Hole Punch or Relay. On a client, pass its own player controller; on a host, pass a remote player&#39;s controller.</td>
+<td data-r="Inputs">Player</td>
+<td data-r="Outputs">Connection Route</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynrejoin">Nectryn|Rejoin<a class="anc" href="#nectrynrejoin" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="connection.html#5-connection">Section 5</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="rejoin-cancel-async">
+<td data-r="Node"><code>Rejoin - Cancel</code> <strong>(async)</strong></td>
+<td data-r="What it does">Stops a rejoin in progress and throws the rejoin pass away. On Rejoin Failed fires with Cancelled.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="rejoin-is-rejoining">
+<td data-r="Node"><code>Rejoin - Is Rejoining</code></td>
+<td data-r="What it does">True while this game is trying to rejoin a session it dropped from.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="rejoin-has-pass">
+<td data-r="Node"><code>Rejoin - Has Pass</code></td>
+<td data-r="What it does">True when this game holds a rejoin pass for a session it dropped from or is in (also after a restart, while the pass file has not expired).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="rejoin-last-session">
+<td data-r="Node"><code>Rejoin - Last Session</code></td>
+<td data-r="What it does">Rejoins the session of the rejoin pass this game holds, for example after a restart or with Auto Rejoin off. The table and the host still decide; the events tell how it went.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-rejoin-started">
+<td data-r="Event (bind it)"><code>On Rejoin Started</code></td>
+<td data-r="Fires when">The connection to the host dropped (timeout or lost connection) and this game started rejoining the same session. Session Id is the table&#39;s id of that session.</td>
+<td data-r="Parameters">Session Id</td>
+</tr>
+<tr id="on-rejoin-succeeded">
+<td data-r="Event (bind it)"><code>On Rejoin Succeeded</code></td>
+<td data-r="Fires when">This game is back in the session it dropped from.</td>
+<td data-r="Parameters">Session Id</td>
+</tr>
+<tr id="on-rejoin-failed">
+<td data-r="Event (bind it)"><code>On Rejoin Failed</code></td>
+<td data-r="Fires when">Rejoining stopped for good: the player left, was kicked or banned, the session ended, the time to rejoin ran out, the table refused, Rejoin - Cancel was called, or the table cannot do it. Detail is a line for the log, not for players.</td>
+<td data-r="Parameters">Reason, Detail</td>
+</tr>
+<tr id="on-player-rejoined">
+<td data-r="Event (bind it)"><code>On Player Rejoined</code></td>
+<td data-r="Fires when">Host only: a player who dropped came back with a rejoin ticket. Player Id is its unique net id; with a Game Mode (not Game Mode Base) its old Player State comes back on its own, anything else is the game&#39;s to restore.</td>
+<td data-r="Parameters">Player, Player Id</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynmatchmaking">Nectryn|Matchmaking<a class="anc" href="#nectrynmatchmaking" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="matchmaking.html#6-matchmaking">Section 6</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Node"><code>Matchmaking - Make Distance Criterion</code></td>
+<td data-r="What it does">Builds a Match Criterion that prefers (or requires, when Required is on) sessions within Max Km of this player.</td>
+<td data-r="Inputs">Max Km, Priority, Required</td>
+<td data-r="Outputs">Match Criterion</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynmatchmakingbest-session">Nectryn|Matchmaking|Best Session<a class="anc" href="#nectrynmatchmakingbest-session" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="matchmaking.html#6-matchmaking">Section 6</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="matchmaking-join-best-session-async">
+<td data-r="Node"><code>Matchmaking - Join Best Session</code> <strong>(async)</strong></td>
+<td data-r="What it does">Searches the table with the criteria of a Best Session Request, scores the sessions, joins the best one and, if none is good enough and Host If No Match is on, hosts one. Answer: On Join Best Session Status Changed while it works, On Join Best Session Complete at the end.</td>
+<td data-r="Inputs">Request</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="matchmaking-find-best-sessions-async">
+<td data-r="Node"><code>Matchmaking - Find Best Sessions</code> <strong>(async)</strong></td>
+<td data-r="What it does">Like Join Best Session but only returns the ranked list (each row has Match Score); it joins nothing. Answer: On Find Best Sessions Complete.</td>
+<td data-r="Inputs">Criteria, Max Results</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="matchmaking-cancel-join-best-session-async">
+<td data-r="Node"><code>Matchmaking - Cancel Join Best Session</code> <strong>(async)</strong></td>
+<td data-r="What it does">Stops a Join Best Session in progress. On Join Best Session Complete fires with Cancelled.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="matchmaking-get-join-best-session-status">
+<td data-r="Node"><code>Matchmaking - Get Join Best Session Status</code></td>
+<td data-r="What it does">Idle, Searching, Joining or Hosting.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Best Session Status</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-find-best-sessions-complete">
+<td data-r="Event (bind it)"><code>On Find Best Sessions Complete</code></td>
+<td data-r="Fires when">Find Best Sessions finished with the ranked list.</td>
+<td data-r="Parameters">Was Successful, Matches</td>
+</tr>
+<tr id="on-join-best-session-status-changed">
+<td data-r="Event (bind it)"><code>On Join Best Session Status Changed</code></td>
+<td data-r="Fires when">Join Best Session moved on (searching, joining, hosting); Candidate is the session being tried.</td>
+<td data-r="Parameters">Status, Candidate</td>
+</tr>
+<tr id="on-join-best-session-complete">
+<td data-r="Event (bind it)"><code>On Join Best Session Complete</code></td>
+<td data-r="Fires when">Join Best Session ended: Joined, Hosted, No Match, Failed or Cancelled.</td>
+<td data-r="Parameters">Result, Session Info</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynmatchmakingqueue">Nectryn|Matchmaking|Queue<a class="anc" href="#nectrynmatchmakingqueue" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="matchmaking.html#6-matchmaking">Section 6</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="matchmaking-join-queue-async">
+<td data-r="Node"><code>Matchmaking - Join Queue</code> <strong>(async)</strong></td>
+<td data-r="What it does">Enters a matchmaking queue (Queue Request: queue name, players wanted, own attributes, criteria, whether this game can host). Answer: On Queue Status Changed while waiting, On Queue Complete at the end.</td>
+<td data-r="Inputs">Request</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="matchmaking-leave-queue-async">
+<td data-r="Node"><code>Matchmaking - Leave Queue</code> <strong>(async)</strong></td>
+<td data-r="What it does">Leaves the queue. On Queue Complete fires with Cancelled.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="matchmaking-get-queue-status">
+<td data-r="Node"><code>Matchmaking - Get Queue Status</code></td>
+<td data-r="What it does">Idle, Waiting, Match Found, Hosting or Joining.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Queue Status</td>
+</tr>
+<tr id="matchmaking-get-last-queue-reason">
+<td data-r="Node"><code>Matchmaking - Get Last Queue Reason</code></td>
+<td data-r="What it does">A short text with the reason the last queue attempt ended the way it did, for the log.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-queue-status-changed">
+<td data-r="Event (bind it)"><code>On Queue Status Changed</code></td>
+<td data-r="Fires when">The queue status or the waiting time changed.</td>
+<td data-r="Parameters">Status, Waited Seconds, Players Waiting</td>
+</tr>
+<tr id="on-queue-complete">
+<td data-r="Event (bind it)"><code>On Queue Complete</code></td>
+<td data-r="Fires when">The queue ended: Joined, Hosted, No Match, Failed or Cancelled.</td>
+<td data-r="Parameters">Result, Session Info</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynaccount">Nectryn|Account<a class="anc" href="#nectrynaccount" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="account-get-my-nickname">
+<td data-r="Node"><code>Account - Get My Nickname</code></td>
+<td data-r="What it does">The nickname of this player, without the tag.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="account-set-my-nickname-async">
+<td data-r="Node"><code>Account - Set My Nickname</code> <strong>(async)</strong></td>
+<td data-r="What it does">Asks to change the nickname. Answer: On Nickname Changed (or On Nickname Taken with a suggestion).</td>
+<td data-r="Inputs">New Nickname</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-sanitize-nickname">
+<td data-r="Node"><code>Account - Sanitize Nickname</code></td>
+<td data-r="What it does">Cleans a typed nickname the way the table will (trimmed, forbidden characters removed). For checking a text box before saving.</td>
+<td data-r="Inputs">Nickname</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="account-complete-account-setup-async">
+<td data-r="Node"><code>Account - Complete Account Setup</code> <strong>(async)</strong></td>
+<td data-r="What it does">Finishes the first-run account setup with the chosen nickname and profile fields. Answer: On Account Setup Complete.</td>
+<td data-r="Inputs">Nickname, Fields</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-is-account-setup-pending">
+<td data-r="Node"><code>Account - Is Account Setup Pending</code></td>
+<td data-r="What it does">True while the player still has to finish account setup; Suggested Nickname is a proposal for the text box.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean, Suggested Nickname</td>
+</tr>
+<tr id="account-postpone-account-setup">
+<td data-r="Node"><code>Account - Postpone Account Setup</code></td>
+<td data-r="What it does">Lets the player skip account setup for now and play with a provisional account.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-get-account-state">
+<td data-r="Node"><code>Account - Get Account State</code></td>
+<td data-r="What it does">Off, Loading, Ready, Setup Pending, Saved On This PC Only, Not Found On Table, Unavailable or Sign In Needed.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Account State</td>
+</tr>
+<tr id="account-start-new-player">
+<td data-r="Node"><code>Account - Start New Player</code></td>
+<td data-r="What it does">Throws away the local player identity and starts a fresh one (used when the account was not found on the table).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-get-my-nickname-tag">
+<td data-r="Node"><code>Account - Get My Nickname Tag</code></td>
+<td data-r="What it does">The short tag that follows the nickname to tell equal nicknames apart.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="account-get-my-display-name">
+<td data-r="Node"><code>Account - Get My Display Name</code></td>
+<td data-r="What it does">Nickname plus tag, the name other players see.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="account-is-account-provisional">
+<td data-r="Node"><code>Account - Is Account Provisional</code></td>
+<td data-r="What it does">True while the account is a provisional one (setup postponed).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="account-is-lost-account-found">
+<td data-r="Node"><code>Account - Is Lost Account Found</code></td>
+<td data-r="What it does">True when the table found an older account that could belong to this player; fills the old and the current nickname, tag and fields so a widget can show the choice.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean, Old Nickname, Old Tag, Old Fields, Current Nickname, Current Tag, Current Fields</td>
+</tr>
+<tr id="account-restore-lost-account-async">
+<td data-r="Node"><code>Account - Restore Lost Account</code> <strong>(async)</strong></td>
+<td data-r="What it does">Takes the older account found by Is Lost Account Found. Answer: On Lost Account Resolved.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-keep-current-account-async">
+<td data-r="Node"><code>Account - Keep Current Account</code> <strong>(async)</strong></td>
+<td data-r="What it does">Keeps the current account instead of the older one (Take Old Nickname copies the old nickname over). Answer: On Lost Account Resolved.</td>
+<td data-r="Inputs">Take Old Nickname</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-login-with-async">
+<td data-r="Node"><code>Account - Login With</code> <strong>(async)</strong></td>
+<td data-r="What it does">Google: opens the system browser to sign in with Google; the game listens on this PC only (127.0.0.1) for the browser&#39;s answer, and the table checks the account with Google. The Google first name is only a suggestion, confirmed on the setup screen.</td>
+<td data-r="Inputs">Provider</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-login-with-platform-proof-async">
+<td data-r="Node"><code>Account - Login With Platform Proof</code> <strong>(async)</strong></td>
+<td data-r="What it does">Google, Epic or Game Center: signs in with a proof the game got from its own platform code. Google (needs Allow Sign In With Google ID Token): Id Token from Google (Android Credential Manager) plus the Nonce from Account - Request Google Sign In Nonce, used once within 10 minutes. Epic: Id Token from EOS_Auth_CopyIdToken. <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+<td data-r="Inputs">Provider, Proof</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-request-google-sign-in-nonce-async">
+<td data-r="Node"><code>Account - Request Google Sign In Nonce</code> <strong>(async)</strong></td>
+<td data-r="What it does">Asks the table for a single-use nonce (valid 10 minutes) for a Google ID token sign-in. Answer: On Google Nonce. The game gives the nonce to Google when it asks for the token, then calls Account - Login With Platform Proof. Needs Allow Sign In With Google ID Token. <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-play-online-as-guest">
+<td data-r="Node"><code>Account - Play Online As Guest</code></td>
+<td data-r="What it does">Makes this PC&#39;s guest (Device) player now, if the table allows it. Only needed with Create Guest Player Only On Request on. Result through On Account State Changed. Does nothing when the window already has a player. <a href="players-and-accounts.html#711-a-guest-only-when-the-player-chooses">Section 7.11</a>.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-cancel-login-async">
+<td data-r="Node"><code>Account - Cancel Login</code> <strong>(async)</strong></td>
+<td data-r="What it does">Stops a sign-in that is waiting for the browser. On Login Complete fires with Cancelled.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-is-provider-available">
+<td data-r="Node"><code>Account - Is Provider Available</code></td>
+<td data-r="What it does">True when this window can sign in this way now. Reason says why not (for example: only the main window can sign in, the table does not offer it, or Steam is not running for this game).</td>
+<td data-r="Inputs">Provider</td>
+<td data-r="Outputs">Boolean, Reason</td>
+</tr>
+<tr id="account-get-login-provider">
+<td data-r="Node"><code>Account - Get Login Provider</code></td>
+<td data-r="What it does">Google, Steam, Epic or Game Center when this window plays as a player signed in that way (a platform also when it was linked to this PC&#39;s own player), otherwise Device. Do not use it to decide whether to ask before a deletion (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Login Provider</td>
+</tr>
+<tr id="account-get-login-state">
+<td data-r="Node"><code>Account - Get Login State</code></td>
+<td data-r="What it does">Idle, Starting, Waiting For Browser, Finishing or Signing Out.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Login State</td>
+</tr>
+<tr id="account-get-sign-in-link">
+<td data-r="Node"><code>Account - Get Sign In Link</code></td>
+<td data-r="What it does">The Google sign-in address while the sign-in waits for the browser, empty otherwise. For a copy-this-link box when no browser opened.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="account-get-signed-in-pc-count">
+<td data-r="Node"><code>Account - Get Signed In PC Count</code></td>
+<td data-r="What it does">How many PCs are signed in to this account (0 for a player of this PC only).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Integer</td>
+</tr>
+<tr id="account-logout-async">
+<td data-r="Node"><code>Account - Logout</code> <strong>(async)</strong></td>
+<td data-r="What it does">Signs this PC out of Google and goes back to this PC&#39;s own player. On Logout Complete fires at the end.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-sign-out-other-pcs-async">
+<td data-r="Node"><code>Account - Sign Out Other PCs</code> <strong>(async)</strong></td>
+<td data-r="What it does">Confirms with the same Google account in the browser, or with a new Steam ticket when the account has Steam, then every other PC signed in to this account is signed out. On Login Complete fires at the end.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-delete-my-account">
+<td data-r="Node"><code>Account - Delete My Account</code></td>
+<td data-r="What it does">Always ask the player to confirm before you call it. Confirms with the same Google account in the browser, or with a new Steam ticket when the account has Steam (nothing opens then, and the account is gone at once), then deletes this account on the table and goes back to this PC&#39;s own player. On Login Complete fires at the end, then On Logout Complete. Only the result Success in On Login Complete says that the account was deleted (<a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-sign-out-other-pcs-with-platform-proof-async">
+<td data-r="Node"><code>Account - Sign Out Other PCs With Platform Proof</code> <strong>(async)</strong></td>
+<td data-r="What it does">Account - Sign Out Other PCs without the browser, for phones: takes a fresh proof (Google, Epic or Game Center) of the same account this player signed in with. A proof of another account answers Refused. On Login Complete fires at the end. <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+<td data-r="Inputs">Provider, Proof</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-delete-my-account-with-platform-proof-async">
+<td data-r="Node"><code>Account - Delete My Account With Platform Proof</code> <strong>(async)</strong></td>
+<td data-r="What it does">Account - Delete My Account without the browser, for phones: takes a fresh proof (Google, Epic or Game Center) of the same account this player signed in with. A proof of another account answers Refused and deletes nothing. On Login Complete fires at the end, then On Logout Complete. Only the result Success in On Login Complete says that the account was deleted. <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+<td data-r="Inputs">Provider, Proof</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="account-can-delete-my-account-now">
+<td data-r="Node"><code>Account - Can Delete My Account Now</code></td>
+<td data-r="What it does">New in 1.7.0. True when Account - Delete My Account would start now. It only looks: nothing is asked and no event fires. True is no promise. <a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Can Delete, Result, Reason</td>
+</tr>
+<tr id="account-can-delete-my-account-with-platform-proof-now">
+<td data-r="Node"><code>Account - Can Delete My Account With Platform Proof Now</code></td>
+<td data-r="What it does">New in 1.7.0. The same for Account - Delete My Account With Platform Proof (phones: Google, Epic or Game Center). Ask it before you get the proof. <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>.</td>
+<td data-r="Inputs">Provider</td>
+<td data-r="Outputs">Can Delete, Result, Reason</td>
+</tr>
+<tr id="account-get-login-action">
+<td data-r="Node"><code>Account - Get Login Action</code></td>
+<td data-r="What it does">New in 1.7.0. Which call On Login Complete answers. Read it inside that event. <a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Action</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-nickname-changed">
+<td data-r="Event (bind it)"><code>On Nickname Changed</code></td>
+<td data-r="Fires when">Account - Set My Nickname finished.</td>
+<td data-r="Parameters">Was Successful, Final Nickname, Error</td>
+</tr>
+<tr id="on-account-setup-needed">
+<td data-r="Event (bind it)"><code>On Account Setup Needed</code></td>
+<td data-r="Fires when">The player must do the account setup; carries a suggested nickname. Show your setup screen.</td>
+<td data-r="Parameters">Suggested Nickname</td>
+</tr>
+<tr id="on-account-setup-complete">
+<td data-r="Event (bind it)"><code>On Account Setup Complete</code></td>
+<td data-r="Fires when">Account setup finished.</td>
+<td data-r="Parameters">Was Successful, Final Nickname, Error, Rejected</td>
+</tr>
+<tr id="on-nickname-taken">
+<td data-r="Event (bind it)"><code>On Nickname Taken</code></td>
+<td data-r="Fires when">The wanted nickname is in use; carries a suggestion.</td>
+<td data-r="Parameters">Requested Nickname, Suggestion</td>
+</tr>
+<tr id="on-player-not-found">
+<td data-r="Event (bind it)"><code>On Player Not Found</code></td>
+<td data-r="Fires when">The table does not know the saved player any more.</td>
+<td data-r="Parameters">Old Player Id, Old Nickname, Had Account, Started New Player</td>
+</tr>
+<tr id="on-account-state-changed">
+<td data-r="Event (bind it)"><code>On Account State Changed</code></td>
+<td data-r="Fires when">Account - Get Account State changed.</td>
+<td data-r="Parameters">State</td>
+</tr>
+<tr id="on-account-lost">
+<td data-r="Event (bind it)"><code>On Account Lost</code></td>
+<td data-r="Fires when">The saved account could not be used; a lost-account search starts.</td>
+<td data-r="Parameters">Old Nickname, Provisional</td>
+</tr>
+<tr id="on-lost-account-found">
+<td data-r="Event (bind it)"><code>On Lost Account Found</code></td>
+<td data-r="Fires when">An older account was found for this player (see Account - Is Lost Account Found).</td>
+<td data-r="Parameters">Old Nickname, Old Tag, Old Fields, Current Nickname, Current Tag, Current Fields</td>
+</tr>
+<tr id="on-lost-account-resolved">
+<td data-r="Event (bind it)"><code>On Lost Account Resolved</code></td>
+<td data-r="Fires when">Account - Restore Lost Account or Account - Keep Current Account finished.</td>
+<td data-r="Parameters">Was Successful, Restored, Error</td>
+</tr>
+<tr id="on-login-complete">
+<td data-r="Event (bind it)"><code>On Login Complete</code></td>
+<td data-r="Fires when">A sign-in, a sign-out of other PCs or an account deletion finished, or was refused. Account - Get Login Action says which.</td>
+<td data-r="Parameters">Result, Provider, New Player, Error</td>
+</tr>
+<tr id="on-google-nonce">
+<td data-r="Event (bind it)"><code>On Google Nonce</code></td>
+<td data-r="Fires when">Account - Request Google Sign In Nonce finished.</td>
+<td data-r="Parameters">Was Successful, Nonce, Error</td>
+</tr>
+<tr id="on-login-state-changed">
+<td data-r="Event (bind it)"><code>On Login State Changed</code></td>
+<td data-r="Fires when">The sign-in progress changed.</td>
+<td data-r="Parameters">State</td>
+</tr>
+<tr id="on-logout-complete">
+<td data-r="Event (bind it)"><code>On Logout Complete</code></td>
+<td data-r="Fires when">A sign-out finished.</td>
+<td data-r="Parameters">Was Successful, Signed Out Elsewhere, Error</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynimages">Nectryn|Images<a class="anc" href="#nectrynimages" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="rebuild-index">
+<td data-r="Node"><code>Rebuild Index</code></td>
+<td data-r="What it does">Rescans the project for images that can travel as coordinates and rebuilds the index.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="get-indexed-image-count">
+<td data-r="Node"><code>Get Indexed Image Count</code></td>
+<td data-r="What it does">How many images the catalog knows.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Integer</td>
+</tr>
+<tr id="find-coordinate-for-texture">
+<td data-r="Node"><code>Find Coordinate For Texture</code></td>
+<td data-r="What it does">Looks up the catalog coordinate of a texture. Returns false when the texture is not in the catalog.</td>
+<td data-r="Inputs">Texture</td>
+<td data-r="Outputs">Boolean, Out Coordinate</td>
+</tr>
+<tr id="find-coordinate-for-url">
+<td data-r="Node"><code>Find Coordinate For Url</code></td>
+<td data-r="What it does">Looks up the catalog coordinate of an image URL. Returns false when it is not in the catalog.</td>
+<td data-r="Inputs">Url</td>
+<td data-r="Outputs">Boolean, Out Coordinate</td>
+</tr>
+<tr id="resolve-coordinate">
+<td data-r="Node"><code>Resolve Coordinate</code></td>
+<td data-r="What it does">Turns a coordinate back into its catalog row (Image Id, Texture, Url).</td>
+<td data-r="Inputs">Coordinate</td>
+<td data-r="Outputs">Boolean, Out Row</td>
+</tr>
+<tr id="make-image-variable">
+<td data-r="Node"><code>Make Image Variable</code></td>
+<td data-r="What it does">Builds an Image Session Variable from a texture, ready to put in profile fields or session variables. Only the coordinate travels over the network.</td>
+<td data-r="Inputs">Variable Name, Texture</td>
+<td data-r="Outputs">Boolean, Out Variable</td>
+</tr>
+<tr id="make-image-variable-from-url">
+<td data-r="Node"><code>Make Image Variable From Url</code></td>
+<td data-r="What it does">Same, from an image URL.</td>
+<td data-r="Inputs">Variable Name, Url</td>
+<td data-r="Outputs">Boolean, Out Variable</td>
+</tr>
+<tr id="request-image-async">
+<td data-r="Node"><code>Request Image</code> <strong>(async)</strong></td>
+<td data-r="What it does">Gets the texture for a coordinate (from the project, or downloaded and cached) and calls On Ready with the result.</td>
+<td data-r="Inputs">Coordinate, On Ready</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynplayer-data">Nectryn|Player Data<a class="anc" href="#nectrynplayer-data" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a> (the Server nodes: 10).</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="player-data-get-my-profile-async">
+<td data-r="Node"><code>Player Data - Get My Profile</code> <strong>(async)</strong></td>
+<td data-r="What it does">Loads the profile of this player from the table. Answer: On My Profile Loaded (Player Id and Fields).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="player-data-get-my-player-id">
+<td data-r="Node"><code>Player Data - Get My Player Id</code></td>
+<td data-r="What it does">The id of this player on the table (empty until the profile has loaded). It is an identifier, not for showing to players.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="player-data-set-my-fields-async">
+<td data-r="Node"><code>Player Data - Set My Fields</code> <strong>(async)</strong></td>
+<td data-r="What it does">Saves profile fields the player owns (for example a rating or a skin). Answer: On My Fields Saved, with the names the table rejected.</td>
+<td data-r="Inputs">Fields</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="player-data-report-my-result-async">
+<td data-r="Node"><code>Player Data - Report My Result</code> <strong>(async)</strong></td>
+<td data-r="What it does">Sends the finishing rank of this player for a match made by the queue (Match Id may be empty right after a queue match). Answer: On Result Reported.</td>
+<td data-r="Inputs">Rank, Match Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="player-data-make-profile-criterion">
+<td data-r="Node"><code>Player Data - Make Profile Criterion</code></td>
+<td data-r="What it does">Builds a Match Criterion on a profile field (Equals, Near, At Least or At Most), for a queue or Join Best Session.</td>
+<td data-r="Inputs">Field, Rule, Margin, Priority, Required</td>
+<td data-r="Outputs">Match Criterion</td>
+</tr>
+<tr id="player-data-identify-player-server-async">
+<td data-r="Node"><code>Player Data - Identify Player (Server)</code> <strong>(async)</strong></td>
+<td data-r="What it does">Host or dedicated server only: asks the table who a connecting player is and loads their profile fields. Answer: On Player Identified.</td>
+<td data-r="Inputs">Player</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="player-data-set-player-fields-server-async">
+<td data-r="Node"><code>Player Data - Set Player Fields (Server)</code> <strong>(async)</strong></td>
+<td data-r="What it does">Dedicated server only (needs the server key): writes profile fields of a player on the table. Answer: On Player Fields Saved As Server.</td>
+<td data-r="Inputs">Player Id, Fields</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="player-data-is-connection-encrypted">
+<td data-r="Node"><code>Player Data - Is Connection Encrypted</code></td>
+<td data-r="What it does">Host only: true when the connection of this player controller uses the encrypted join.</td>
+<td data-r="Inputs">Player</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-my-profile-loaded">
+<td data-r="Event (bind it)"><code>On My Profile Loaded</code></td>
+<td data-r="Fires when">Player Data - Get My Profile finished.</td>
+<td data-r="Parameters">Was Successful, Player Id, Fields</td>
+</tr>
+<tr id="on-my-fields-saved">
+<td data-r="Event (bind it)"><code>On My Fields Saved</code></td>
+<td data-r="Fires when">Player Data - Set My Fields finished.</td>
+<td data-r="Parameters">Was Successful, Rejected</td>
+</tr>
+<tr id="on-result-reported">
+<td data-r="Event (bind it)"><code>On Result Reported</code></td>
+<td data-r="Fires when">Player Data - Report My Result finished; Settled tells whether the rating was applied.</td>
+<td data-r="Parameters">Was Successful, Settled, Outcome</td>
+</tr>
+<tr id="on-player-identified">
+<td data-r="Event (bind it)"><code>On Player Identified</code></td>
+<td data-r="Fires when">Player Data - Identify Player (Server) finished for one player controller.</td>
+<td data-r="Parameters">Player, Was Successful, Player Id, Fields</td>
+</tr>
+<tr id="on-player-fields-saved-as-server">
+<td data-r="Event (bind it)"><code>On Player Fields Saved As Server</code></td>
+<td data-r="Fires when">Player Data - Set Player Fields (Server) finished.</td>
+<td data-r="Parameters">Was Successful, Player Id, Rejected</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynparty">Nectryn|Party<a class="anc" href="#nectrynparty" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="party.html#8-party">Section 8</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="party-create-party-async">
+<td data-r="Node"><code>Party - Create Party</code> <strong>(async)</strong></td>
+<td data-r="What it does">Creates a party with this player as leader (Max Members, and Host Settings used if the party becomes the host of a match). Answer: On Party Join Complete; the party code is in the Party Info.</td>
+<td data-r="Inputs">Max Members, Host Settings</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-join-party-async">
+<td data-r="Node"><code>Party - Join Party</code> <strong>(async)</strong></td>
+<td data-r="What it does">Joins a party by its code. Answer: On Party Join Complete (Result tells Not Found, Full, In Queue, Other Version and so on).</td>
+<td data-r="Inputs">Code, Host Settings</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-leave-party-async">
+<td data-r="Node"><code>Party - Leave Party</code> <strong>(async)</strong></td>
+<td data-r="What it does">Leaves the party. On Party Left fires for the one who left.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-set-ready">
+<td data-r="Node"><code>Party - Set Ready</code></td>
+<td data-r="What it does">Sets the ready flag of this member in the party.</td>
+<td data-r="Inputs">Ready</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-set-my-host-settings">
+<td data-r="Node"><code>Party - Set My Host Settings</code></td>
+<td data-r="What it does">Changes the Host Settings of this member (whether it can host and with which session and map).</td>
+<td data-r="Inputs">Host Settings</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-kick-member">
+<td data-r="Node"><code>Party - Kick Member</code></td>
+<td data-r="What it does">Leader only: removes a member from the party. A refusal arrives on On Party Action Failed.</td>
+<td data-r="Inputs">Member Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-make-leader">
+<td data-r="Node"><code>Party - Make Leader</code></td>
+<td data-r="What it does">Leader only: hands leadership to another member.</td>
+<td data-r="Inputs">Member Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-new-code">
+<td data-r="Node"><code>Party - New Code</code></td>
+<td data-r="What it does">Leader only: gives the party a new code; the old one stops working.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-play-together-privately">
+<td data-r="Node"><code>Party - Play Together Privately</code></td>
+<td data-r="What it does">Leader only: a match with only the party&#39;s players, without strangers. Every friend must be Ready, as for the queue.</td>
+<td data-r="Inputs">Host Settings</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="party-is-in-party">
+<td data-r="Node"><code>Party - Is In Party</code></td>
+<td data-r="What it does">True while this player is in a party.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="party-get-party">
+<td data-r="Node"><code>Party - Get Party</code></td>
+<td data-r="What it does">Fills Party with the current Party Info (code, members, leader, ready flags). Returns false when not in a party.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean, Party</td>
+</tr>
+<tr id="party-get-player-party-tag-server">
+<td data-r="Node"><code>Party - Get Player Party Tag (Server)</code></td>
+<td data-r="What it does">Host only: the party tag of a connected player, so a game can seat party members together. Empty when the player is in no party.</td>
+<td data-r="Inputs">Player</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="party-make-host-settings-from-queue-request">
+<td data-r="Node"><code>Party - Make Host Settings From Queue Request</code></td>
+<td data-r="What it does">Copies the hosting part of a Queue Request into Party Host Settings, so a party can be queued with the same settings.</td>
+<td data-r="Inputs">Request</td>
+<td data-r="Outputs">Party Host Settings</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-party-join-complete">
+<td data-r="Event (bind it)"><code>On Party Join Complete</code></td>
+<td data-r="Fires when">Party - Create Party or Party - Join Party finished.</td>
+<td data-r="Parameters">Was Successful, Result, Party, Error</td>
+</tr>
+<tr id="on-party-changed">
+<td data-r="Event (bind it)"><code>On Party Changed</code></td>
+<td data-r="Fires when">The party changed (member joined or left, ready flag, leader, code).</td>
+<td data-r="Parameters">Party</td>
+</tr>
+<tr id="on-party-left">
+<td data-r="Event (bind it)"><code>On Party Left</code></td>
+<td data-r="Fires when">This player is no longer in the party (left, kicked, ended or lost).</td>
+<td data-r="Parameters">Reason, Message</td>
+</tr>
+<tr id="on-party-action-failed">
+<td data-r="Event (bind it)"><code>On Party Action Failed</code></td>
+<td data-r="Fires when">A leader action (kick, make leader, new code, ready, host settings) was refused.</td>
+<td data-r="Parameters">Action, Error</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynchat">Nectryn|Chat<a class="anc" href="#nectrynchat" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#9-friends">Section 9</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="chat-filter-text-with-platform">
+<td data-r="Node"><code>Chat - Filter Text With Platform</code></td>
+<td data-r="What it does">The text the way the platform&#39;s own filter shows it (Steam hides the words its player chose not to see), or the text unchanged when no platform is available here. Friend Id is the Nectryn friend who wrote it.</td>
+<td data-r="Inputs">Text, Friend Id</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="chat-send-async">
+<td data-r="Node"><code>Chat - Send</code> <strong>(async)</strong></td>
+<td data-r="What it does">Sends a text to a friend (Friend Id from Friends - Get Friends) and returns a Message Id (16 letters and digits) right away, so On Chat Message Sent can be matched to the message. A message without an answer is sent again by itself for about 40 seconds.</td>
+<td data-r="Inputs">Friend Id, Text</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="chat-send-to-party-async">
+<td data-r="Node"><code>Chat - Send To Party</code> <strong>(async)</strong></td>
+<td data-r="What it does">Sends a text to everyone in the party (Party - Create Party, Party - Join Party) who has an account, and returns a Message Id right away. The others get On Chat Message Received with Channel Party. Nobody else reads it, and the table keeps nothing.</td>
+<td data-r="Inputs">Text</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="chat-send-to-room-async">
+<td data-r="Node"><code>Chat - Send To Room</code> <strong>(async)</strong></td>
+<td data-r="What it does">Sends a text to everyone in the same game world, the host included, who has an account, and returns a Message Id right away. The others get On Chat Message Received with Channel Room. Works from the moment Chat - Get Status says Room Ready. The table keeps nothing.</td>
+<td data-r="Inputs">Text</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="chat-send-again-async">
+<td data-r="Node"><code>Chat - Send Again</code> <strong>(async)</strong></td>
+<td data-r="What it does">Tries again a message that ended in Failed, to the same friend, party or room and with the same Message Id. Returns that id, and On Chat Message Sent fires again at the end. Returns an empty text when it sends nothing (<a href="friends.html#97-chat-and-reports">Section 9.7</a>).</td>
+<td data-r="Inputs">Message Id</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="chat-get-status">
+<td data-r="Node"><code>Chat - Get Status</code></td>
+<td data-r="What it does">What this player can do in the chat now. Needs Terms: the table asks for the chat terms (Terms Version) and this player has not accepted them; show your terms and call Chat - Accept Terms.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Needs Terms, Terms Version, Muted Seconds, Room Ready</td>
+</tr>
+<tr id="chat-accept-terms-async">
+<td data-r="Node"><code>Chat - Accept Terms</code> <strong>(async)</strong></td>
+<td data-r="What it does">Tells the table that this player accepts the chat terms it asks for (NECTRYN_CHAT_TERMS). Call it from the button under your own terms, never by yourself.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-mark-read-async">
+<td data-r="Node"><code>Chat - Mark Read</code> <strong>(async)</strong></td>
+<td data-r="What it does">Tells the table that this player has read everything of this friend so far, and sets Unread Messages of that friend to 0 here (On Friends Changed fires). Call it when the chat with this friend is open on screen.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-set-enabled-async">
+<td data-r="Node"><code>Chat - Set Enabled</code> <strong>(async)</strong></td>
+<td data-r="What it does">Turns this player&#39;s own chat on or off, saved on the table, for friends, the party and the room. Off: friends who write to this player get Chat Off, the messages of the party and of the room do not reach this player, and this player&#39;s own messages answer Chat Off too.</td>
+<td data-r="Inputs">Enabled</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-is-enabled">
+<td data-r="Node"><code>Chat - Is Enabled</code></td>
+<td data-r="What it does">Whether this player&#39;s own chat is on (Chat - Set Enabled), as the table last sent it. False before the first friend list arrives. On Chat Status Changed fires when it changes.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="chat-is-available">
+<td data-r="Node"><code>Chat - Is Available</code></td>
+<td data-r="What it does">Whether this game has this kind of chat at all: Friend, Party or Room. False when Chat Enabled or Use Player Data is off in the project settings, or when the table has this kind of chat turned off. It does not look at this player&#39;s own choice, terms or mute. True until the table has answered.</td>
+<td data-r="Inputs">Channel</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="chat-is-history-on">
+<td data-r="Node"><code>Chat - Is History On</code></td>
+<td data-r="What it does">Whether the table keeps chat history (and the unread counts). False before the first friend list arrives and on a table with history off.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="chat-get-max-length">
+<td data-r="Node"><code>Chat - Get Max Length</code></td>
+<td data-r="What it does">The longest text the table takes, in characters (300 by default, set by the table). Chat - Send answers Too Long past it.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Integer</td>
+</tr>
+<tr id="report-send-async">
+<td data-r="Node"><code>Report - Send</code> <strong>(async)</strong></td>
+<td data-r="What it does">Reports a player to the game&#39;s owner. Friend Id is any friend id this player has seen: a friend, a request, or someone who wrote in the party or the room. Note has at most 500 characters. Shown Messages is the conversation the player saw, as On Chat Message Received gave it; only that player&#39;s messages and this player&#39;s own are sent, the last 30. Messages of the party and of the room carry a proof made by the table. At most 10 reports a day.</td>
+<td data-r="Inputs">Friend Id, Reason, Note, Shown Messages</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="report-get-last-result">
+<td data-r="Node"><code>Report - Get Last Result</code></td>
+<td data-r="What it does">How the last report ended, as a fixed value you can translate. Read it in On Report Sent.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Report Result, Retry After Seconds</td>
+</tr>
+<tr id="chat-load-history-async">
+<td data-r="Node"><code>Chat - Load History</code> <strong>(async)</strong></td>
+<td data-r="What it does">Loads the saved conversation with a friend, newest first, in pages: Count messages (1 to 100, 50 by default) older than Before (leave Before empty for the newest). To get the next page, call it again with Before set to the Sent At of the last (oldest) message of the page you have, while Has More is...</td>
+<td data-r="Inputs">Friend Id, Before, Count</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-chat-history-loaded">
+<td data-r="Event (bind it)"><code>On Chat History Loaded</code></td>
+<td data-r="Fires when">Chat history with a friend arrived.</td>
+<td data-r="Parameters">Friend Id, Messages, Has More</td>
+</tr>
+<tr id="on-chat-message-received">
+<td data-r="Event (bind it)"><code>On Chat Message Received</code></td>
+<td data-r="Fires when">A friend, someone in the party or someone in the room wrote. The Channel of the message says which.</td>
+<td data-r="Parameters">Message</td>
+</tr>
+<tr id="on-chat-message-sent">
+<td data-r="Event (bind it)"><code>On Chat Message Sent</code></td>
+<td data-r="Fires when">A chat message was delivered, saved for later or refused.</td>
+<td data-r="Parameters">Message Id, Result, Retry After Seconds</td>
+</tr>
+<tr id="on-chat-status-changed">
+<td data-r="Event (bind it)"><code>On Chat Status Changed</code></td>
+<td data-r="Fires when">The chat terms became needed or were accepted, the player was muted or can write again, or the room&#39;s chat became ready or closed.</td>
+<td data-r="Parameters">Needs Terms, Muted Seconds, Room Ready</td>
+</tr>
+<tr id="on-report-sent">
+<td data-r="Event (bind it)"><code>On Report Sent</code></td>
+<td data-r="Fires when">A player report was sent.</td>
+<td data-r="Parameters">Was Successful, Error</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynchat-panel">Nectryn|Chat Panel<a class="anc" href="#nectrynchat-panel" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#97-chat-and-reports">Section 9.7</a>. The target of these nodes is the widget <strong>Nectryn Chat Panel</strong>, not the subsystem.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="chat-panel-show-room">
+<td data-r="Node"><code>Chat Panel - Show Room</code></td>
+<td data-r="What it does">Opens the Room tab.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-panel-show-party">
+<td data-r="Node"><code>Chat Panel - Show Party</code></td>
+<td data-r="What it does">Opens the Party tab.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-panel-open-friend">
+<td data-r="Node"><code>Chat Panel - Open Friend</code></td>
+<td data-r="What it does">Shows the friend tab with this friend (Friend Id from Friends - Get Friends), with the saved conversation when the table keeps history. The friend tab is hidden until the first call.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-panel-clear-messages">
+<td data-r="Node"><code>Chat Panel - Clear Messages</code></td>
+<td data-r="What it does">Empties every tab of this panel, for example when another player signs in. Nothing is deleted on the table.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="chat-panel-refresh-look">
+<td data-r="Node"><code>Chat Panel - Refresh Look</code></td>
+<td data-r="What it does">Applies the look properties again after changing them while the game runs.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Event (bind it)"><code>On Unread Changed</code></td>
+<td data-r="Fires when">The number of unread messages in the tabs of this panel changed. A message counts as unread while its tab is closed, or while the panel is hidden or off the screen.</td>
+<td data-r="Parameters">Total</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynlobby">Nectryn|Lobby<a class="anc" href="#nectrynlobby" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="the-starter-screens.html#168-use-the-style-in-your-own-screens">Section 16.8</a>. The target of these nodes is the Game State of the lobby, <code>Nectryn<wbr>Lobby<wbr>Game<wbr>State</code>: use <strong>Get Game State</strong> and cast it.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="lobby-get-max-players">
+<td data-r="Node"><code>Lobby - Get Max Players</code></td>
+<td data-r="What it does">How many players the session takes, on every PC. 0 when there is no limit or no session.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Integer</td>
+</tr>
+<tr id="lobby-get-host-player">
+<td data-r="Node"><code>Lobby - Get Host Player</code></td>
+<td data-r="What it does">The player whose PC hosts the session, on every PC. None on a dedicated server, where no player is the host.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Player State</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynscreens">Nectryn|Screens<a class="anc" href="#nectrynscreens" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="the-starter-screens.html#168-use-the-style-in-your-own-screens">Section 16.8</a>. The target of these nodes is the widget.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="set-role-on-a-nectryn-button">
+<td data-r="Node"><code>Set Role</code> (on a <strong>Nectryn Button</strong>)</td>
+<td data-r="What it does">Changes the role of the button, and its look with it.</td>
+<td data-r="Inputs">New Role (<code>ENectryn<wbr>Button<wbr>Role</code>)</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="set-role-on-a-nectryn-text">
+<td data-r="Node"><code>Set Role</code> (on a <strong>Nectryn Text</strong>)</td>
+<td data-r="What it does">Changes the role of the text, and its look with it.</td>
+<td data-r="Inputs">New Role (<code>ENectryn<wbr>Text<wbr>Role</code>)</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="set-player-name-on-a-nectryn-avatar">
+<td data-r="Node"><code>Set Player Name</code> (on a <strong>Nectryn Avatar</strong>)</td>
+<td data-r="What it does">Shows the first letter of this name. The avatar stops following its <strong>Name Widget</strong>.</td>
+<td data-r="Inputs">Player Name</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynscreen-style">Nectryn|Screen Style<a class="anc" href="#nectrynscreen-style" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="screen-style-get">
+<td data-r="Node"><code>Screen Style - Get</code></td>
+<td data-r="What it does">The style in use: the one in Project Settings, or the built-in look.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Nectryn Screen Style</td>
+</tr>
+<tr id="screen-style-refresh-screens">
+<td data-r="Node"><code>Screen Style - Refresh Screens</code></td>
+<td data-r="What it does">Draws the open screens again after changing the style while the game runs. In the Editor this happens by itself.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynfriends">Nectryn|Friends<a class="anc" href="#nectrynfriends" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#9-friends">Section 9</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="friends-get-state">
+<td data-r="Node"><code>Friends - Get State</code></td>
+<td data-r="What it does">Where the friend list stands. Off: Use Friends is off, or this game has no player account.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Friends State</td>
+</tr>
+<tr id="friends-get-friends">
+<td data-r="Node"><code>Friends - Get Friends</code></td>
+<td data-r="What it does">The friend list as the table last sent it. On Friends Changed fires whenever it changes.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">F Nectryn Friend</td>
+</tr>
+<tr id="friends-get-friend">
+<td data-r="Node"><code>Friends - Get Friend</code></td>
+<td data-r="What it does">The friend with this Friend Id, when it is in the friend list.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">Boolean, Friend</td>
+</tr>
+<tr id="friends-get-requests">
+<td data-r="Node"><code>Friends - Get Requests</code></td>
+<td data-r="What it does">The open friend requests: Incoming ones were sent to this player, the others are this player&#39;s own. A request nobody answers ends after the table&#39;s NECTRYN_FRIEND_REQUEST_DAYS (30).</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">F Nectryn Friend Request</td>
+</tr>
+<tr id="friends-get-blocked">
+<td data-r="Node"><code>Friends - Get Blocked</code></td>
+<td data-r="What it does">The players this player blocked.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">F Nectryn Blocked Player</td>
+</tr>
+<tr id="friends-get-my-friend-code">
+<td data-r="Node"><code>Friends - Get My Friend Code</code></td>
+<td data-r="What it does">The code other players type to send this player a friend request, written K7Q2-MX9A. Empty until the first friend list arrives.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="friends-get-my-friend-id">
+<td data-r="Node"><code>Friends - Get My Friend Id</code></td>
+<td data-r="What it does">The public id friends see for this player (16 characters). It never changes and opens nothing by itself; the player id itself stays private.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">String</td>
+</tr>
+<tr id="friends-get-options">
+<td data-r="Node"><code>Friends - Get Options</code></td>
+<td data-r="What it does">This player&#39;s friends options as the table last sent them.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Friends Options</td>
+</tr>
+<tr id="friends-new-friend-code-async">
+<td data-r="Node"><code>Friends - New Friend Code</code> <strong>(async)</strong></td>
+<td data-r="What it does">The table gives this player a new friend code, and the old one stops working at once (at most 5 new codes an hour). On Friends Action Complete fires at the end.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-send-request-async">
+<td data-r="Node"><code>Friends - Send Request</code> <strong>(async)</strong></td>
+<td data-r="What it does">Sends a friend request to a nickname (on a table with tagged nicknames, with its tag: ana #1234), a friend code (letter case, spaces and dashes do not matter) or a friend id. When that player had already asked this one, they become friends at once (Became Friends).</td>
+<td data-r="Inputs">Nickname Or Code</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-accept-request-async">
+<td data-r="Node"><code>Friends - Accept Request</code> <strong>(async)</strong></td>
+<td data-r="What it does">Accepts the incoming request of this Friend Id. On Friends Action Complete fires at the end: Became Friends, or Limit Reached when a friend list is full (the request stays).</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-decline-request-async">
+<td data-r="Node"><code>Friends - Decline Request</code> <strong>(async)</strong></td>
+<td data-r="What it does">Declines the incoming request of this Friend Id. The other player is not told: its request just disappears.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-cancel-request-async">
+<td data-r="Node"><code>Friends - Cancel Request</code> <strong>(async)</strong></td>
+<td data-r="What it does">Takes back the request this player sent to this Friend Id. On Friends Action Complete fires at the end.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-remove-friend-async">
+<td data-r="Node"><code>Friends - Remove Friend</code> <strong>(async)</strong></td>
+<td data-r="What it does">Ends the friendship with this Friend Id on both sides. On Friends Action Complete fires at the end.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-block-player-async">
+<td data-r="Node"><code>Friends - Block Player</code> <strong>(async)</strong></td>
+<td data-r="What it does">Blocks this Friend Id (a friend, someone who sent a request, or anyone whose friend id is known): their friendship and requests end, and neither can send the other a request. Silent: the other player is not told.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-unblock-player-async">
+<td data-r="Node"><code>Friends - Unblock Player</code> <strong>(async)</strong></td>
+<td data-r="What it does">Ends the block of this Friend Id. Nothing comes back by itself: a friendship the block ended stays ended.</td>
+<td data-r="Inputs">Friend Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-set-allow-requests-async">
+<td data-r="Node"><code>Friends - Set Allow Requests</code> <strong>(async)</strong></td>
+<td data-r="What it does">Off: nobody can send this player a friend request (the sender gets Not Found, as for a name that does not exist). On Friends Action Complete fires at the end.</td>
+<td data-r="Inputs">Allow</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-set-import-platform-friends-async">
+<td data-r="Node"><code>Friends - Set Import Platform Friends</code> <strong>(async)</strong></td>
+<td data-r="What it does">Whether friends of a linked platform (Steam) who play this game join the friend list by themselves. Off also ends the friendships that exist only through the platform.</td>
+<td data-r="Inputs">Import</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-refresh">
+<td data-r="Node"><code>Friends - Refresh</code></td>
+<td data-r="What it does">Asks the table for the friend list now. On Friends Changed and the request events fire for what changed.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="friends-join-friend-async">
+<td data-r="Node"><code>Friends - Join Friend</code> <strong>(async)</strong></td>
+<td data-r="What it does">Joins the session a friend is in, the way Session - Join By Code does (a session this game hosts is left when the travel starts). It works while the friend shows Joinable: hosting a Public or Friends Only session, or a guest in a Public one.</td>
+<td data-r="Inputs">Friend Id, Password</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-friends-state-changed">
+<td data-r="Event (bind it)"><code>On Friends State Changed</code></td>
+<td data-r="Fires when">The friends service went Online, Reconnecting, Unavailable and so on.</td>
+<td data-r="Parameters">State</td>
+</tr>
+<tr id="on-friends-changed">
+<td data-r="Event (bind it)"><code>On Friends Changed</code></td>
+<td data-r="Fires when">The friends list changed; carries the full new list.</td>
+<td data-r="Parameters">Friends</td>
+</tr>
+<tr id="on-friend-request-received">
+<td data-r="Event (bind it)"><code>On Friend Request Received</code></td>
+<td data-r="Fires when">Someone sent this player a friend request.</td>
+<td data-r="Parameters">Request</td>
+</tr>
+<tr id="on-friend-request-gone">
+<td data-r="Event (bind it)"><code>On Friend Request Gone</code></td>
+<td data-r="Fires when">A request ended (accepted, declined or cancelled); Became Friends tells which.</td>
+<td data-r="Parameters">Friend Id, Became Friends</td>
+</tr>
+<tr id="on-friends-action-complete">
+<td data-r="Event (bind it)"><code>On Friends Action Complete</code></td>
+<td data-r="Fires when">A friends call (send request, accept, remove, block and so on) finished.</td>
+<td data-r="Parameters">Action, Result, Friend Id, Error</td>
+</tr>
+<tr id="on-friend-presence-changed">
+<td data-r="Event (bind it)"><code>On Friend Presence Changed</code></td>
+<td data-r="Fires when">A friend went online or offline or changed activity.</td>
+<td data-r="Parameters">Friend</td>
+</tr>
+<tr id="on-join-friend-complete">
+<td data-r="Event (bind it)"><code>On Join Friend Complete</code></td>
+<td data-r="Fires when">Friends - Join Friend finished.</td>
+<td data-r="Parameters">Join Result, Session Info</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectryninvites">Nectryn|Invites<a class="anc" href="#nectryninvites" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#9-friends">Section 9</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="invite-send-async">
+<td data-r="Node"><code>Invite - Send</code> <strong>(async)</strong></td>
+<td data-r="What it does">Invites a friend. Hub: into the session this game hosts (it must be on the table already); Party: into this game&#39;s party.</td>
+<td data-r="Inputs">Friend Id, Kind</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-create-ticket-async">
+<td data-r="Node"><code>Invite - Create Ticket</code> <strong>(async)</strong></td>
+<td data-r="What it does">Makes an invite text, +nectryn_invite and a ticket, to send through any other app (chat, Discord, a copy). Whoever opens it with Invite - Open Ticket gets an invite of their own while pending slots are free, for Invite Lifetime Seconds.</td>
+<td data-r="Inputs">Kind</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-open-ticket-async">
+<td data-r="Node"><code>Invite - Open Ticket</code> <strong>(async)</strong></td>
+<td data-r="What it does">Opens an invite text made by Invite - Create Ticket (+nectryn_invite and the ticket, or the ticket alone). The invite then shows in Invite - Get Received Invites, to accept or decline.</td>
+<td data-r="Inputs">Ticket Text</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-cancel-async">
+<td data-r="Node"><code>Invite - Cancel</code> <strong>(async)</strong></td>
+<td data-r="What it does">Takes back an invite this player sent (its Invite Id), or stops a ticket this game made (the ticket text). The friend gets On Invite Closed with Cancelled.</td>
+<td data-r="Inputs">Invite Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-accept-async">
+<td data-r="Node"><code>Invite - Accept</code> <strong>(async)</strong></td>
+<td data-r="What it does">Accepts a received invite and joins at once: Hub joins the host&#39;s session the way Session - Join By Code does (a session this game hosts is left when the travel starts); Party joins the host&#39;s party. On Invite Accept Complete fires at the end: Joined, Not Found, Full or Other Version (the invite...</td>
+<td data-r="Inputs">Invite Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-decline-async">
+<td data-r="Node"><code>Invite - Decline</code> <strong>(async)</strong></td>
+<td data-r="What it does">Declines a received invite; the host&#39;s row turns Declined at once. On Invite Action Complete fires at the end.</td>
+<td data-r="Inputs">Invite Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-get-sent-invites">
+<td data-r="Node"><code>Invite - Get Sent Invites</code></td>
+<td data-r="What it does">The invites this player sent, waiting or answered in the last 10 minutes. Seconds Left counts down by itself; On Sent Invites Changed fires on every change and once a second while any of them is Pending.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">F Nectryn Invite</td>
+</tr>
+<tr id="invite-get-received-invites">
+<td data-r="Node"><code>Invite - Get Received Invites</code></td>
+<td data-r="What it does">The invites waiting for this player&#39;s answer. Seconds Left counts down by itself; On Invite Received and On Invite Closed fire as they come and go.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">F Nectryn Invite</td>
+</tr>
+<tr id="invite-send-through-platform-async">
+<td data-r="Node"><code>Invite - Send Through Platform</code> <strong>(async)</strong></td>
+<td data-r="What it does">Invites a platform friend (one from Platform - Get Friends: Steam, Epic or Game Center, each through the platform registered for it) through that platform itself; the text below says Steam for short: Hub into the session this game hosts, Party into this game&#39;s party. The row shows at once in Invite...</td>
+<td data-r="Inputs">Platform Friend, Kind</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-open-platform-invite-overlay-async">
+<td data-r="Node"><code>Invite - Open Platform Invite Overlay</code> <strong>(async)</strong></td>
+<td data-r="What it does">Opens the platform&#39;s own invite window (Steam&#39;s when Steam is available, else Epic&#39;s, else Game Center&#39;s) for the session this game hosts (Hub) or for its party (Party). Each friend the player picks there gets the invite, and everyone who takes it shows up in Invite - Get Sent Invites.</td>
+<td data-r="Inputs">Kind</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="invite-hold-platform-invite">
+<td data-r="Node"><code>Invite - Hold Platform Invite</code></td>
+<td data-r="What it does">Works only inside On Platform Invite While Busy, with the Invite Id that event carries: the player stays in the match and the invite waits in Invite - Get Received Invites for Invite - Accept or Invite - Decline later (a decline reaches the host).</td>
+<td data-r="Inputs">Invite Id</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr id="on-invite-received">
+<td data-r="Event (bind it)"><code>On Invite Received</code></td>
+<td data-r="Fires when">A friend invited this player to a session or party.</td>
+<td data-r="Parameters">Invite</td>
+</tr>
+<tr id="on-invite-updated">
+<td data-r="Event (bind it)"><code>On Invite Updated</code></td>
+<td data-r="Fires when">An open invite changed (time left, players inside).</td>
+<td data-r="Parameters">Invite</td>
+</tr>
+<tr id="on-invite-closed">
+<td data-r="Event (bind it)"><code>On Invite Closed</code></td>
+<td data-r="Fires when">An invite ended (accepted, declined, expired or cancelled).</td>
+<td data-r="Parameters">Invite Id, State</td>
+</tr>
+<tr id="on-sent-invites-changed">
+<td data-r="Event (bind it)"><code>On Sent Invites Changed</code></td>
+<td data-r="Fires when">The list of invites this player sent changed.</td>
+<td data-r="Parameters">Invites</td>
+</tr>
+<tr id="on-invite-action-complete">
+<td data-r="Event (bind it)"><code>On Invite Action Complete</code></td>
+<td data-r="Fires when">A send, cancel, accept or decline of an invite finished.</td>
+<td data-r="Parameters">Result, Invite</td>
+</tr>
+<tr id="on-invite-accept-complete">
+<td data-r="Event (bind it)"><code>On Invite Accept Complete</code></td>
+<td data-r="Fires when">Accepting an invite finished, with the join result.</td>
+<td data-r="Parameters">Join Result, Session Info</td>
+</tr>
+<tr id="on-invite-ticket-created">
+<td data-r="Event (bind it)"><code>On Invite Ticket Created</code></td>
+<td data-r="Fires when">An invite ticket text (for sending outside the game) was created.</td>
+<td data-r="Parameters">Result, Ticket Text</td>
+</tr>
+<tr id="on-platform-invite-while-busy">
+<td data-r="Event (bind it)"><code>On Platform Invite While Busy</code></td>
+<td data-r="Fires when">A platform (Steam) invite arrived while the player was busy, for example in a match.</td>
+<td data-r="Parameters">Invite</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynplatforms">Nectryn|Platforms<a class="anc" href="#nectrynplatforms" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#9-friends">Section 9</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="platform-is-available">
+<td data-r="Node"><code>Platform - Is Available</code></td>
+<td data-r="What it does">Whether this platform works in this game right now. Steam: the NectrynSteam module found Steam running for this game through OnlineSubsystemSteam.</td>
+<td data-r="Inputs">Platform</td>
+<td data-r="Outputs">Boolean, Reason</td>
+</tr>
+<tr id="platform-get-friends">
+<td data-r="Node"><code>Platform - Get Friends</code></td>
+<td data-r="What it does">The player&#39;s friends on this platform as the plugin last read them; Playing This Game is on for those in this game right now. On Platform Friends Changed fires when the list changes.</td>
+<td data-r="Inputs">Platform</td>
+<td data-r="Outputs">F Nectryn Platform Friend</td>
+</tr>
+<tr id="platform-refresh-friends-async">
+<td data-r="Node"><code>Platform - Refresh Friends</code> <strong>(async)</strong></td>
+<td data-r="What it does">Reads the platform&#39;s friend list again now; On Platform Friends Changed fires when something changed.</td>
+<td data-r="Inputs">Platform</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="platform-get-friend-avatar-async">
+<td data-r="Node"><code>Platform - Get Friend Avatar</code> <strong>(async)</strong></td>
+<td data-r="What it does">The friend&#39;s platform picture as a texture, or none while it is still on its way (Steam sends it a moment later; On Platform Friends Changed fires then, so ask again).</td>
+<td data-r="Inputs">Platform Friend</td>
+<td data-r="Outputs">U Texture2 D</td>
+</tr>
+<tr id="platform-set-join-info-automatically">
+<td data-r="Node"><code>Platform - Set Join Info Automatically</code></td>
+<td data-r="What it does">Turns Set Platform Join Info Automatically (project settings) on or off while the game runs. Off clears what the plugin showed Steam friends to join.</td>
+<td data-r="Inputs">Automatic</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Event (bind it)</th>
+<th>Fires when</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Event (bind it)"><code>On Platform Friends Changed</code></td>
+<td data-r="Fires when">The friend list of a platform (Steam, Epic, Game Center) changed.</td>
+<td data-r="Parameters">Platform, Friends</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynpresence">Nectryn|Presence<a class="anc" href="#nectrynpresence" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="friends.html#9-friends">Section 9</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="presence-appear-offline-async">
+<td data-r="Node"><code>Presence - Appear Offline</code> <strong>(async)</strong></td>
+<td data-r="What it does">Friends see this player as Offline. The player still receives presence, messages and invites and can chat (sending a message shows that friend the player is there).</td>
+<td data-r="Inputs">Appear Offline</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="presence-set-my-activity">
+<td data-r="Node"><code>Presence - Set My Activity</code></td>
+<td data-r="What it does">What friends see this player doing, with a short status text (at most 64 characters; empty for none). Auto lets the plugin decide: In Menu without a session, In Queue in the matchmaking queue, In Hub hosting or joined in a session that is not full and not private, In Match in a full or private...</td>
+<td data-r="Inputs">Activity, Status Text</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="presence-get-my-presence">
+<td data-r="Node"><code>Presence - Get My Presence</code></td>
+<td data-r="What it does">What this game shows friends now, with the status text sent along: Offline while the friends state is not Online. Appearing Offline is true when Presence - Appear Offline is on: friends then see Offline whatever this answers.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Presence, Status Text, Appearing Offline</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectrynvoice">Nectryn|Voice<a class="anc" href="#nectrynvoice" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="voice-chat.html#18-voice-chat">Section 18</a>. With voice off none of these does anything.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="voice-is-available">
+<td data-r="Node"><code>Voice - Is Available</code></td>
+<td data-r="What it does">True when voice works in this game.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="voice-start-talking">
+<td data-r="Node"><code>Voice - Start Talking</code></td>
+<td data-r="What it does">Starts sending this player&#39;s microphone to the match.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="voice-stop-talking">
+<td data-r="Node"><code>Voice - Stop Talking</code></td>
+<td data-r="What it does">Stops sending it.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="voice-is-talking">
+<td data-r="Node"><code>Voice - Is Talking</code></td>
+<td data-r="What it does">Whether this player&#39;s own microphone is being heard now.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="voice-is-player-talking">
+<td data-r="Node"><code>Voice - Is Player Talking</code></td>
+<td data-r="What it does">Whether that player is talking now.</td>
+<td data-r="Inputs">Player State</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="voice-mute-player-voice-unmute-player">
+<td data-r="Node"><code>Voice - Mute Player</code> / <code>Voice - Unmute Player</code></td>
+<td data-r="What it does">Stops (or resumes) hearing that player.</td>
+<td data-r="Inputs">Player State</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="voice-is-player-muted">
+<td data-r="Node"><code>Voice - Is Player Muted</code></td>
+<td data-r="What it does">Whether this game has that player muted.</td>
+<td data-r="Inputs">Player State</td>
+<td data-r="Outputs">Boolean</td>
+</tr>
+<tr id="event-on-player-talking-changed">
+<td data-r="Node">Event <code>On Player Talking Changed</code></td>
+<td data-r="What it does">A player started or stopped talking.</td>
+<td data-r="Inputs">(see the node)</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<h3 id="nectryntesting">Nectryn|Testing<a class="anc" href="#nectryntesting" aria-label="Link to this section">#</a></h3>
+<p>Explained in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody><tr id="quick-test-host">
+<td data-r="Node"><code>Quick Test Host</code></td>
+<td data-r="What it does">Test helper: hosts a session named QuickTest for 4 players.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="quick-test-refresh">
+<td data-r="Node"><code>Quick Test Refresh</code></td>
+<td data-r="What it does">Test helper: Find Game Sessions with 10 results.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="quick-test-join-first">
+<td data-r="Node"><code>Quick Test Join First</code></td>
+<td data-r="What it does">Test helper: joins the first session of the last list.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+<tr id="quick-test-quit">
+<td data-r="Node"><code>Quick Test Quit</code></td>
+<td data-r="What it does">Test helper: closes the game.</td>
+<td data-r="Inputs">-</td>
+<td data-r="Outputs">-</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: one function is not a node.</strong> <code>UNectryn<wbr>Subsystem::<wbr>Get<wbr>Player<wbr>Session<wbr>Token()</code> exists only in C++ and has no Blueprint node, on purpose. It returns the local player&#39;s session token on the table (empty without a player). It is the account&#39;s password on the table: send it only over HTTPS to a service of your own game and never log or show it. See the warning in <a href="players-and-accounts.html#712-the-session-token-for-your-own-services-c-only">Section 7.12</a>.</p>
+</blockquote>
+<h2 id="114-enums-and-structs">11.4 Enums and structs<a class="anc" href="#114-enums-and-structs" aria-label="Link to this section">#</a></h2>
+<p>These types appear on the pins above. Enum values are shown as they read in the dropdown. Types whose name starts with <code>F</code> are structs: use <code>Make ...</code> / <code>Break ...</code> nodes to build or read them.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Enum</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody><tr id="enectrynbuttonrole">
+<td data-r="Enum"><code>ENectryn<wbr>Button<wbr>Role</code></td>
+<td data-r="Values">Primary, Secondary, Quiet, Danger</td>
+</tr>
+<tr id="enectryntextrole">
+<td data-r="Enum"><code>ENectryn<wbr>Text<wbr>Role</code></td>
+<td data-r="Values">Title, Heading, Button, Body, Dim, Small, Accent, Good, Warning, Danger</td>
+</tr>
+<tr id="enectryntextsource">
+<td data-r="Enum"><code>ENectryn<wbr>Text<wbr>Source</code></td>
+<td data-r="Values">None, Game Title, Game Subtitle</td>
+</tr>
+<tr id="enectrynpanelrole">
+<td data-r="Enum"><code>ENectryn<wbr>Panel<wbr>Role</code></td>
+<td data-r="Values">Backdrop, Panel, Card, Header, Field, Dim</td>
+</tr>
+<tr id="enectryncodetocopy">
+<td data-r="Enum"><code>ENectryn<wbr>Code<wbr>To<wbr>Copy</code></td>
+<td data-r="Values">Room, Party</td>
+</tr>
+<tr id="enectrynfriendsstate">
+<td data-r="Enum"><code>ENectryn<wbr>Friends<wbr>State</code></td>
+<td data-r="Values">Off, Not Supported, Waiting For Account, Connecting, Online, Reconnecting, Unavailable</td>
+</tr>
+<tr id="enectrynpresence">
+<td data-r="Enum"><code>ENectryn<wbr>Presence</code></td>
+<td data-r="Values">Offline, In Menu, In Queue, In Hub, In Match</td>
+</tr>
+<tr id="enectrynpresenceactivity">
+<td data-r="Enum"><code>ENectryn<wbr>Presence<wbr>Activity</code></td>
+<td data-r="Values">Auto, In Menu, In Queue, In Hub, In Match</td>
+</tr>
+<tr id="enectrynfriendsaction">
+<td data-r="Enum"><code>ENectryn<wbr>Friends<wbr>Action</code></td>
+<td data-r="Values">Send Request, Accept, Decline, Cancel, Remove, Block, Unblock, New Friend Code, Set Options, Sync Platform</td>
+</tr>
+<tr id="enectrynfriendsresult">
+<td data-r="Enum"><code>ENectryn<wbr>Friends<wbr>Result</code></td>
+<td data-r="Values">Success, Became Friends, Already Friends, Not Found, Limit Reached, Too Many Tries, Too Fast, Setup Pending, Not Supported, Not Available, Failed</td>
+</tr>
+<tr id="enectrynchatresult">
+<td data-r="Enum"><code>ENectryn<wbr>Chat<wbr>Result</code></td>
+<td data-r="Values">Delivered, Saved For Later, Friend Offline, Not Friends, Too Fast, Too Long, Chat Off, Not Connected, History Unavailable, Failed, Not Supported, Muted, Terms Needed, Not In Group, Nobody Here</td>
+</tr>
+<tr id="enectrynchatchannel">
+<td data-r="Enum"><code>ENectryn<wbr>Chat<wbr>Channel</code></td>
+<td data-r="Values">Friend, Party, Room</td>
+</tr>
+<tr id="enectryninvitestate">
+<td data-r="Enum"><code>ENectryn<wbr>Invite<wbr>State</code></td>
+<td data-r="Values">Pending, Accepted, Declined, Expired, Cancelled</td>
+</tr>
+<tr id="enectryninviteresult">
+<td data-r="Enum"><code>ENectryn<wbr>Invite<wbr>Result</code></td>
+<td data-r="Values">Sent, Not Friends, Not In Session, Too Many Pending, Too Fast, Not Found, Expired, Cancelled, Not Supported, Failed, Declined, Opened</td>
+</tr>
+<tr id="enectryninvitekind">
+<td data-r="Enum"><code>ENectryn<wbr>Invite<wbr>Kind</code></td>
+<td data-r="Values">Hub, Party</td>
+</tr>
+<tr id="enectryninvitecarrier">
+<td data-r="Enum"><code>ENectryn<wbr>Invite<wbr>Carrier</code></td>
+<td data-r="Values">Nectryn, Steam, Other, Epic, Game Center</td>
+</tr>
+<tr id="enectrynsessionaccess">
+<td data-r="Enum"><code>ENectryn<wbr>Session<wbr>Access</code></td>
+<td data-r="Values">Public, Friends Only, Private</td>
+</tr>
+<tr id="enectrynplatform">
+<td data-r="Enum"><code>ENectryn<wbr>Platform</code></td>
+<td data-r="Values">None, Steam, Epic, Game Center</td>
+</tr>
+<tr id="enectrynreportreason">
+<td data-r="Enum"><code>ENectryn<wbr>Report<wbr>Reason</code></td>
+<td data-r="Values">Spam, Harassment, Cheating, Other</td>
+</tr>
+<tr id="enectrynreportresult">
+<td data-r="Enum"><code>ENectryn<wbr>Report<wbr>Result</code></td>
+<td data-r="Values">None, Sent, Too Many, Not Found, Not Connected, Not Supported, Failed</td>
+</tr>
+<tr id="enectrynplatforminvites">
+<td data-r="Enum"><code>ENectryn<wbr>Platform<wbr>Invites</code></td>
+<td data-r="Values">Game List, Overlay, Both</td>
+</tr>
+<tr id="enectrynlostaccountchoice">
+<td data-r="Enum"><code>ENectryn<wbr>Lost<wbr>Account<wbr>Choice</code></td>
+<td data-r="Values">Ask, Restore, Keep Current</td>
+</tr>
+<tr id="enectrynreachability">
+<td data-r="Enum"><code>ENectryn<wbr>Reachability</code></td>
+<td data-r="Values">Unknown, Checking, Players Can Reach You, Players Cannot Reach You</td>
+</tr>
+<tr id="enectrynvartype">
+<td data-r="Enum"><code>ENectryn<wbr>Var<wbr>Type</code></td>
+<td data-r="Values">Float, Int32, String, Bool, Image</td>
+</tr>
+<tr id="enectrynmatchrule">
+<td data-r="Enum"><code>ENectryn<wbr>Match<wbr>Rule</code></td>
+<td data-r="Values">Equals, Near, At Least, At Most</td>
+</tr>
+<tr id="enectrynaccountstate">
+<td data-r="Enum"><code>ENectryn<wbr>Account<wbr>State</code></td>
+<td data-r="Values">Off, Loading, Ready, Setup Pending, Saved On This PC Only, Not Found On Table, Unavailable, Sign In Needed</td>
+</tr>
+<tr id="enectrynloginprovider">
+<td data-r="Enum"><code>ENectryn<wbr>Login<wbr>Provider</code></td>
+<td data-r="Values">Device, Google, Steam, Epic, Game Center</td>
+</tr>
+<tr id="enectrynloginstate">
+<td data-r="Enum"><code>ENectryn<wbr>Login<wbr>State</code></td>
+<td data-r="Values">Idle, Starting, Waiting For Browser, Finishing, Signing Out</td>
+</tr>
+<tr id="enectrynloginresult">
+<td data-r="Enum"><code>ENectryn<wbr>Login<wbr>Result</code></td>
+<td data-r="Values">Success, Cancelled, Denied In Browser, Timed Out, Not Available, In Match, Already In Progress, Browser Failed, Table Unreachable, Refused, Failed</td>
+</tr>
+<tr id="enectrynloginaction">
+<td data-r="Enum"><code>ENectryn<wbr>Login<wbr>Action</code></td>
+<td data-r="Values">None, Sign In, Sign Out Other PCs, Delete Account, Keep Current Account (new in 1.7.0)</td>
+</tr>
+<tr id="enectrynbestsessionstatus">
+<td data-r="Enum"><code>ENectryn<wbr>Best<wbr>Session<wbr>Status</code></td>
+<td data-r="Values">Idle, Searching, Joining, Hosting</td>
+</tr>
+<tr id="enectrynmatchmakingresult">
+<td data-r="Enum"><code>ENectryn<wbr>Matchmaking<wbr>Result</code></td>
+<td data-r="Values">Joined, Hosted, No Match, Failed, Cancelled</td>
+</tr>
+<tr id="enectrynpartystartalone">
+<td data-r="Enum"><code>ENectryn<wbr>Party<wbr>Start<wbr>Alone</code></td>
+<td data-r="Values">Auto (yes without rating, no with rating), Yes, No</td>
+</tr>
+<tr id="enectrynqueuestatus">
+<td data-r="Enum"><code>ENectryn<wbr>Queue<wbr>Status</code></td>
+<td data-r="Values">Idle, Waiting, Match Found, Hosting, Joining</td>
+</tr>
+<tr id="enectrynconnectionroute">
+<td data-r="Enum"><code>ENectryn<wbr>Connection<wbr>Route</code></td>
+<td data-r="Values">None, Direct, Hole Punch, Relay, Other Net Driver</td>
+</tr>
+<tr id="enectrynpartyresult">
+<td data-r="Enum"><code>ENectryn<wbr>Party<wbr>Result</code></td>
+<td data-r="Values">Success, Not Found, Full, In Queue, Other Version, Too Many Tries, Not Supported, Busy, Failed</td>
+</tr>
+<tr id="enectrynjoinbycoderesult">
+<td data-r="Enum"><code>ENectryn<wbr>Join<wbr>By<wbr>Code<wbr>Result</code></td>
+<td data-r="Values">Joined, Not Found, Full, Other Version, Own Session, Too Many Tries, Not Supported, Failed, Friends Only, Not Joinable, Password Missing, Password Wrong, Code Not Allowed</td>
+</tr>
+<tr id="enectryntablestatus">
+<td data-r="Enum"><code>ENectryn<wbr>Table<wbr>Status</code></td>
+<td data-r="Values">Unknown, Online, Offline</td>
+</tr>
+<tr id="enectryncreatesessionfailure">
+<td data-r="Enum"><code>ENectryn<wbr>Create<wbr>Session<wbr>Failure</code></td>
+<td data-r="Values">None, Unreachable, Too Many From Address, Refused, Other, Game Budget</td>
+</tr>
+<tr id="enectrynfindsessionsfailure">
+<td data-r="Enum"><code>ENectryn<wbr>Find<wbr>Sessions<wbr>Failure</code></td>
+<td data-r="Values">None, Unreachable, Refused, Other</td>
+</tr>
+<tr id="enectrynjoinrefusal">
+<td data-r="Enum"><code>ENectryn<wbr>Join<wbr>Refusal</code></td>
+<td data-r="Values">None, Password, Banned, Full, Other Version, Host Closed, Unreachable, Other</td>
+</tr>
+<tr id="enectrynsessionendreason">
+<td data-r="Enum"><code>ENectryn<wbr>Session<wbr>End<wbr>Reason</code></td>
+<td data-r="Values">None, Host Left, Connection Lost, Kicked, Refused</td>
+</tr>
+<tr id="enectrynsessionupdateresult">
+<td data-r="Enum"><code>ENectryn<wbr>Session<wbr>Update<wbr>Result</code></td>
+<td data-r="Values">Updated, Not Hosting, Not Supported, Too Many Tries, Failed</td>
+</tr>
+<tr id="enectrynrejoinfailure">
+<td data-r="Enum"><code>ENectryn<wbr>Rejoin<wbr>Failure</code></td>
+<td data-r="Values">Cancelled, Left, Kicked, Banned, Session Ended, Expired, Refused, Too Many Tries, Not Supported, No Pass, Failed</td>
+</tr>
+<tr id="enectrynpartyleftreason">
+<td data-r="Enum"><code>ENectryn<wbr>Party<wbr>Left<wbr>Reason</code></td>
+<td data-r="Values">Left, Kicked, Ended, Lost</td>
+</tr>
+<tr id="enectrynpartymemberstate">
+<td data-r="Enum"><code>ENectryn<wbr>Party<wbr>Member<wbr>State</code></td>
+<td data-r="Values">In Menu, In Queue, In Match, Offline</td>
+</tr>
+<tr id="enectrynpartyaction">
+<td data-r="Enum"><code>ENectryn<wbr>Party<wbr>Action</code></td>
+<td data-r="Values">Kick, Make Leader, New Code, Set Ready, Set Host Settings</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Struct</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody><tr id="fnectrynfriend">
+<td data-r="Struct"><code>FNectrynFriend</code></td>
+<td data-r="Fields">Friend Id, Display Name, Nickname, Tag, Presence, Status Text, Joinable, Full, From Nectryn, From Platforms, Unread Messages</td>
+</tr>
+<tr id="fnectrynfriendrequest">
+<td data-r="Struct"><code>FNectryn<wbr>Friend<wbr>Request</code></td>
+<td data-r="Fields">Friend Id, Display Name, Incoming, Sent At</td>
+</tr>
+<tr id="fnectrynblockedplayer">
+<td data-r="Struct"><code>FNectryn<wbr>Blocked<wbr>Player</code></td>
+<td data-r="Fields">Friend Id, Display Name</td>
+</tr>
+<tr id="fnectrynfriendsoptions">
+<td data-r="Struct"><code>FNectryn<wbr>Friends<wbr>Options</code></td>
+<td data-r="Fields">Appear Offline, Allow Requests, Import Platform Friends, Chat Enabled</td>
+</tr>
+<tr id="fnectryninvite">
+<td data-r="Struct"><code>FNectrynInvite</code></td>
+<td data-r="Fields">Invite Id, Kind, I Am Host, Other Friend Id, Other Display Name, State, Seconds Left, Carrier, Came From Platform, Current Players, Max Players</td>
+</tr>
+<tr id="fnectrynchatmessage">
+<td data-r="Struct"><code>FNectryn<wbr>Chat<wbr>Message</code></td>
+<td data-r="Fields">Message Id, Friend Id, Display Name, Text, Sent At, From Me, Was Offline, Channel, Proof (an advanced pin; only <code>Report - Send</code> needs it)</td>
+</tr>
+<tr id="fnectrynplatformfriend">
+<td data-r="Struct"><code>FNectryn<wbr>Platform<wbr>Friend</code></td>
+<td data-r="Fields">Platform, Platform Id, Display Name, Playing This Game</td>
+</tr>
+<tr id="fnectrynimagerow">
+<td data-r="Struct"><code>FNectryn<wbr>Image<wbr>Row</code></td>
+<td data-r="Fields">Image Id, Texture, Url</td>
+</tr>
+<tr id="fnectrynsessionvariable">
+<td data-r="Struct"><code>FNectryn<wbr>Session<wbr>Variable</code></td>
+<td data-r="Fields">Variable Name, Variable Type, Float Value, Int Value, String Value, Bool Value, Image Value</td>
+</tr>
+<tr id="fnectrynsessioninfoinput">
+<td data-r="Struct"><code>FNectryn<wbr>Session<wbr>Info<wbr>Input</code></td>
+<td data-r="Fields">Session Name, Max Players, Custom Variables, Listed, Access, Password, Allow Join By Code</td>
+</tr>
+<tr id="fnectrynsessioninfooutput">
+<td data-r="Struct"><code>FNectryn<wbr>Session<wbr>Info<wbr>Output</code></td>
+<td data-r="Fields">Session Name, Session Index, Owner User Name, Host Name, Current Players, Max Players, Ping, Distance Km, Match Score, Connect Info, Session Id, Idle, Server Verified, Host Name Checked, Host Display Name, Access, Host Is Friend, Has Password, Custom Variables</td>
+</tr>
+<tr id="fnectrynmatchcriterion">
+<td data-r="Struct"><code>FNectryn<wbr>Match<wbr>Criterion</code></td>
+<td data-r="Fields">Wanted, Rule, Priority, Required, Margin</td>
+</tr>
+<tr id="fnectrynbestsessionrequest">
+<td data-r="Struct"><code>FNectryn<wbr>Best<wbr>Session<wbr>Request</code></td>
+<td data-r="Fields">Criteria, Minimum Score, Max Attempts, Host If No Match, Host Session, Host Level, Advertise Criteria When Hosting</td>
+</tr>
+<tr id="fnectrynplatformproof">
+<td data-r="Struct"><code>FNectryn<wbr>Platform<wbr>Proof</code></td>
+<td data-r="Fields">Id Token, Nonce (Google only), Public Key Url, Signature, Salt, Timestamp, Player Id, Bundle Id</td>
+</tr>
+<tr id="fnectrynqueuerequest">
+<td data-r="Struct"><code>FNectryn<wbr>Queue<wbr>Request</code></td>
+<td data-r="Fields">Queue Name, Players, Min Players, My Attributes, Criteria, Minimum Score, Widen Every Seconds, Start Smaller After Seconds, Can Host, Host Session, Host Level, Party May Start Alone</td>
+</tr>
+<tr id="fnectrynpartymember">
+<td data-r="Struct"><code>FNectryn<wbr>Party<wbr>Member</code></td>
+<td data-r="Fields">Member Id, Nickname, Nickname Checked, Is Leader, Is Me, Ready, Can Host, State</td>
+</tr>
+<tr id="fnectrynpartyinfo">
+<td data-r="Struct"><code>FNectryn<wbr>Party<wbr>Info</code></td>
+<td data-r="Fields">Party Id, Code, Max Members, Members, I Am Leader, In Queue, Can Queue</td>
+</tr>
+<tr id="fnectrynpartyhostsettings">
+<td data-r="Struct"><code>FNectryn<wbr>Party<wbr>Host<wbr>Settings</code></td>
+<td data-r="Fields">Can Host, Host Session, Host Level</td>
+</tr>
+</tbody></table></div>
+<h2 id="115-nodes-in-a-blueprint-graph">11.5 Nodes in a Blueprint graph<a class="anc" href="#115-nodes-in-a-blueprint-graph" aria-label="Link to this section">#</a></h2>
+<p>The pictures below show the nodes as they look in a graph, one picture per group of categories.</p>
+<figure><button type="button" data-g="img/11-nodes-sessions-a-012c.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-sessions-a-012c.webp" alt="Sessions and Hosting nodes (left column)" width="600" height="654" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-sessions-b-b1ff.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-sessions-b-b1ff.webp" alt="Sessions and Hosting nodes (middle column)" width="630" height="654" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-sessions-c-05a4.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-sessions-c-05a4.webp" alt="Sessions and Hosting nodes (right column)" width="570" height="654" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-matchmaking-a-a9af.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-matchmaking-a-a9af.webp" alt="Matchmaking nodes (left column)" width="700" height="470" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-matchmaking-b-35ed.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-matchmaking-b-35ed.webp" alt="Matchmaking nodes (middle column)" width="590" height="470" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-matchmaking-c-bb5c.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-matchmaking-c-bb5c.webp" alt="Matchmaking nodes (right column)" width="510" height="470" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-account-a-24b9.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-account-a-24b9.webp" alt="Account and Player Data nodes (left column)" width="600" height="568" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-account-b-4ca8.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-account-b-4ca8.webp" alt="Account and Player Data nodes (middle column)" width="600" height="568" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-account-c-01bc.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-account-c-01bc.webp" alt="Account and Player Data nodes (right column)" width="600" height="568" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-party-a-171a.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-party-a-171a.webp" alt="Party nodes (left column)" width="600" height="416" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-party-b-46ad.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-party-b-46ad.webp" alt="Party nodes (middle column)" width="620" height="416" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-party-c-fbe4.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-party-c-fbe4.webp" alt="Party nodes (right column)" width="560" height="416" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-friends-a-3e33.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-friends-a-3e33.webp" alt="Friends and Invites nodes (left column)" width="620" height="605" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-friends-b-f666.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-friends-b-f666.webp" alt="Friends and Invites nodes (middle column)" width="620" height="605" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-nodes-friends-c-0963.webp" aria-label="Enlarge the picture"><img src="img/11-nodes-friends-c-0963.webp" alt="Friends and Invites nodes (right column)" width="560" height="605" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-events-bound-a-6f97.webp" aria-label="Enlarge the picture"><img src="img/11-events-bound-a-6f97.webp" alt="The WB_ServerList graph of the starter screens: Event Construct calls Find Game Sessions (Max Search Results 10), then Set Active Widget Index, then Bind Event to On Find Sessions Complete wired to the custom event ShowFoundServers (left)" width="600" height="600" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-events-bound-b-8048.webp" aria-label="Enlarge the picture"><img src="img/11-events-bound-b-8048.webp" alt="The WB_ServerList graph of the starter screens: Event Construct calls Find Game Sessions (Max Search Results 10), then Set Active Widget Index, then Bind Event to On Find Sessions Complete wired to the custom event ShowFoundServers (middle)" width="605" height="600" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/11-events-bound-c-8b51.webp" aria-label="Enlarge the picture"><img src="img/11-events-bound-c-8b51.webp" alt="The WB_ServerList graph of the starter screens: Event Construct calls Find Game Sessions (Max Search Results 10), then Set Active Widget Index, then Bind Event to On Find Sessions Complete wired to the custom event ShowFoundServers (right)" width="590" height="600" loading="lazy" decoding="async"></button></figure>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="dedicated-servers.html" rel="prev"><small>Previous</small>10. Dedicated Servers</a><a class="prox" href="console-commands-and-command-line-switches.html" rel="next"><small>Next</small>12. Console Commands and Command-Line Switches</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#111-how-to-find-the-nodes">11.1 How to find the nodes</a></li><li><a href="#112-async-nodes-and-events">11.2 Async nodes and events</a></li><li><a href="#113-nodes-and-events-by-category">11.3 Nodes and events by category</a></li><li class="n4"><a href="#nectryn">Nectryn</a></li><li class="n4"><a href="#nectryntexts">Nectryn|Texts</a></li><li class="n4"><a href="#nectrynevents">Nectryn|Events</a></li><li class="n4"><a href="#nectrynhosting">Nectryn|Hosting</a></li><li class="n4"><a href="#nectrynsessions">Nectryn|Sessions</a></li><li class="n4"><a href="#nectrynconnection">Nectryn|Connection</a></li><li class="n4"><a href="#nectrynrejoin">Nectryn|Rejoin</a></li><li class="n4"><a href="#nectrynmatchmaking">Nectryn|Matchmaking</a></li><li class="n4"><a href="#nectrynmatchmakingbest-session">Nectryn|Matchmaking|Best Session</a></li><li class="n4"><a href="#nectrynmatchmakingqueue">Nectryn|Matchmaking|Queue</a></li><li class="n4"><a href="#nectrynaccount">Nectryn|Account</a></li><li class="n4"><a href="#nectrynimages">Nectryn|Images</a></li><li class="n4"><a href="#nectrynplayer-data">Nectryn|Player Data</a></li><li class="n4"><a href="#nectrynparty">Nectryn|Party</a></li><li class="n4"><a href="#nectrynchat">Nectryn|Chat</a></li><li class="n4"><a href="#nectrynchat-panel">Nectryn|Chat Panel</a></li><li class="n4"><a href="#nectrynlobby">Nectryn|Lobby</a></li><li class="n4"><a href="#nectrynscreens">Nectryn|Screens</a></li><li class="n4"><a href="#nectrynscreen-style">Nectryn|Screen Style</a></li><li class="n4"><a href="#nectrynfriends">Nectryn|Friends</a></li><li class="n4"><a href="#nectryninvites">Nectryn|Invites</a></li><li class="n4"><a href="#nectrynplatforms">Nectryn|Platforms</a></li><li class="n4"><a href="#nectrynpresence">Nectryn|Presence</a></li><li class="n4"><a href="#nectrynvoice">Nectryn|Voice</a></li><li class="n4"><a href="#nectryntesting">Nectryn|Testing</a></li><li><a href="#114-enums-and-structs">11.4 Enums and structs</a></li><li><a href="#115-nodes-in-a-blueprint-graph">11.5 Nodes in a Blueprint graph</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

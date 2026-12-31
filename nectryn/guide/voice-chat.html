@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Chat · Nectryn guide</title>
+<meta name="description" content="Nectryn gives a game Unreal&#x27;s own voice chat. The voice travels over the same connection as the game: directly between the players, or through the table&#x27;s…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/voice-chat.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Voice Chat · Nectryn guide"><meta property="og:description" content="Nectryn gives a game Unreal&#x27;s own voice chat. The voice travels over the same connection as the game: directly between the players, or through the table&#x27;s…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/voice-chat.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html" aria-current="page">18. Voice Chat</a><ul><li><a href="#181-turning-voice-on">18.1 Turning voice on</a></li><li><a href="#182-settings">18.2 Settings</a></li><li><a href="#183-what-your-game-must-do-about-the-open-microphone">18.3 What your game must do about the open microphone</a></li><li><a href="#184-blueprint-nodes">18.4 Blueprint nodes</a></li><li><a href="#185-security-and-privacy">18.5 Security and privacy</a></li><li><a href="#186-cost-and-delay-through-the-relay">18.6 Cost and delay through the relay</a></li><li><a href="#187-volume-of-each-player-and-voices-that-fade-with-distance">18.7 Volume of each player, and voices that fade with distance</a></li></ul></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="18-voice-chat">18. Voice Chat</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#181-turning-voice-on">18.1 Turning voice on</a></li><li><a href="#182-settings">18.2 Settings</a></li><li><a href="#183-what-your-game-must-do-about-the-open-microphone">18.3 What your game must do about the open microphone</a></li><li><a href="#184-blueprint-nodes">18.4 Blueprint nodes</a></li><li><a href="#185-security-and-privacy">18.5 Security and privacy</a></li><li><a href="#186-cost-and-delay-through-the-relay">18.6 Cost and delay through the relay</a></li><li><a href="#187-volume-of-each-player-and-voices-that-fade-with-distance">18.7 Volume of each player, and voices that fade with distance</a></li></ul></details><!--g--><p>Nectryn gives a game Unreal&#39;s own voice chat. The voice travels over the same connection as the game: directly between the players, or through the table&#39;s relay when they cannot reach each other (<a href="connection.html#5-connection">Section 5</a>), and it is encrypted only when the game&#39;s own connection is: on a verified dedicated server, not on a match hosted by a player (<a href="connection.html#58-encrypted-join">Section 5.8</a>). There is no other voice server, no other port and no other account.</p>
+<p id="voice-is-off-by-default"><strong>Voice is off by default.</strong> A game that does not turn it on has no voice at all: no voice interface, no counters, nothing in the log.</p>
+<blockquote class="aviso">
+<p><strong>Warning: the microphone is open by default.</strong> With voice on and <code>Push To Talk</code> off, a player&#39;s microphone is live for everyone in the match from the moment the player is in it, with no key to press. Your game must (1) tell the player before the match, ideally the first time they enter, (2) show who is talking, and (3) offer a mute. Or turn <code>Push To Talk</code> on. Details in 18.3.</p>
+</blockquote>
+<blockquote>
+<p><strong>Relay and voice.</strong> The relay (<code>Enable Relay Fallback</code>, <a href="configuration.html#36-relay-hole-punch-direct-attempt-and-relay">Section 3.6</a>) is <strong>off by default</strong> in the plugin, so that it does not use up the Cloudflare free plan for nothing. Voice through the relay follows that switch (<a href="#182-settings">18.2</a>), so with the defaults, players who can only reach each other through the relay cannot join at all, and so they have no voice either. Players who connect directly or by hole punch are not affected.</p>
+</blockquote>
+<h2 id="181-turning-voice-on">18.1 Turning voice on<a class="anc" href="#181-turning-voice-on" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open <strong>Project Settings → Plugins → Nectryn</strong>, category <strong>Voice</strong>, and tick <strong>Enable Voice</strong>.</li>
+<li>The Editor writes <code>[Voice]</code> with <code>bEnabled=True</code> into <code>Config\Default<wbr>Engine.<wbr>ini</code> and leaves the rest of the file alone. If the file is read-only or locked, the Output Log says so and you add that line yourself.</li>
+<li><strong>Close and reopen the Editor.</strong> Unreal&#39;s voice module reads that line only at start-up.</li>
+<li>Check that <code>Default<wbr>Engine.<wbr>ini</code> has <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code> under <code>[Online<wbr>Subsystem]</code> (<a href="installation.html#23-the-lines-in-configdefaultengineini">Section 2.3</a>). Without it the log says voice needs it, and there is no voice.</li>
+</ol>
+<h2 id="182-settings">18.2 Settings<a class="anc" href="#182-settings" aria-label="Link to this section">#</a></h2>
+<p>All four are in category <strong>Voice</strong> of the Nectryn settings (<a href="configuration.html#31-where-the-settings-live">Section 3.1</a>).</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Setting"><strong>Enable Voice</strong> (<code>bEnableVoice</code>)</td>
+<td data-r="Default">off</td>
+<td data-r="What it does">Turns voice on. Off: Nectryn has no voice interface at all.</td>
+</tr>
+<tr>
+<td data-r="Setting"><strong>Push To Talk</strong> (<code>b<wbr>Voice<wbr>Push<wbr>To<wbr>Talk</code>)</td>
+<td data-r="Default">off</td>
+<td data-r="What it does">Off: open microphone. On: the player starts silent and speaks only after the game calls <code>Voice - Start Talking</code>.</td>
+</tr>
+<tr>
+<td data-r="Setting"><strong>Voice Over Relay</strong> (<code>b<wbr>Voice<wbr>Over<wbr>Relay</code>)</td>
+<td data-r="Default">on</td>
+<td data-r="What it does">Whether voice may pass through the table&#39;s relay. It only counts while <strong>Enable Relay Fallback</strong> (category Relay) is also on: voice follows the general relay permission. Off, or relay off: players who can only reach each other through the relay play without voice.</td>
+</tr>
+<tr>
+<td data-r="Setting"><strong>Max Voice Kilobytes Per Second</strong> (<code>Max<wbr>Voice<wbr>Kilobytes<wbr>Per<wbr>Second</code>)</td>
+<td data-r="Default">8 (at least 1)</td>
+<td data-r="What it does">The most voice the host accepts from one player each second. The rest of that second is dropped.</td>
+</tr>
+</tbody></table></div>
+<p>So voice through the relay needs three switches: Enable Voice, Voice Over Relay and Enable Relay Fallback.</p>
+<blockquote>
+<p><strong>Voice Over Relay is on by default for now, and this default may change.</strong> Treat it as provisional and set it explicitly in your project if you depend on it.</p>
+</blockquote>
+<p>The relay has bigger limits for voice, but only for the games the table owner has put in a list (<code>NECTRYN_<wbr>RELAY_<wbr>VOICE_<wbr>GAMES</code>). If your game uses voice through the relay, ask the owner of your table to add your Game Id (<a href="the-session-table.html#1317-relay-rooms-of-4-and-8-players-and-the-limit-for-voice-games">Section 13.17</a>).</p>
+<h2 id="183-what-your-game-must-do-about-the-open-microphone">18.3 What your game must do about the open microphone<a class="anc" href="#183-what-your-game-must-do-about-the-open-microphone" aria-label="Link to this section">#</a></h2>
+<p>When voice is on and Push To Talk is off:</p>
+<ol>
+<li><strong>Tell the player</strong>, in the game, before the match and preferably the first time they enter one.</li>
+<li><strong>Show who is talking</strong>, with the event <code>On Player Talking Changed</code> (and <code>Voice - Is Player Talking</code> to read the state of one player).</li>
+<li><strong>Offer a mute</strong>: <code>Voice - Mute Player</code> (stop hearing someone) and <code>Voice - Stop Talking</code> (silence your own microphone).</li>
+<li>Or <strong>turn Push To Talk on</strong>, and call <code>Voice - Start Talking</code> when the key goes down and <code>Voice - Stop Talking</code> when it comes up.</li>
+</ol>
+<p>The Editor writes a warning to the Output Log when you turn voice on with an open microphone, and the game writes one line per run: <code>Nectryn voice: open microphone (Push To Talk is off): the local microphone is live for everyone in the match</code>.</p>
+<p>A dedicated server carries the voice between players and never speaks: it has no local player, opens no microphone and does not write that line.</p>
+<h2 id="184-blueprint-nodes">18.4 Blueprint nodes<a class="anc" href="#184-blueprint-nodes" aria-label="Link to this section">#</a></h2>
+<p>All are in category <strong>Nectryn|Voice</strong>, on the Nectryn subsystem. With voice off none of them does anything, and the ones that ask a question answer false.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="voice-is-available">
+<td data-r="Node"><code>Voice - Is Available</code></td>
+<td data-r="What it does">True when voice works in this game: Enable Voice is on and Unreal&#39;s voice interface started.</td>
+</tr>
+<tr id="voice-start-talking-voice-stop-talking">
+<td data-r="Node"><code>Voice - Start Talking</code> / <code>Voice - Stop Talking</code></td>
+<td data-r="What it does">Opens or closes this player&#39;s microphone toward the match.</td>
+</tr>
+<tr id="voice-is-talking">
+<td data-r="Node"><code>Voice - Is Talking</code></td>
+<td data-r="What it does">Whether this player&#39;s own microphone is being heard right now.</td>
+</tr>
+<tr id="voice-is-player-talking-player-state">
+<td data-r="Node"><code>Voice - Is Player Talking</code> (Player State)</td>
+<td data-r="What it does">Whether that player, this one included, is talking right now.</td>
+</tr>
+<tr id="voice-mute-player-voice-unmute-player-player-state">
+<td data-r="Node"><code>Voice - Mute Player</code> / <code>Voice - Unmute Player</code> (Player State)</td>
+<td data-r="What it does">Stops (or resumes) hearing that player. It also tells the host not to send that player&#39;s voice to this game.</td>
+</tr>
+<tr id="voice-is-player-muted-player-state">
+<td data-r="Node"><code>Voice - Is Player Muted</code> (Player State)</td>
+<td data-r="What it does">Whether this game has that player muted.</td>
+</tr>
+<tr id="event-on-player-talking-changed">
+<td data-r="Node">Event <code>On Player Talking Changed</code></td>
+<td data-r="What it does">A player (this one included) started or stopped talking.</td>
+</tr>
+</tbody></table></div>
+<h2 id="185-security-and-privacy">18.5 Security and privacy<a class="anc" href="#185-security-and-privacy" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The host checks whose voice packet each one is. If the sender written in the packet is not the owner of the connection it came on, the packet is dropped. Nobody can speak with another player&#39;s voice.</li>
+<li>That check, the relay rule and the per-second limit all happen before Unreal reads the packet, so a forged packet never reaches the host&#39;s voice code and is never passed on.</li>
+<li><code>Max Voice Kilobytes Per Second</code> is per player: someone who sends too much loses only the excess.</li>
+<li>With <code>Voice Over Relay</code> off, or <code>Enable Relay Fallback</code> off, no voice packet leaves through the relay in either direction, and the host drops what arrives that way.</li>
+<li>Nothing is recorded. Nectryn writes no sound to any file and no audio bytes to the log.</li>
+<li>Once a minute the host writes to the log how many voice packets and bytes arrived and how many were dropped (by sender, by limit and by relay). Numbers only, never audio.</li>
+</ul>
+<h2 id="186-cost-and-delay-through-the-relay">18.6 Cost and delay through the relay<a class="anc" href="#186-cost-and-delay-through-the-relay" aria-label="Link to this section">#</a></h2>
+<p>Measured on 1 December 2026 (Unreal 5.5, two games without a window on one PC, the table running locally as the relay). On the internet each trip to the relay also adds the distance from the players to Cloudflare, so real numbers are these <strong>plus</strong> that distance.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Measure">Voice round trip through the relay (average / worst)</td>
+<td data-r="Value">21.1 ms / 141.6 ms</td>
+</tr>
+<tr>
+<td data-r="Measure">Game round trip through the same relay (average / worst)</td>
+<td data-r="Value">14.8 ms / 46.4 ms</td>
+</tr>
+<tr>
+<td data-r="Measure">Voice round trip, direct (average / worst)</td>
+<td data-r="Value">9.8 ms / 34.7 ms</td>
+</tr>
+</tbody></table></div>
+<p>Through the relay, voice arrives about 6 ms later than it would directly, and it follows the game&#39;s own delay because it rides in the same packets. The voice adds few relay messages, but it multiplies the bytes, because the host forwards each player&#39;s voice to all the others. The message limits of a relay room, and the larger limits for voice games, are in <a href="the-session-table.html#1317-relay-rooms-of-4-and-8-players-and-the-limit-for-voice-games">Section 13.17</a>.</p>
+<blockquote>
+<p><strong>Not yet checked by ear.</strong> The tests prove that voice packets arrive, are checked and stop when they should. Nobody has yet listened with two PCs, real microphones and headphones to judge clarity, echo and cuts. Do that before you ship.</p>
+</blockquote>
+<h2 id="187-volume-of-each-player-and-voices-that-fade-with-distance">18.7 Volume of each player, and voices that fade with distance<a class="anc" href="#187-volume-of-each-player-and-voices-that-fade-with-distance" aria-label="Link to this section">#</a></h2>
+<p>Nectryn has no node for this. Everybody in the match hears everybody else at the same volume, wherever they stand, unless you mute someone. Unreal&#39;s own component <strong>VOIP Talker</strong> can change how each voice is played, and Nectryn&#39;s voice goes through the part of Unreal that reads it.</p>
+<blockquote>
+<p><strong>Not tested with Nectryn.</strong> We read this in Unreal&#39;s code and have not run it in a match. Try it with two PCs before you count on it.</p>
+</blockquote>
+<p id="voices-that-fade-with-distance"><strong>Voices that fade with distance</strong></p>
+<ol>
+<li>Add the <strong>VOIP Talker</strong> component to your character.</li>
+<li>When the character has its Player State, call <strong>Register with Player State</strong> on the component, on every player&#39;s game. Check that the Player State is valid first: with an empty one the game closes with an error.</li>
+<li>In the component&#39;s <strong>Settings</strong>, set <strong>Component to Attach To</strong> to the character&#39;s mesh and <strong>Attenuation Settings</strong> to a Sound Attenuation asset, which says how far the voice reaches.</li>
+</ol>
+<p id="volume-of-one-player"><strong>Volume of one player</strong></p>
+<p>Make a Blueprint child of <strong>VOIP Talker</strong> and use that one in step 1. Its event <strong>Begin Talking</strong> gives you the <strong>Audio Component</strong> of the voice: call <strong>Set Volume Multiplier</strong> on it, with the volume the player chose. The event runs each time that player starts to talk.</p>
+<blockquote>
+<p><strong>Distance is not privacy.</strong> The voice still travels to every player in the match, and only its sound is lowered. For somebody who must not be heard at all, use <code>Voice - Mute Player</code>: the host then stops sending that voice to this game.</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="faq-and-troubleshooting.html" rel="prev"><small>Previous</small>17. FAQ and Troubleshooting</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#181-turning-voice-on">18.1 Turning voice on</a></li><li><a href="#182-settings">18.2 Settings</a></li><li><a href="#183-what-your-game-must-do-about-the-open-microphone">18.3 What your game must do about the open microphone</a></li><li><a href="#184-blueprint-nodes">18.4 Blueprint nodes</a></li><li><a href="#185-security-and-privacy">18.5 Security and privacy</a></li><li><a href="#186-cost-and-delay-through-the-relay">18.6 Cost and delay through the relay</a></li><li><a href="#187-volume-of-each-player-and-voices-that-fade-with-distance">18.7 Volume of each player, and voices that fade with distance</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

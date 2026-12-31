@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Nectryn guide</title>
+<meta name="description" content="Encrypted joins to a dedicated server and &quot;Sign in with Google&quot; are compiled only for Windows, Mac and Linux. The NectrynSteam module is allowed only on…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/installation.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Installation · Nectryn guide"><meta property="og:description" content="Encrypted joins to a dedicated server and &quot;Sign in with Google&quot; are compiled only for Windows, Mac and Linux. The NectrynSteam module is allowed only on…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/installation.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html" aria-current="page">2. Installation</a><ul><li><a href="#21-requirements">2.1 Requirements</a></li><li><a href="#22-copy-the-plugin-into-your-project">2.2 Copy the plugin into your project</a></li><li><a href="#23-the-lines-in-configdefaultengineini">2.3 The lines in Config\DefaultEngine.ini</a></li><li><a href="#24-check-that-it-works">2.4 Check that it works</a></li><li><a href="#25-the-optional-nectrynsteam-module">2.5 The optional NectrynSteam module</a></li><li><a href="#26-packaging-notes">2.6 Packaging notes</a></li><li><a href="#27-common-install-problems">2.7 Common install problems</a></li><li><a href="#28-coming-from-steam-eos-or-advanced-sessions">2.8 Coming from Steam, EOS or Advanced Sessions</a></li><li><a href="#29-add-the-starter-screens">2.9 Add the starter screens</a></li><li><a href="#210-update-to-a-new-version">2.10 Update to a new version</a></li></ul></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="2-installation">2. Installation</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#21-requirements">2.1 Requirements</a></li><li><a href="#22-copy-the-plugin-into-your-project">2.2 Copy the plugin into your project</a></li><li><a href="#23-the-lines-in-configdefaultengineini">2.3 The lines in Config\DefaultEngine.ini</a></li><li><a href="#24-check-that-it-works">2.4 Check that it works</a></li><li><a href="#25-the-optional-nectrynsteam-module">2.5 The optional NectrynSteam module</a></li><li><a href="#26-packaging-notes">2.6 Packaging notes</a></li><li><a href="#27-common-install-problems">2.7 Common install problems</a></li><li><a href="#28-coming-from-steam-eos-or-advanced-sessions">2.8 Coming from Steam, EOS or Advanced Sessions</a></li><li class="n4"><a href="#what-you-give-up">What you give up</a></li><li class="n4"><a href="#step-by-step">Step by step</a></li><li class="n4"><a href="#which-node-replaces-which">Which node replaces which</a></li><li><a href="#29-add-the-starter-screens">2.9 Add the starter screens</a></li><li class="n4"><a href="#two-looks">Two looks</a></li><li class="n4"><a href="#change-from-one-look-to-the-other">Change from one look to the other</a></li><li class="n4"><a href="#without-opening-the-editor">Without opening the Editor</a></li><li><a href="#210-update-to-a-new-version">2.10 Update to a new version</a></li></ul></details><!--g--><h2 id="21-requirements">2.1 Requirements<a class="anc" href="#21-requirements" aria-label="Link to this section">#</a></h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r=""><strong>Engine versions</strong></td>
+<td data-r="">Unreal Engine <strong>5.5</strong>, <strong>5.8</strong> and <strong>5.9</strong>. The same plugin folder builds on all three; the build file picks the right encryption module for each engine by itself.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Plugin dependencies</strong></td>
+<td data-r=""><code>Online<wbr>Subsystem</code>, <code>Online<wbr>Subsystem<wbr>Utils</code> and <code>AESGCMHandler<wbr>Component</code> (all ship with the engine). The <code>.uplugin</code> turns them on for you.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Platforms</strong></td>
+<td data-r="">See the platform table below.</td>
+</tr>
+<tr>
+<td data-r=""><strong>Project type</strong></td>
+<td data-r="">Blueprint or C++. The plugin contains C++ modules. From Fab it comes compiled, so you can work in the Editor without a compiler; the zip with source code only needs a C++ toolchain on the machine that builds: on Windows, Visual Studio (the free Community edition is enough) with <strong>Desktop development with C++</strong> and <strong>Game development with C++</strong> ticked in its installer. <strong>To package the game you need that toolchain in both cases</strong>, also in a project made only of Blueprints: Unreal compiles the game&#39;s program when the project uses a plugin with code.</td>
+</tr>
+<tr>
+<td data-r=""><strong>A session table</strong></td>
+<td data-r="">Needed at run time, not at install time. <a href="#24-check-that-it-works">Section 2.4</a> starts one on your own PC, and <a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a> publishes it.</td>
+</tr>
+</tbody></table></div>
+<p id="platforms"><strong>Platforms</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Platform">Windows 64-bit (Editor, game, listen server, dedicated server)</td>
+<td data-r="Status">Tested</td>
+</tr>
+<tr>
+<td data-r="Platform">Linux 64-bit, dedicated server</td>
+<td data-r="Status">Tested with an earlier version only (a packaged server in the cloud, joined from Windows players). The newer code was compiled for Linux, last with version 1.6.0 (Unreal 5.5), but not run there. Test your own server before you launch.</td>
+</tr>
+<tr>
+<td data-r="Platform">Linux 64-bit, game client</td>
+<td data-r="Status">Tested with version 1.6.0 only, in packaged Development games on Unreal Engine 5.8 (Ubuntu 24.04 inside Windows, WSL2): two games opened, found, joined and left rooms, made a player account and read it back, and used the written chat. Not tested on Linux: version 1.7.0, Unreal 5.5 and 5.9, encrypted joins, Steam and the Linux version of the Unreal Editor.</td>
+</tr>
+<tr>
+<td data-r="Platform">Mac</td>
+<td data-r="Status">Not supported in this version (never built or tested)</td>
+</tr>
+<tr>
+<td data-r="Platform">Android, iOS</td>
+<td data-r="Status">Not supported in this version (never built or tested)</td>
+</tr>
+<tr>
+<td data-r="Platform">Consoles</td>
+<td data-r="Status">Not supported</td>
+</tr>
+</tbody></table></div>
+<p>Encrypted joins to a dedicated server and &quot;Sign in with Google&quot; are compiled only for Windows, Mac and Linux. The <code>NectrynSteam</code> module is allowed only on Windows and Linux and is left out of Server targets.</p>
+<h2 id="22-copy-the-plugin-into-your-project">2.2 Copy the plugin into your project<a class="anc" href="#22-copy-the-plugin-into-your-project" aria-label="Link to this section">#</a></h2>
+<p id="from-fab"><strong>From Fab:</strong> install it to your engine from the Epic Games Launcher, open the project, and go straight to step 4. There is nothing to copy or build.</p>
+<p id="from-the-zip"><strong>From the zip:</strong></p>
+<ol>
+<li>Close the Unreal Editor.</li>
+<li>Copy the whole <code>Nectryn</code> folder (the one that contains <code>Nectryn.<wbr>uplugin</code>) into your project&#39;s <code>Plugins</code> folder, so you end up with <code>Your<wbr>Project\Plugins\Nectryn\Nectryn.<wbr>uplugin</code>. Create the <code>Plugins</code> folder if it does not exist. Keep the plugin&#39;s <code>Source</code>, <code>Config</code>, <code>Content</code> and <code>Resources</code> folders and the <code>.uplugin</code> file. The <code>Table</code> folder is the session table; you copy it out of the plugin when you set the table up (<a href="the-session-table.html#131-what-is-in-the-table-folder">Section 13.1</a>).</li>
+<li>Only for a project with C++ code (one with a <code>Source</code> folder): right-click your <code>.uproject</code> file and choose <strong>Generate Visual Studio project files</strong>. This makes the new plugin part of the solution. A project made only of Blueprints skips this step; Unreal would answer that there is no code.</li>
+<li>Open the project. Open <strong>Edit → Plugins</strong>, search for <code>Nectryn</code> (its category is <strong>Networking</strong>), tick it, and restart when asked. The plugin starts turned off in a project that does not list it yet.</li>
+<li>The editor offers to build the missing modules; accept. The first build takes a few minutes.</li>
+</ol>
+<figure><button type="button" data-g="img/02-plugins-window-7c81.webp" aria-label="Enlarge the picture"><img src="img/02-plugins-window-7c81.webp" alt="The Plugins window with Nectryn enabled" width="910" height="137" loading="lazy" decoding="async"></button></figure>
+<p>Once the plugin is on, the Editor&#39;s <strong>Help</strong> menu gains a <strong>Nectryn</strong> section with <strong>Nectryn User Guide</strong>, which opens this guide as a PDF (it ships in the plugin&#39;s <code>Docs</code> folder).</p>
+<figure><button type="button" data-g="img/02-help-menu-07fd.webp" aria-label="Enlarge the picture"><img src="img/02-help-menu-07fd.webp" alt="Help → Nectryn User Guide in the Editor" width="727" height="587" loading="lazy" decoding="async"></button></figure>
+<p>You can also enable it by hand in the <code>.uproject</code> file:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>JSON</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="k">&quot;Plugins&quot;</span>: [
+    { <span class="k">&quot;Name&quot;</span>: <span class="s">&quot;Nectryn&quot;</span>, <span class="k">&quot;Enabled&quot;</span>: <span class="n">true</span> }
+]</code></pre></div>
+<blockquote>
+<p><strong>Note: why the plugin has its own <code>Config\Engine.<wbr>ini</code>.</strong> The plugin carries a two-line <code>Config\Engine.<wbr>ini</code> with <code>[Online<wbr>Subsystem]</code> and <code>+Module<wbr>Redirects=(Nectryn=<wbr>Nectryn)</code>. Unreal merges it before loading online services, which is what makes <code>Nectryn</code> a valid name for <code>Default<wbr>Platform<wbr>Service</code> (next section). You do not need to copy it.</p>
+</blockquote>
+<blockquote>
+<p><strong>Note: upgrading from an older copy.</strong> Delete <code>Binaries</code> and <code>Intermediate</code> inside the plugin folder before you copy the new version in, then regenerate project files. Old compiled files mixed with new source are the usual cause of &quot;module could not be loaded&quot; messages. <a href="#210-update-to-a-new-version">Section 2.10</a> has all the steps, with the table and the game you already published.</p>
+</blockquote>
+<h2 id="23-the-lines-in-configdefaultengineini">2.3 The lines in <code>Config\Default<wbr>Engine.<wbr>ini</code><a class="anc" href="#23-the-lines-in-configdefaultengineini" aria-label="Link to this section">#</a></h2>
+<p>Most of Nectryn is configured from <strong>Project Settings</strong> (<a href="configuration.html#3-configuration">Section 3</a>), which writes into <code>Default<wbr>Engine.<wbr>ini</code> for you. Only the lines below are edited by hand. <strong>Close the Editor before you edit the file and open it again afterwards</strong>: these lines are read when it starts.</p>
+<p id="make-nectryn-the-default-online-service"><strong>Make Nectryn the default online service.</strong> This is <strong>required if you use Unreal&#39;s standard session nodes</strong> (and recommended in every case). In <code>Config\Default<wbr>Engine.<wbr>ini</code>, under <code>[Online<wbr>Subsystem]</code>, add <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code>:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[OnlineSubsystem]</span>
+<span class="k">DefaultPlatformService</span>=Nectryn
+
+<span class="t">[OnlineSubsystemNectryn]</span>
+<span class="k">bEnabled</span>=<span class="n">true</span></code></pre></div>
+<p><code>Native<wbr>Platform<wbr>Service=<wbr>Steam</code> is a separate line that only matters when you also ship on Steam (<a href="#25-the-optional-nectrynsteam-module">Section 2.5</a>); leave it out otherwise. With <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code>, Unreal&#39;s own session nodes (Create Session, Find Sessions, Join Session, Destroy Session), <em>Is Logged In</em> and the unique net id all go through Nectryn. Without it Nectryn still works through its own nodes (the ones in the <strong>Nectryn</strong> categories, <a href="blueprint-reference.html#11-blueprint-reference">Section 11</a>), but anything that asks Unreal for &quot;the default&quot; gets the empty <code>NULL</code> service. The plugin never sets <code>Default<wbr>Platform<wbr>Service</code> on its own (only the <strong>Set for Me</strong> button of <a href="#29-add-the-starter-screens">Section 2.9</a> does, and only when it is empty or <code>Null</code>), so a project that uses Steam or EOS as its default keeps them, and Nectryn works next to them.</p>
+<p>On start-up the log has one line that tells you which case you are in. If Nectryn is the default you will see <code>Nectryn is the default online subsystem</code>; if the default is <code>NULL</code> the plugin suggests switching.</p>
+<p id="point-the-plugin-at-your-table"><strong>Point the plugin at your table.</strong> Either use the <strong>Server Address</strong> field in Project Settings (recommended) or write it by hand and keep the quotes:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[/Script/Nectryn.NectrynSettings]</span>
+<span class="k">ServerApiUrl</span>=<span class="s">&quot;https://your-table.example.com/api&quot;</span>
+<span class="k">GameId</span>=YourGame</code></pre></div>
+<blockquote class="aviso">
+<p><strong>Warning: quotes are not optional here.</strong> Without quotes Unreal cuts everything after <code>//</code> as if it were a comment and the address becomes <code>https:</code>. The plugin writes a warning in the log when it sees this. Project Settings always save the quotes for you.</p>
+</blockquote>
+<p id="net-driver"><strong>Net driver.</strong> Nothing to add. When <em>Enable Hole Punch</em> or <em>Enable Relay Fallback</em> is on (hole punch is on by default), the plugin replaces the stock <code>GameNetDriver</code> with its own driver at start-up, which falls back to the stock driver if needed. If your project already uses a custom game net driver, the plugin leaves it alone, logs a warning and neither hole punch nor relay will be used.</p>
+<p id="server-port"><strong>Server port.</strong> The game port is normally 7777 (<code>[URL] Port=7777</code>). You normally leave <code>Game Port</code> in Project Settings alone: the table gets the port the game really opens, even when another program already holds 7777. If your router forwards a different port to the game, see <code>-NectrynPort=</code> in <a href="configuration.html#34-hosting">Section 3.4</a>.</p>
+<h2 id="24-check-that-it-works">2.4 Check that it works<a class="anc" href="#24-check-that-it-works" aria-label="Link to this section">#</a></h2>
+<p id="start-the-session-table-on-your-pc"><strong>Start the session table on your PC.</strong> The plugin already points at it, so there is no address to change.</p>
+<ol>
+<li>Install <a href="https://nodejs.org" rel="noopener">Node.js</a> 22.18 or newer.</li>
+<li>Copy the plugin&#39;s <code>Table</code> folder to a place <strong>outside</strong> the plugin and the project, for example <code>MyGame-Table</code>. (From Fab, the plugin is inside the engine, under <code>Engine\Plugins\Marketplace</code>.)</li>
+<li>Open the copy in File Explorer, click the address bar at the top, type <code>cmd</code> and press Enter. In the window that opens, run the first line, wait until it finishes, and run the second:</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>npm install
+npm run dev</code></pre></div>
+<ol start="4">
+<li>When it says <code>Ready on http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:<wbr>8787</code>, the table is running. Leave the window open.</li>
+</ol>
+<p id="try-the-plugin"><strong>Try the plugin.</strong></p>
+<ol>
+<li>Open any map and press <strong>Play</strong> (a Play In Editor window is enough).</li>
+<li>Open the console with the <code>~</code> key and type <code>Nectryn.<wbr>Identity</code>. The log prints the default online service, which should be <code>Nectryn</code>, your player id and your nickname.</li>
+<li>Type <code>Nectryn.Table check</code>, wait a second, and type <code>Nectryn.Table</code>. It must say <code>the table is Online</code>. If it does not, first look at the table&#39;s window: it must still show <code>Ready on</code>, with no error after it. Only then check <strong>Server Address</strong> (<a href="configuration.html#32-master-server-the-table-address">Section 3.2</a>); it must end in <code>/api</code>.</li>
+</ol>
+<p>While the table is on your own PC, a yellow <strong>Nectryn:</strong> line can appear on the screen when you host, saying that other players cannot reach it. That is expected now, and it goes away when you publish the table (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>).</p>
+<figure><button type="button" data-g="img/02-console-identity-b765-g.webp" aria-label="Enlarge the picture"><img src="img/02-console-identity-b765.webp" alt="Output Log after Nectryn.Identity and Nectryn.Table" width="1100" height="421" loading="lazy" decoding="async"></button></figure>
+<p id="no-menu-yet"><strong>No menu yet?</strong> <a href="#29-add-the-starter-screens">Section 2.9</a> puts working screens into your project. It is the quickest way to see two copies of the game find each other.</p>
+<blockquote>
+<p><strong>Tip: let an AI assistant help.</strong> <code>Nectryn_<wbr>AI_<wbr>Guide.<wbr>md</code> is one file with every Nectryn node, event and type and the right order of the calls. Give it to ChatGPT, Claude or another assistant, then say what you want to build; it keeps the assistant from inventing nodes.</p>
+</blockquote>
+<h2 id="25-the-optional-nectrynsteam-module">2.5 The optional <code>NectrynSteam</code> module<a class="anc" href="#25-the-optional-nectrynsteam-module" aria-label="Link to this section">#</a></h2>
+<p><code>NectrynSteam</code> is a second module inside the same plugin. It talks to the Steamworks client and gives Nectryn:</p>
+<ul>
+<li>the player&#39;s <strong>Steam friends</strong> who also play the game (imported into the Nectryn friend list once both sides list each other);</li>
+<li><strong>Steam invites</strong> and Steam&#39;s &quot;Join Game&quot; in the friend list, through the in-game list or Steam&#39;s overlay;</li>
+<li><strong>Sign in with Steam</strong>, linked to the player account.</li>
+</ul>
+<p>It is not needed for anything else. A game that never ships on Steam can leave it alone: if Steam is not running the module simply reports that Steam is unavailable and everything else works.</p>
+<p>What it needs, besides <strong>Use Player Data</strong> turned on in Project Settings (<a href="configuration.html#38-player-data-and-account">Section 3.8</a>), without which there are no friends:</p>
+<ol>
+<li><strong>Steam&#39;s online subsystem enabled in your project.</strong> Enable the engine plugin <code>Online Subsystem Steam</code> (in the <code>.uproject</code> file it is called <code>Online<wbr>Subsystem<wbr>Steam</code>) and let the game run through the Steam client. If Steam is closed, Nectryn reports &quot;Steam is not running for this game&quot;.</li>
+<li><strong>An AppID</strong> in <code>[Online<wbr>Subsystem<wbr>Steam]</code>, as <code>SteamDevAppId</code>. To test without a Steam page of your own, use Valve&#39;s shared test AppID 480. Replace it with your game&#39;s real AppID when you have one.</li>
+<li>For Steam friends to be <strong>verified</strong> (so that nobody can claim to be someone else) the <em>session table</em> also needs your real AppID (<code>NECTRYN_<wbr>STEAM_<wbr>APP_<wbr>ID</code>) and your Steam publisher key as the table secret <code>NECTRYN_<wbr>STEAM_<wbr>WEBAPI_<wbr>KEY</code>, set with <code>npx wrangler secret put NECTRYN_<wbr>STEAM_<wbr>WEBAPI_<wbr>KEY</code> (<a href="the-session-table.html#134-secrets">Section 13.4</a>). With the test AppID 480 there is no publisher key, so a published table leaves the Steam import switched off.</li>
+</ol>
+<p>Example, with the test AppID:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[OnlineSubsystem]</span>
+<span class="k">DefaultPlatformService</span>=Nectryn
+<span class="k">NativePlatformService</span>=Steam
+
+<span class="t">[OnlineSubsystemSteam]</span>
+<span class="k">bEnabled</span>=<span class="n">true</span>
+<span class="k">SteamDevAppId</span>=<span class="n">480</span>
+<span class="k">bRelaunchInSteam</span>=<span class="n">false</span>
+<span class="k">bUseSteamNetworking</span>=<span class="n">false</span></code></pre></div>
+<blockquote class="aviso">
+<p><strong>Warning: never put a key in the project.</strong> Steam publisher keys, server keys and Google client secrets belong to the table or the server, never to files that go into the game. The game only ever holds an AppID, which is public.</p>
+</blockquote>
+<p>The settings that control how Nectryn uses Steam (importing friends, auto-accepting invites, what Steam shows in &quot;Join Game&quot;) are in the <strong>Friends</strong> category of Project Settings, <a href="configuration.html#39-friends">Section 3.9</a>, and the nodes are in <a href="friends.html#9-friends">Section 9</a>.</p>
+<h2 id="26-packaging-notes">2.6 Packaging notes<a class="anc" href="#26-packaging-notes" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The plugin ships its own <code>Config\Engine.<wbr>ini</code> and lists it in <code>Config\Filter<wbr>Plugin.<wbr>ini</code>, so it travels with a packaged plugin.</li>
+<li>A <strong>dedicated server</strong> needs an engine built from source (the launcher engine cannot build server targets) and the same plugin copied into the server project. <a href="dedicated-servers.html#10-dedicated-servers">Section 10</a> walks through it.</li>
+<li>Players, the host and the dedicated server must run the <strong>same version of the plugin</strong>. Builds that differ in plugin version can refuse each other&#39;s logins; update them together.</li>
+<li>Set <code>Game Id</code> (and, if you like, <code>Game Version</code>) before you give a build to anyone; they separate your game from every other game on the same table (<a href="configuration.html#3-configuration">Section 3</a>).</li>
+</ul>
+<h2 id="27-common-install-problems">2.7 Common install problems<a class="anc" href="#27-common-install-problems" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody><tr id="the-editor-says-the-module-nectryn-could-not-be">
+<td data-r="Symptom">The editor says the module <code>Nectryn</code> could not be loaded</td>
+<td data-r="Cause and fix">Binaries do not match the engine. Delete the plugin&#39;s <code>Binaries</code> and <code>Intermediate</code> folders and rebuild.</td>
+</tr>
+<tr id="loadsubsystemmodule-nectryn-failed-in-the-log">
+<td data-r="Symptom"><code>Load<wbr>Subsystem<wbr>Module([Nectryn]) failed</code> in the log</td>
+<td data-r="Cause and fix">You are on a plugin copy without its <code>Config\Engine.<wbr>ini</code>. Copy the whole plugin folder again.</td>
+</tr>
+<tr id="everything-works-but-the-session-list-is-always-empty">
+<td data-r="Symptom">Everything works but the session list is always empty</td>
+<td data-r="Cause and fix">The table is not running (the window of <code>npm run dev</code> was closed), <code>Server Address</code> is wrong, or <code>Game Id</code> / <code>Game Version</code> differ between host and player. Run <code>Nectryn.Table</code> and compare the settings on both sides.</td>
+</tr>
+<tr id="the-address-in-the-log-is-just-https">
+<td data-r="Symptom">The address in the log is just <code>https:</code></td>
+<td data-r="Cause and fix">Missing quotes around <code>ServerApiUrl</code> in the <code>.ini</code> (see <a href="#23-the-lines-in-configdefaultengineini">Section 2.3</a>).</td>
+</tr>
+<tr id="steam-friends-never-show">
+<td data-r="Symptom">Steam friends never show</td>
+<td data-r="Cause and fix"><strong>Use Player Data</strong> is off, Steam is closed, <code>Online<wbr>Subsystem<wbr>Steam</code> is not enabled, or the table has no <code>NECTRYN_<wbr>STEAM_<wbr>APP_<wbr>ID</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="28-coming-from-steam-eos-or-advanced-sessions">2.8 Coming from Steam, EOS or Advanced Sessions<a class="anc" href="#28-coming-from-steam-eos-or-advanced-sessions" aria-label="Link to this section">#</a></h2>
+<p>This section is for a game that already hosts and joins with Unreal&#39;s session nodes, with the Advanced Sessions plugin or with Epic Online Services (EOS). It says what you lose, how to move, and which Nectryn node replaces each node you use.</p>
+<p>You gain what those nodes do not offer: a password checked before the player travels, a short code to join, the reason a join failed, and guests who are told that the host left. For the rest of the comparison see <a href="what-nectryn-is.html#14-nectryn-steam-or-eos">Section 1.4</a>.</p>
+<h3 id="what-you-give-up">What you give up<a class="anc" href="#what-you-give-up" aria-label="Link to this section">#</a></h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>You had</th>
+<th>With Nectryn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="You had"><strong>Relay servers run by somebody else.</strong> Steam and EOS can carry the game traffic through their own servers when two players cannot reach each other.</td>
+<td data-r="With Nectryn">Nectryn&#39;s relay is <strong>off by default</strong>: some players will not be able to join some hosts. With <strong>Enable Relay Fallback</strong> on, that traffic goes through your table and counts on your Cloudflare bill (Sections <a href="connection.html#5-connection">5</a> and <a href="the-session-table.html#138-costs-and-free-plan-limits">13.8</a>).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>A service you do not run.</strong></td>
+<td data-r="With Nectryn">You publish the table and watch its limits. A small game fits in Cloudflare&#39;s free plan (<a href="what-nectryn-is.html#14-nectryn-steam-or-eos">Section 1.4</a>).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>Achievements, leaderboards, stats, cloud saves, anti-cheat.</strong></td>
+<td data-r="With Nectryn">Nectryn has none. You can keep Steam&#39;s next to it, but Unreal&#39;s achievement and leaderboard nodes stop reaching Steam: you call them from C++ (step 3).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>Session data that changes during the match</strong> (a new map or mode in <code>Extra Settings</code>, through <code>Update Session</code>).</td>
+<td data-r="With Nectryn"><code>Custom Variables</code> keep the values they had when the session was created.</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>The Steam overlay, Workshop and groups.</strong></td>
+<td data-r="With Nectryn">They stay with Steam, which can run next to Nectryn (step 3).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>A friend list that is already full.</strong></td>
+<td data-r="With Nectryn">The Nectryn list starts empty. The <code>NectrynSteam</code> module can bring in Steam friends who also play (<a href="friends.html#99-inviting-and-joining-through-steam">Section 9.9</a>).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>An account that proves who the player is.</strong></td>
+<td data-r="With Nectryn">By default a player is only tied to the PC, so a banned player can come back as somebody else. Signing in with Google or Steam makes it stronger (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>The ids your players already have.</strong></td>
+<td data-r="With Nectryn">They change. Progress saved under a Steam or EOS id does not follow by itself.</td>
+</tr>
+<tr>
+<td data-r="You had"><strong>Mac, phones and consoles.</strong></td>
+<td data-r="With Nectryn">Not supported in this version (<a href="#21-requirements">Section 2.1</a>).</td>
+</tr>
+</tbody></table></div>
+<p>If the game is sold only on Steam and you need several of these, staying there may be the better choice.</p>
+<h3 id="step-by-step">Step by step<a class="anc" href="#step-by-step" aria-label="Link to this section">#</a></h3>
+<p>Work on a copy of the project or a new branch.</p>
+<ol>
+<li><strong>Install and point at a table.</strong> Follow Sections <a href="#22-copy-the-plugin-into-your-project">2.2</a> and <a href="#23-the-lines-in-configdefaultengineini">2.3</a>, then fill <strong>Server Address</strong> and <strong>Game Id</strong> in Project Settings. Type <code>Nectryn.Table</code> in the console: it must say the table is online before you change anything else.</li>
+<li><strong>Clean <code>Config\Default<wbr>Engine.<wbr>ini</code>.</strong> This is the step people miss. Delete these lines, if you have them. Under the first two headers, delete only the <code>Net<wbr>Driver<wbr>Definitions</code> lines, and keep the header when it has other lines below it. The last four go together with everything below them.</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[/Script/Engine.GameEngine]</span>
+<span class="k">!NetDriverDefinitions</span>=ClearArray
+<span class="k">+NetDriverDefinitions</span>=(DefName=<span class="s">&quot;GameNetDriver&quot;</span>,DriverClassName=...Steam or EOS driver...)
+
+<span class="t">[/Script/Engine.Engine]</span>
+<span class="k">!NetDriverDefinitions</span>=ClearArray
+<span class="k">+NetDriverDefinitions</span>=(DefName=<span class="s">&quot;GameNetDriver&quot;</span>,DriverClassName=...Steam or EOS driver...)
+
+<span class="t">[/Script/OnlineSubsystemSteam.SteamNetDriver]</span>
+<span class="t">[/Script/SteamSockets.SteamSocketsNetDriver]</span>
+<span class="t">[/Script/OnlineSubsystemEOS.NetDriverEOS]</span>
+<span class="t">[/Script/SocketSubsystemEOS.NetDriverEOSBase]</span></code></pre></div>
+<p>   Delete the <code>ClearArray</code> line too: alone, it leaves the game with no net driver. If a Steam or EOS driver stays, Nectryn cannot use hole punch or relay, and the log says that it &quot;leaves it alone&quot;. Then set the default service:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[OnlineSubsystem]</span>
+<span class="k">DefaultPlatformService</span>=Nectryn
+
+<span class="t">[OnlineSubsystemNectryn]</span>
+<span class="k">bEnabled</span>=<span class="n">true</span></code></pre></div>
+<ol start="3">
+<li><p><strong>Decide what happens to Steam or EOS.</strong></p>
+<ul>
+<li><em>Leaving Steam:</em> in <strong>Edit → Plugins</strong>, turn off <code>Online Subsystem Steam</code> and <code>Steam Sockets</code>. If the project has Advanced Steam Sessions, it needs <code>Online Subsystem Steam</code>: leave both on until step 7 and, until then, add <code>b<wbr>Use<wbr>Steam<wbr>Networking=<wbr>false</code> under <code>[Online<wbr>Subsystem<wbr>Steam]</code>.</li>
+<li><em>Leaving EOS:</em> turn off <code>Online Subsystem EOS</code> and remove the EOS login your game does before hosting. Keeping EOS next to Nectryn is not covered by this guide.</li>
+<li><em>Keeping Steam for friends, invites or achievements:</em> leave <code>Online Subsystem Steam</code> on, add <code>Native<wbr>Platform<wbr>Service=<wbr>Steam</code> under <code>[Online<wbr>Subsystem]</code> and <code>b<wbr>Use<wbr>Steam<wbr>Networking=<wbr>false</code> under <code>[Online<wbr>Subsystem<wbr>Steam]</code> (full block in <a href="#25-the-optional-nectrynsteam-module">Section 2.5</a>). Unreal&#39;s achievement and leaderboard nodes ask the default service, which is now Nectryn, so call Steam&#39;s from C++ with <code>IOnline<wbr>Subsystem::<wbr>Get(TEXT(&quot;Steam&quot;))</code>.</li>
+</ul>
+<p>Without <code>b<wbr>Use<wbr>Steam<wbr>Networking=<wbr>false</code>, Steam (and <code>Steam Sockets</code>) takes over the game&#39;s connections. In a C++ project, also take the modules you turned off out of your <code>Build.cs</code>.</p>
+</li>
+<li><p><strong>Replace the nodes</strong>, using the tables below. Your old nodes have <code>On Success</code> and <code>On Failure</code> pins; the Nectryn nodes answer through <strong>events on the <code>Nectryn Subsystem</code></strong>. Bind the event first, then call the node. Bind in the menu widget&#39;s <code>Event Construct</code>, not in the Game Instance&#39;s <code>Event Init</code>, which runs too early.</p>
+</li>
+<li><p><strong>Count the players.</strong> In the host&#39;s Game Mode, call <code>Register Connecting Player</code> from <code>Event OnPostLogin</code> and <code>Unregister Connecting Player</code> from <code>Event OnLogout</code> (<a href="hosting-and-joining.html#42-hosting-a-session">Section 4.2</a>).</p>
+</li>
+<li><p><strong>Replace types and parent classes.</strong> A variable of type <code>Blueprint Session Result</code> becomes <code>Nectryn Session Info Output</code>; <code>Session Property Key Pair</code> becomes <code>Nectryn Session Variable</code>. If your Game Instance has <code>Advanced Friends Game Instance</code> as its parent, use <strong>File → Reparent Blueprint</strong> and choose <code>Game Instance</code>; do the same for a Game Session based on <code>Advanced Game Session</code>. Do this while the old plugin is still installed.</p>
+</li>
+<li><p><strong>Remove Advanced Sessions.</strong> When every Blueprint compiles without its nodes, close the Editor, delete the plugin&#39;s folders, remove their entries from the <code>.uproject</code>, and build again. If you are leaving Steam and waited in step 3, turn off <code>Online Subsystem Steam</code> and <code>Steam Sockets</code> now.</p>
+</li>
+<li><p><strong>Check.</strong> Press Play and type <code>Nectryn.<wbr>Identity</code>: the log must name <code>Nectryn</code> as the default service. Then start two copies of the game (<a href="the-starter-screens.html#165-trying-it-with-two-players-on-one-pc">Section 16.5</a>), host in one and join in the other.</p>
+</li>
+</ol>
+<p id="too-much-for-one-day"><strong>Too much for one day?</strong> After steps 1 to 3 you can stop and keep Unreal&#39;s own <code>Create Session</code>, <code>Find Sessions</code>, <code>Join Session</code> and <code>Destroy Session</code>: they now talk to your table, without password, code, kick reason or rejoin (<a href="hosting-and-joining.html#411-using-unreals-standard-session-nodes">Section 4.11</a>). The session nodes of Advanced Sessions call the same engine interface, but Nectryn has not been tested with that plugin, and it ignores the <code>Filters</code> of <code>Find Sessions Advanced</code>.</p>
+<h3 id="which-node-replaces-which">Which node replaces which<a class="anc" href="#which-node-replaces-which" aria-label="Link to this section">#</a></h3>
+<p><strong>Sessions</strong> (Unreal&#39;s nodes and Advanced Sessions). <code>Server Travel</code>, <code>Kick Player</code> and <code>Ban Player</code> exist in both plugins: while Advanced Sessions is installed, pick the ones in the <strong>Nectryn</strong> category.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>What you use today</th>
+<th>Nectryn</th>
+</tr>
+</thead>
+<tbody><tr id="create-session-create-advanced-session-make-literal-session-property">
+<td data-r="What you use today"><code>Create Session</code>, <code>Create Advanced Session</code>, <code>Make Literal Session Property ...</code></td>
+<td data-r="Nectryn"><code>Create Game Session</code>. <code>Public Connections</code> is <code>Max Players</code>, <code>Extra Settings</code> are <code>Custom Variables</code> (a list of <code>Nectryn Session Variable</code>), <code>Should Advertise</code> is <code>Listed</code>. Instead of private connections, use <code>Access</code>.</td>
+</tr>
+<tr id="open-level-with-the-option-listen-server-travel-advanced">
+<td data-r="What you use today"><code>Open Level</code> with the option <code>listen</code>, <code>Server Travel</code> (Advanced Sessions, with a URL)</td>
+<td data-r="Nectryn"><code>Server Travel</code> (Nectryn, with a level), after <code>On Create Session Complete</code>. It adds <code>?listen</code> for you; the other one does not.</td>
+</tr>
+<tr id="find-sessions-find-sessions-advanced">
+<td data-r="What you use today"><code>Find Sessions</code>, <code>Find Sessions Advanced</code></td>
+<td data-r="Nectryn"><code>Find Game Sessions</code>, then the event <code>On Find Sessions Complete</code>.</td>
+</tr>
+<tr id="the-filters-pin-filter-session-results">
+<td data-r="What you use today">The <code>Filters</code> pin, <code>Filter Session Results</code></td>
+<td data-r="Nectryn">Check <code>Custom Variables</code> in each result yourself, or let the table choose with <code>Matchmaking - Find Best Sessions</code> (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</td>
+</tr>
+<tr id="get-server-name-get-current-players-get-max-players">
+<td data-r="What you use today"><code>Get Server Name</code>, <code>Get Current Players</code>, <code>Get Max Players</code>, <code>Get Ping in Ms</code></td>
+<td data-r="Nectryn">Fields of each result: <code>Session Name</code>, <code>Current Players</code>, <code>Max Players</code>, <code>Ping</code>.</td>
+</tr>
+<tr id="get-extra-settings-get-session-property">
+<td data-r="What you use today"><code>Get Extra Settings</code>, <code>Get Session Property ...</code></td>
+<td data-r="Nectryn"><code>Custom Variables</code> in the result; <code>Session Variable - Value As String</code> turns one into text.</td>
+</tr>
+<tr id="join-session">
+<td data-r="What you use today"><code>Join Session</code></td>
+<td data-r="Nectryn"><code>Join Game Session</code> with the <code>Session Index</code> of the result, then <code>On Join Session Result</code>. It travels to the host by itself.</td>
+</tr>
+<tr id="destroy-session">
+<td data-r="What you use today"><code>Destroy Session</code></td>
+<td data-r="Nectryn">On the host, <code>Session - Close For Everyone</code>, which also tells the guests. A guest only opens the menu level.</td>
+</tr>
+<tr id="update-session">
+<td data-r="What you use today"><code>Update Session</code></td>
+<td data-r="Nectryn"><code>Session - Set Max Players</code>, <code>Session - Set Listed</code>, <code>Session - Set Access</code>, <code>Session - Set Password</code>.</td>
+</tr>
+<tr id="start-session-end-session-cancel-find-sessions">
+<td data-r="What you use today"><code>Start Session</code>, <code>End Session</code>, <code>Cancel Find Sessions</code></td>
+<td data-r="Nectryn">Nothing to call.</td>
+</tr>
+<tr id="get-session-settings">
+<td data-r="What you use today"><code>Get Session Settings</code></td>
+<td data-r="Nectryn"><code>Session - Get Max Players</code>, <code>Session - Is Listed</code>, <code>Session - Get Access</code>, <code>Session - Has Password</code>, on the host.</td>
+</tr>
+<tr id="get-session-state-is-player-in-session">
+<td data-r="What you use today"><code>Get Session State</code>, <code>Is Player In Session</code></td>
+<td data-r="Nectryn">No counterpart. <code>Session - Get My Session Id</code> is empty when the player is in no match.</td>
+</tr>
+<tr id="get-session-id-as-string-get-current-session-id">
+<td data-r="What you use today"><code>Get Session ID As String</code>, <code>Get Current Session ID As String</code></td>
+<td data-r="Nectryn"><code>Session Id</code> in the result; <code>Session - Get My Session Id</code> for the match you are in.</td>
+</tr>
+<tr id="kick-player-ban-player-advanced-sessions-with-a-player">
+<td data-r="What you use today"><code>Kick Player</code>, <code>Ban Player</code> (Advanced Sessions, with a Player Controller)</td>
+<td data-r="Nectryn"><code>Kick Player</code>, <code>Ban Player</code> (Nectryn, with a <strong>Player State</strong>).</td>
+</tr>
+<tr id="the-use-lan-pin">
+<td data-r="What you use today">The <code>Use LAN</code> pin</td>
+<td data-r="Nectryn">Nothing to set. Players on the same home network are connected inside it (<a href="hosting-and-joining.html#44-the-local-network-shortcut">Section 4.4</a>), but the table must be reachable: for a match with no internet see <a href="what-works-without-the-table.html#15-what-works-without-the-table">Section 15</a>.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Players, friends and voice</strong> (Advanced Sessions, Advanced Steam Sessions)</p>
+<p>Friends and invites need <strong>Use Player Data</strong> on, here and on the table (Sections <a href="players-and-accounts.html#7-players-and-accounts">7</a> and <a href="friends.html#9-friends">9</a>). Voice needs <strong>Enable Voice</strong> on (<a href="voice-chat.html#18-voice-chat">Section 18</a>).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>What you use today</th>
+<th>Nectryn</th>
+</tr>
+</thead>
+<tbody><tr id="login-user-auto-login-user-show-external-login-ui">
+<td data-r="What you use today"><code>Login User</code>, <code>Auto Login User</code>, <code>Show External Login UI</code></td>
+<td data-r="Nectryn">Nothing to call to host or join. To tie a player to a Google or Steam account, <code>Account - Login With</code> (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr id="logout-user">
+<td data-r="What you use today"><code>Logout User</code></td>
+<td data-r="Nectryn"><code>Account - Logout</code>, for a player signed in with Google; otherwise nothing to call.</td>
+</tr>
+<tr id="get-unique-net-id">
+<td data-r="What you use today"><code>Get Unique Net ID</code></td>
+<td data-r="Nectryn">Your own: <code>Player Data - Get My Player Id</code>. A guest&#39;s, on the host: <code>Player Data - Identify Player (Server)</code>, then <code>On Player Identified</code>. Both need <strong>Use Player Data</strong>.</td>
+</tr>
+<tr id="get-player-name-get-steam-persona-name-set-player">
+<td data-r="What you use today"><code>Get Player Name</code>, <code>Get Steam Persona Name</code>, <code>Set Player Name</code></td>
+<td data-r="Nectryn">Your own: <code>Account - Get My Nickname</code>, <code>Account - Set My Nickname</code>. Another player&#39;s: <code>Get Player Name</code> of their Player State, which is Unreal&#39;s own.</td>
+</tr>
+<tr id="get-and-store-friends-list-get-stored-friends-list">
+<td data-r="What you use today"><code>Get and Store Friends List</code>, <code>Get Stored Friends List</code></td>
+<td data-r="Nectryn"><code>Friends - Get Friends</code>, with the event <code>On Friends Changed</code>. For the list as Steam has it, <code>Platform - Get Friends</code>.</td>
+</tr>
+<tr id="find-friend-session-then-join-session">
+<td data-r="What you use today"><code>Find Friend Session</code>, then <code>Join Session</code></td>
+<td data-r="Nectryn"><code>Friends - Join Friend</code>.</td>
+</tr>
+<tr id="send-session-invite-to-friend">
+<td data-r="What you use today"><code>Send Session Invite to Friend</code></td>
+<td data-r="Nectryn"><code>Invite - Send</code> with <code>Kind</code> <code>Hub</code> (the session you host). To a Steam friend, <code>Invite - Send Through Platform</code>.</td>
+</tr>
+<tr id="show-invite-ui">
+<td data-r="What you use today"><code>Show Invite UI</code></td>
+<td data-r="Nectryn"><code>Invite - Open Platform Invite Overlay</code> (Steam, <a href="friends.html#99-inviting-and-joining-through-steam">Section 9.9</a>).</td>
+</tr>
+<tr id="on-session-invite-received-on-the-advanced-friends-game">
+<td data-r="What you use today"><code>On Session Invite Received</code> on the Advanced Friends Game Instance</td>
+<td data-r="Nectryn"><code>On Invite Received</code>, then <code>Invite - Accept</code> or <code>Invite - Decline</code>.</td>
+</tr>
+<tr id="on-session-invite-accepted-on-the-advanced-friends-game">
+<td data-r="What you use today"><code>On Session Invite Accepted</code> on the Advanced Friends Game Instance</td>
+<td data-r="Nectryn"><code>On Invite Accept Complete</code>. The plugin joins by itself.</td>
+</tr>
+<tr id="get-steam-friend-avatar">
+<td data-r="What you use today"><code>Get Steam Friend Avatar</code></td>
+<td data-r="Nectryn"><code>Platform - Get Friend Avatar</code>.</td>
+</tr>
+<tr id="start-networked-voice-stop-networked-voice">
+<td data-r="What you use today"><code>Start Networked Voice</code>, <code>Stop Networked Voice</code></td>
+<td data-r="Nectryn"><code>Voice - Start Talking</code>, <code>Voice - Stop Talking</code>.</td>
+</tr>
+<tr id="mute-remote-talker-is-remote-player-talking">
+<td data-r="What you use today"><code>Mute Remote Talker</code>, <code>Is Remote Player Talking</code></td>
+<td data-r="Nectryn"><code>Voice - Mute Player</code>, <code>Voice - Is Player Talking</code>.</td>
+</tr>
+<tr id="recent-players-steam-groups-profile-and-leaderboard-windows">
+<td data-r="What you use today">Recent players, Steam groups, profile and leaderboard windows</td>
+<td data-r="Nectryn">No counterpart.</td>
+</tr>
+</tbody></table></div>
+<p>A node that is not in these tables has no direct replacement: look for the feature in <a href="blueprint-reference.html#11-blueprint-reference">Section 11</a>, or remove the node.</p>
+<p id="eos"><strong>EOS.</strong> Unreal&#39;s <code>Online Subsystem EOS</code> answers the same session nodes, so the sessions table applies. Code written for Unreal&#39;s newer Online Services plugins (<code>Online Services EOS</code>) does not reach Nectryn: replace those calls with Nectryn nodes. The EOS overlay has no replacement.</p>
+<h2 id="29-add-the-starter-screens">2.9 Add the starter screens<a class="anc" href="#29-add-the-starter-screens" aria-label="Link to this section">#</a></h2>
+<p>You do not have to build a menu to try Nectryn. The plugin can put working screens into your project.</p>
+<ol>
+<li>Start the session table, leave its window open, and fill in <strong>Server Address</strong> and <strong>Game Id</strong> (<a href="#24-check-that-it-works">Section 2.4</a>).</li>
+<li>In the Editor, open the <strong>Help</strong> menu and, under <strong>Nectryn</strong>, choose <strong>Add Starter Screens</strong>. (The entry is gray while the game is playing in the Editor.)</li>
+<li>The screens are copied to <code>Content/<wbr>Nectryn</code>, and the map <code>Map_MainMenu</code> opens. A message in the corner lists what your project still needs. Press <strong>Set for Me</strong> to fill in the Game Instance Class, the Game Default Map, the default online service and the <strong>Screen Style</strong>, or do it by hand. If the message asks for it, restart the Editor.</li>
+<li>With <code>Map_MainMenu</code> open, click the arrow next to <strong>Play</strong>, set <strong>Number of Players</strong> to 2 and <strong>Net Mode</strong> to <strong>Play Standalone</strong>, then choose <strong>Standalone Game</strong>. Two copies open. Choosing it again closes these two and opens two new ones. In one copy press <strong>Create Room</strong> (<strong>Host</strong> in the Classic Look), then <strong>Create room</strong>. In the other press <strong>Find Game</strong>, then <strong>Refresh</strong>, then <strong>Join</strong> on the row of the room.</li>
+</ol>
+<blockquote>
+<p><strong>Hosting and joining need no player account. The chat in the lobby does.</strong> The same goes for the profile and the friends, and the message of step 3 reminds you. To turn them on, close the copies, tick <strong>Use Player Data</strong> in <strong>Project Settings &gt; Plugins &gt; Nectryn</strong> (<a href="configuration.html#38-player-data-and-account">Section 3.8</a>) and start again. The game then asks the player for a nickname the first time. Until the player chooses one, the chat stays closed and the panel says why. <a href="the-starter-screens.html#165-trying-it-with-two-players-on-one-pc">Section 16.5</a> shows how to test it with two copies on one PC.</p>
+</blockquote>
+<blockquote>
+<p><strong>&quot;Server offline&quot;, or &quot;The game&#39;s online service did not answer&quot;?</strong> The session table is not running, or <strong>Server Address</strong> is wrong. Look at the window of the table, and follow the check in <a href="#24-check-that-it-works">Section 2.4</a> (<code>Nectryn.Table check</code>, then <code>Nectryn.Table</code>): it must say <code>the table is Online</code>.</p>
+</blockquote>
+<h3 id="two-looks">Two looks<a class="anc" href="#two-looks" aria-label="Link to this section">#</a></h3>
+<p>The same screens come in two looks. They have the same names, and their graphs do the same things.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Menu entry</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Menu entry"><strong>Add Starter Screens</strong></td>
+<td data-r="What you get">The new look: a background picture, panels, icons, one accent color and a card for each player. One asset, <code>Style_Nectryn</code>, holds the colors, the letters and the name of your game. A second one, <code>Style_Hangar</code>, gives the same screens another background and other colors (<a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a>).</td>
+</tr>
+<tr>
+<td data-r="Menu entry"><strong>Add Starter Screens (Classic Look)</strong></td>
+<td data-r="What you get">The plain screens of the versions before 1.5, made of Unreal&#39;s own widgets. The screen style does not change them.</td>
+</tr>
+</tbody></table></div>
+<p>Both go into <code>Content/<wbr>Nectryn</code>, so a project has one look or the other.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody><tr id="content-nectryn-maps">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>Maps</code></td>
+<td data-r="What is in it"><code>Map_MainMenu</code> and <code>Map_Lobby</code></td>
+</tr>
+<tr id="content-nectryn-blueprints">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>Blueprints</code></td>
+<td data-r="What is in it"><code>GI_Nectryn</code> (Game Instance), <code>GM_<wbr>Nectryn_<wbr>Lobby</code>, <code>PC_<wbr>Nectryn_<wbr>Lobby</code>, <code>PS_<wbr>Nectryn_<wbr>Lobby</code> and two helpers</td>
+</tr>
+<tr id="content-nectryn-ui">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>UI</code></td>
+<td data-r="What is in it">The screens, <code>WB_*</code></td>
+</tr>
+<tr id="content-nectryn-images">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>Images</code></td>
+<td data-r="What is in it">New look only: the backgrounds <code>T_Background</code> and <code>T_<wbr>Background_<wbr>Hangar</code>, and the icons <code>T_Icon_*</code></td>
+</tr>
+<tr id="content-nectryn-style-nectryn">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>Style_<wbr>Nectryn</code></td>
+<td data-r="What is in it">New look only: the screen style</td>
+</tr>
+<tr id="content-nectryn-style-hangar">
+<td data-r="Folder"><code>Content/<wbr>Nectryn/<wbr>Style_<wbr>Hangar</code></td>
+<td data-r="What is in it">New look only: a second screen style, ready to choose</td>
+</tr>
+</tbody></table></div>
+<p>The copies are yours: change them, or delete the ones you do not need. The button never changes a file that is already there. Use the same entry again, and it adds only what is missing. Use the entry of the other look, and it adds nothing: a message says which look you have and how to change. To move the players to your own map, open <code>WB_HostOptions</code> and pick the map in its <strong>Server Travel</strong> node.</p>
+<blockquote>
+<p><strong>Your project already has a Game Instance?</strong> Then <strong>Set for Me</strong> leaves it alone. Open <code>GI_Nectryn</code>, choose <strong>File &gt; Reparent Blueprint</strong> and pick your class. Then set <code>GI_Nectryn</code> as the Game Instance Class in <strong>Project Settings &gt; Maps &amp; Modes</strong>. Your code keeps running, and the screens work.</p>
+</blockquote>
+<blockquote>
+<p><strong>Your project already has a Game Default Map?</strong> <strong>Set for Me</strong> replaces it with <code>Map_MainMenu</code>; the message says which map it is now. To keep yours, do not press the button: set the other two by hand, and open the menu from your own map.</p>
+</blockquote>
+<blockquote>
+<p><strong>Your project has <code>Default<wbr>Platform<wbr>Service=<wbr>Null</code>, for games on the local network?</strong> <strong>Set for Me</strong> changes it to <code>Nectryn</code>; the message says so. From then on Unreal&#39;s own session nodes use Nectryn. To keep <code>Null</code>, do not press the button and set the other two by hand: the screens still work, but the lobby shows the name of the PC.</p>
+</blockquote>
+<blockquote>
+<p><strong>Your project uses Steam or EOS as its default online service?</strong> It stays as it is. The screens still work, but the lobby shows the names that service gives.</p>
+</blockquote>
+<h3 id="change-from-one-look-to-the-other">Change from one look to the other<a class="anc" href="#change-from-one-look-to-the-other" aria-label="Link to this section">#</a></h3>
+<p>What you changed in the old screens stays in the old screens. It does not move to the new ones.</p>
+<ol>
+<li>In the Content Browser, rename the whole <code>Content/<wbr>Nectryn</code> folder, for example to <code>Nectryn_Old</code>. If you changed nothing in it, you can delete it instead. Rename the whole folder, not only <code>UI</code>: the maps and the Game Instance open the screens too.</li>
+<li>If <code>Content/<wbr>Nectryn</code> is still there after the rename, right-click it, choose <strong>Update Redirector References</strong> and let it delete the redirectors.</li>
+<li>Restart the Editor and choose the entry of the look you want.</li>
+<li>Press <strong>Set for Me</strong> in the message. The Game Default Map and the Game Instance Class have to be the new <code>Map_MainMenu</code> and <code>GI_Nectryn</code>, not the ones in the renamed folder.</li>
+</ol>
+<h3 id="without-opening-the-editor">Without opening the Editor<a class="anc" href="#without-opening-the-editor" aria-label="Link to this section">#</a></h3>
+<p>The same button works from the command line, for a build machine or a script. Close the Editor first.</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>UnrealEditor-Cmd.exe &quot;C:\MyProjects\MyGame\MyGame.uproject&quot; -run=NectrynEditor.NectrynStarterScreensCommandlet</code></pre></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Add</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="classic">
+<td data-r="Add"><code>-Classic</code></td>
+<td data-r="What it does">Adds the Classic Look. Without it, you get the new look.</td>
+</tr>
+<tr id="setmissing">
+<td data-r="Add"><code>-SetMissing</code></td>
+<td data-r="What it does">Does what <strong>Set for Me</strong> does. It can replace your Game Default Map: the log says so, in a line that starts with <code>Before the change:</code>.</td>
+</tr>
+</tbody></table></div>
+<p>The log lists each file as <code>Added</code> or <code>Kept</code>, then what the project still needs, in lines that start with <code>Missing:</code>. The command ends with 0 when it worked, and with 1 when a file or a setting could not be saved or when the project already has the other look.</p>
+<h2 id="210-update-to-a-new-version">2.10 Update to a new version<a class="anc" href="#210-update-to-a-new-version" aria-label="Link to this section">#</a></h2>
+<p>Update in this order: <strong>the table, the plugin, your game</strong>. A new table still serves the games that players already have. A new plugin on an old table works too, but the new features answer <code>Not Supported</code> until the table is updated. Some features of 1.5.0 answer in another way:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>New in 1.5.0</th>
+<th>With a table older than 1.5.0</th>
+</tr>
+</thead>
+<tbody><tr id="allow-join-by-code-off-4-5">
+<td data-r="New in 1.5.0"><code>Allow Join By Code</code> off (<a href="hosting-and-joining.html#45-session-codes">4.5</a>)</td>
+<td data-r="With a table older than 1.5.0">The table ignores it, and the host&#39;s log says so. <code>Session - Get Code</code> is empty, but a player who knows the code still gets in.</td>
+</tr>
+<tr id="session-release-seat-4-5">
+<td data-r="New in 1.5.0"><code>Session - Release Seat</code> (<a href="hosting-and-joining.html#45-session-codes">4.5</a>)</td>
+<td data-r="With a table older than 1.5.0">The travel stops, but the seat is free again only after about 30 seconds.</td>
+</tr>
+<tr id="chat-messages-sent-again-by-themselves-9-7">
+<td data-r="New in 1.5.0">Chat messages sent again by themselves (<a href="friends.html#97-chat-and-reports">9.7</a>)</td>
+<td data-r="With a table older than 1.5.0">They are not. A message without an answer ends in <code>Failed</code> after 10 seconds. <code>Chat - Send Again</code> works, but the others can read the message twice.</td>
+</tr>
+</tbody></table></div>
+<p>Version 1.6.0 is about deleting accounts, and most of it is in the table:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>New in 1.6.0</th>
+<th>New table</th>
+<th>New build of your game</th>
+<th>With an older one</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="New in 1.6.0">The web page that deletes an account (<a href="players-and-accounts.html#713-deleting-the-account-without-the-game-web-page">7.13</a>)</td>
+<td data-r="New table">Needed</td>
+<td data-r="New build of your game">Not needed</td>
+<td data-r="With an older one">The page does not exist on an older table.</td>
+</tr>
+<tr>
+<td data-r="New in 1.6.0">The list of deleted accounts for your own server (<a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">13.19</a>), and deleting a player who asks you (<a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">13.20</a>)</td>
+<td data-r="New table">Needed</td>
+<td data-r="New build of your game">Not needed</td>
+<td data-r="With an older one">An older table does not have these addresses.</td>
+</tr>
+<tr>
+<td data-r="New in 1.6.0">Deleting the account, and signing out other PCs, for accounts that have Steam (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">7.4</a>)</td>
+<td data-r="New table">1.5.0 or later</td>
+<td data-r="New build of your game">Needed</td>
+<td data-r="With an older one">In an older build, a player who only has Steam cannot do either.</td>
+</tr>
+<tr>
+<td data-r="New in 1.6.0">A guest whose account was deleted somewhere else gets a new player by itself (<a href="players-and-accounts.html#713-deleting-the-account-without-the-game-web-page">7.13</a>)</td>
+<td data-r="New table">Needed</td>
+<td data-r="New build of your game">Needed</td>
+<td data-r="With an older one">The account state stays <code>Unavailable</code> at every start until the game calls <code>Account - Start New Player</code>.</td>
+</tr>
+</tbody></table></div>
+<p>Version 1.7.0 adds three nodes and shorter ids in the log. You do not need to publish your table again; make a new build of your game. Your Blueprints keep working.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>New in 1.7.0</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr id="account-can-delete-my-account-now-and-account-can">
+<td data-r="New in 1.7.0"><code>Account - Can Delete My Account Now</code> and <code>Account - Can Delete My Account With Platform Proof Now</code> (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">7.4</a>, <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">7.10</a>)</td>
+<td data-r="What it is for">Ask whether the deletion would start now, before your own server gets ready to delete the player&#39;s progress.</td>
+</tr>
+<tr id="account-get-login-action-7-4">
+<td data-r="New in 1.7.0"><code>Account - Get Login Action</code> (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">7.4</a>)</td>
+<td data-r="What it is for">Know which call <code>On Login Complete</code> answers.</td>
+</tr>
+<tr id="shorter-ids-in-the-log-of-a-shipping-build">
+<td data-r="New in 1.7.0">Shorter ids in the log of a Shipping build (<a href="faq-and-troubleshooting.html#173-before-you-ask-for-help">17.3</a>)</td>
+<td data-r="What it is for">The lines of Nectryn show only the first 6 letters of the ids of players, PCs and friends.</td>
+</tr>
+</tbody></table></div>
+<p>What we tested for 1.4.0: games made with 1.1.0 and with 1.3.0, on the table of 1.4.0. They hosted, joined, made a party and wrote to friends (on one PC, Unreal 5.5).</p>
+<p id="before-you-start"><strong>Before you start.</strong> Save a copy of your project and of your table&#39;s folder. Then read <code>CHANGELOG.md</code>, in the plugin&#39;s folder: it says what each version changes, and what needs a new table or a new build of the game.</p>
+<p id="1-the-table"><strong>1. The table</strong></p>
+<ol>
+<li>Copy the <code>Table</code> folder of the new version to a new folder, outside the plugin.</li>
+<li>Open its <code>wrangler.toml</code> and put your own values back: <code>name</code>, your <code>[vars]</code>, and anything else you added. Bring your <code>.dev.vars</code> file too, if you made one. Do not copy the old file over the new one, because the new one may have parts that the new code needs.</li>
+<li>Keep the same <code>name</code>. With another name, Cloudflare makes a second, empty table, without your players.</li>
+<li>In that folder, run <code>npm install</code>, <code>npm run check</code> and <code>npx wrangler deploy</code>. The secrets and the player data stay on Cloudflare. Choose a quiet hour: players connected through the relay may be cut off.</li>
+<li>Open the table&#39;s address followed by <code>/api/health</code>, then join a match with the game you already published.</li>
+</ol>
+<p>If something goes wrong, read the warnings about going back in <a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a> first.</p>
+<p id="2-the-plugin"><strong>2. The plugin</strong></p>
+<ol>
+<li><strong>From Fab:</strong> update it in the Epic Games Launcher. <strong>From the zip:</strong> close the Editor, delete the folder <code>Plugins\Nectryn</code> of your project and copy the new one in its place. If you changed the plugin&#39;s code, or keep your table inside that folder, save them first.</li>
+<li>Open the project. If the Editor offers to build the modules, accept.</li>
+<li>Compile your Blueprints. A <strong>Switch</strong> on a Nectryn list of results can have a new pin to connect. In 1.5.0 it is <code>Code Not Allowed</code>, in <code>Nectryn Join By Code Result</code>.</li>
+<li>The starter screens in <code>Content/<wbr>Nectryn</code> are yours, so the update does not change them. Screens you added before version 1.5 are the Classic Look. To get the new version of one of them, keep a copy of yours, delete it, and use <strong>Add Starter Screens (Classic Look)</strong>. To move to the new look, follow the steps in <a href="#29-add-the-starter-screens">Section 2.9</a>.</li>
+</ol>
+<p id="3-your-game"><strong>3. Your game</strong></p>
+<ol>
+<li>Raise <strong>Game Version</strong> (or <strong>Project Version</strong>, when <strong>Game Version</strong> is empty; <a href="configuration.html#33-game-identity">Section 3.3</a>). Players then see only matches of their own build. We have not tested old and new builds in the same match.</li>
+<li>Keep the same <strong>Game Id</strong> and <strong>Server Address</strong>, or every player starts with a new account.</li>
+<li>Package the game, test it with two copies (<a href="the-starter-screens.html#165-trying-it-with-two-players-on-one-pc">Section 16.5</a>) and publish it. Update your dedicated servers at the same time.</li>
+</ol>
+<p>Players who have not updated go on playing with each other. They get the new features when they install the new build.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="what-nectryn-is.html" rel="prev"><small>Previous</small>1. What Nectryn Is</a><a class="prox" href="configuration.html" rel="next"><small>Next</small>3. Configuration</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#21-requirements">2.1 Requirements</a></li><li><a href="#22-copy-the-plugin-into-your-project">2.2 Copy the plugin into your project</a></li><li><a href="#23-the-lines-in-configdefaultengineini">2.3 The lines in Config\DefaultEngine.ini</a></li><li><a href="#24-check-that-it-works">2.4 Check that it works</a></li><li><a href="#25-the-optional-nectrynsteam-module">2.5 The optional NectrynSteam module</a></li><li><a href="#26-packaging-notes">2.6 Packaging notes</a></li><li><a href="#27-common-install-problems">2.7 Common install problems</a></li><li><a href="#28-coming-from-steam-eos-or-advanced-sessions">2.8 Coming from Steam, EOS or Advanced Sessions</a></li><li class="n4"><a href="#what-you-give-up">What you give up</a></li><li class="n4"><a href="#step-by-step">Step by step</a></li><li class="n4"><a href="#which-node-replaces-which">Which node replaces which</a></li><li><a href="#29-add-the-starter-screens">2.9 Add the starter screens</a></li><li class="n4"><a href="#two-looks">Two looks</a></li><li class="n4"><a href="#change-from-one-look-to-the-other">Change from one look to the other</a></li><li class="n4"><a href="#without-opening-the-editor">Without opening the Editor</a></li><li><a href="#210-update-to-a-new-version">2.10 Update to a new version</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

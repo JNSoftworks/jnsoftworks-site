@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchmaking · Nectryn guide</title>
+<meta name="description" content="Nectryn has two ways to put players together, and they answer two different questions:">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/matchmaking.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Matchmaking · Nectryn guide"><meta property="og:description" content="Nectryn has two ways to put players together, and they answer two different questions:"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/matchmaking.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html" aria-current="page">6. Matchmaking</a><ul><li><a href="#61-the-idea-behind-the-scoring">6.1 The idea behind the scoring</a></li><li><a href="#62-match-criteria">6.2 Match criteria</a></li><li><a href="#63-join-best-session">6.3 Join Best Session</a></li><li><a href="#64-distance-and-ping">6.4 Distance and ping</a></li><li><a href="#65-idle-lobbies">6.5 Idle lobbies</a></li><li><a href="#66-is-the-session-really-available-four-layers">6.6 Is the session really available? Four layers</a></li><li><a href="#67-join-queue">6.7 Join Queue</a></li><li><a href="#68-match-results-and-rating">6.8 Match results and rating</a></li></ul></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="6-matchmaking">6. Matchmaking</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#61-the-idea-behind-the-scoring">6.1 The idea behind the scoring</a></li><li><a href="#62-match-criteria">6.2 Match criteria</a></li><li class="n4"><a href="#the-same-criteria-as-text-console">The same criteria as text (console)</a></li><li><a href="#63-join-best-session">6.3 Join Best Session</a></li><li><a href="#64-distance-and-ping">6.4 Distance and ping</a></li><li><a href="#65-idle-lobbies">6.5 Idle lobbies</a></li><li><a href="#66-is-the-session-really-available-four-layers">6.6 Is the session really available? Four layers</a></li><li><a href="#67-join-queue">6.7 Join Queue</a></li><li class="n4"><a href="#how-the-game-learns-about-changes-poll-or-push">How the game learns about changes (poll or push)</a></li><li class="n4"><a href="#leaving-cancelling-and-reconnecting">Leaving, cancelling and reconnecting</a></li><li><a href="#68-match-results-and-rating">6.8 Match results and rating</a></li></ul></details><!--g--><p>Nectryn has two ways to put players together, and they answer two different questions:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Join Best Session</strong></th>
+<th><strong>Join Queue</strong></th>
+</tr>
+</thead>
+<tbody><tr id="question">
+<td data-r="">Question</td>
+<td data-r="Join Best Session">&quot;Which of the sessions that already exist suits me best?&quot;</td>
+<td data-r="Join Queue">&quot;Who else is looking for a game right now, and can the table build one for us?&quot;</td>
+</tr>
+<tr id="who-picks-the-session">
+<td data-r="">Who picks the session</td>
+<td data-r="Join Best Session">The player&#39;s game, from a scored list</td>
+<td data-r="Join Queue">Nobody: the table groups compatible players</td>
+</tr>
+<tr id="if-nothing-fits">
+<td data-r="">If nothing fits</td>
+<td data-r="Join Best Session">The game can host a session of its own and wait for others</td>
+<td data-r="Join Queue">The player keeps waiting; the window of what is acceptable slowly widens</td>
+</tr>
+<tr id="typical-use">
+<td data-r="">Typical use</td>
+<td data-r="Join Best Session">Co-op lobbies, &quot;quick match&quot; buttons</td>
+<td data-r="Join Queue">Ranked or casual 1v1, 2v2, free-for-all</td>
+</tr>
+<tr id="blueprint-node">
+<td data-r="">Blueprint node</td>
+<td data-r="Join Best Session"><code>Matchmaking - Join Best Session</code></td>
+<td data-r="Join Queue"><code>Matchmaking - Join Queue</code></td>
+</tr>
+</tbody></table></div>
+<p>Only one of them can run at a time: while a queue is active, Join Best Session refuses to start, and the other way round. Both are cancelled with their own node (<code>Matchmaking - Cancel Join Best Session</code>, <code>Matchmaking - Leave Queue</code>).</p>
+<blockquote>
+<p>Both kinds of matchmaking need the session table (see <a href="what-nectryn-is.html#1-what-nectryn-is">Section 1</a>). The table that comes with Nectryn has everything described here, including distance, push updates and rating.</p>
+</blockquote>
+<h2 id="61-the-idea-behind-the-scoring">6.1 The idea behind the scoring<a class="anc" href="#61-the-idea-behind-the-scoring" aria-label="Link to this section">#</a></h2>
+<p id="the-host-only-advertises"><strong>The host only advertises.</strong> When a host creates a session, it already sends <strong>Custom Variables</strong> (for example <code>Mode=Coop</code>, <code>Region=BR</code>, <code>Level=1200</code>). That is all matchmaking needs from the host; nothing new has to be set up on the hosting side.</p>
+<p id="the-player-who-searches-says-what-they-want"><strong>The player who searches says what they want.</strong> The search is a list of <em>criteria</em>. Each criterion names a variable, says what value is wanted, and says how much it matters.</p>
+<p id="the-table-does-the-scoring"><strong>The table does the scoring.</strong> Only the table sees every session, so it scores them and returns the list already sorted. If the score were computed in the game after downloading a page of results, the best session could be number 11 and never be seen.</p>
+<p>The weight lives with the searcher, never with the host. A host cannot know who will search, and if a host could give weight to itself, every host would give itself the maximum.</p>
+<h2 id="62-match-criteria">6.2 Match criteria<a class="anc" href="#62-match-criteria" aria-label="Link to this section">#</a></h2>
+<p>A criterion is the struct <code>Nectryn Match Criterion</code> (<code>FNectryn<wbr>Match<wbr>Criterion</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="wanted">
+<td data-r="Field"><code>Wanted</code></td>
+<td data-r="What it does">A session variable (name, type and value): the variable you care about and the value you would like. It is the same struct the host uses to advertise its variables.</td>
+</tr>
+<tr id="rule">
+<td data-r="Field"><code>Rule</code></td>
+<td data-r="What it does"><strong>Equals</strong>: the value must be the same (numbers are compared as numbers, text ignores upper/lower case). <strong>Near</strong>: close to the wanted number; the score falls in a straight line to zero at <code>Margin</code> distance. <strong>At Least</strong>: the session&#39;s number must be greater than or equal to the wanted one. <strong>At Most</strong>: less than or equal. Near, At Least and At Most only work with <code>Float</code> or <code>Int32</code> variables.</td>
+</tr>
+<tr id="priority">
+<td data-r="Field"><code>Priority</code></td>
+<td data-r="What it does">The weight of this criterion (0 or more, default 1). The weights of all criteria are added up.</td>
+</tr>
+<tr id="required">
+<td data-r="Field"><code>Required</code></td>
+<td data-r="What it does">If the session does not match, it is removed from the list instead of just losing points.</td>
+</tr>
+<tr id="margin">
+<td data-r="Field"><code>Margin</code></td>
+<td data-r="What it does">Only used by <strong>Near</strong>: the distance at which this criterion&#39;s score reaches zero. With a margin of 0, Near means &quot;exactly this value&quot;.</td>
+</tr>
+</tbody></table></div>
+<p>Rules for the list: at most <strong>32</strong> criteria, and each variable name may be used by only one criterion. A broken list (no name, a text variable used with Near/At Least/At Most, too many criteria) is refused with an explanation in the log.</p>
+<p id="how-the-score-is-calculated"><strong>How the score is calculated.</strong> Each criterion gives a point between 0 and 1 (Near falls in a line from 1 to 0; the other rules give 0 or 1). The score of a session is</p>
+<blockquote>
+<p>sum of (<code>Priority</code> x point) / sum of the <code>Priority</code> values</p>
+</blockquote>
+<p>so it is always between 0 and 1. A session that does not advertise a variable you ask for gets 0 for that criterion. If every criterion has weight 0, every session that passes the required ones scores 1.</p>
+<p id="worked-example-1-a-co-op-game"><strong>Worked example 1: a co-op game.</strong> The player wants: <code>Mode = Coop</code> (required, weight 0 so it does not change the score), <code>Region = BR</code> (weight 10), <code>Level</code> near 1150 with margin 300 (weight 5) and <code>Map = Forest</code> (weight 1). The weights add up to 16.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Advertises</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Session">A</td>
+<td data-r="Advertises">Coop, BR, Level 1200, Desert</td>
+<td data-r="Score">(10 + 5 x 0.83 + 0) / 16 = <strong>0.885</strong></td>
+</tr>
+<tr>
+<td data-r="Session">D</td>
+<td data-r="Advertises">Coop, BR, Level 1600, Forest</td>
+<td data-r="Score">(10 + 0 + 1) / 16 = <strong>0.688</strong></td>
+</tr>
+<tr>
+<td data-r="Session">B</td>
+<td data-r="Advertises">Coop, US, Level 1150, Forest</td>
+<td data-r="Score">(0 + 5 + 1) / 16 = <strong>0.375</strong></td>
+</tr>
+<tr>
+<td data-r="Session">C</td>
+<td data-r="Advertises">PvP</td>
+<td data-r="Score">removed: <code>Mode</code> is required</td>
+</tr>
+</tbody></table></div>
+<p>Level 1200 is 50 away from 1150, so its point is 1 - 50/300 = 0.83. Level 1600 is 450 away, more than the margin, so it scores 0.</p>
+<blockquote>
+<p><strong>Tip: making one criterion win.</strong> If one criterion must beat all the others together, give it a weight larger than the sum of the others (for example 100 against 10 and 1).</p>
+</blockquote>
+<p id="worked-example-2-close-to-my-own-level"><strong>Worked example 2: &quot;close to my own level&quot;.</strong> The advertised level can be a lie; a trusted one comes from the players drawer (<a href="players-and-accounts.html#75-the-players-drawer-profile-fields-and-who-owns-each-one">Section 7.5</a>). The node <code>Player Data - Make Profile Criterion</code> (<code>Field</code>, <code>Rule</code>, <code>Margin</code>, <code>Priority</code>, <code>Required</code>) builds a criterion that uses the table&#39;s own copy of the profile on both sides. Called with <code>Field = Level</code>, <code>Rule = Near</code>, <code>Margin = 10</code>, <code>Required = true</code>, it asks for &quot;sessions whose host has a Level close to <em>mine</em>, at most 10 away&quot;. The default is <code>Rule = Near</code>, <code>Margin = 200</code>, <code>Priority = 1</code>. Without a profile the criterion counts as unknown (see <a href="#64-distance-and-ping">6.4</a>).</p>
+<p id="worked-example-3-not-too-far-away"><strong>Worked example 3: not too far away.</strong> <code>Matchmaking - Make Distance Criterion</code> (<code>Max Km</code>, default 3000; <code>Priority</code>, default 1; <code>Required</code>) builds a Near criterion on the distance between you and the host. With <code>Required</code> ticked, a host farther than <code>Max Km</code> is removed; with it unticked, closer hosts just score higher. Add it to the same list as the others.</p>
+<h3 id="the-same-criteria-as-text-console">The same criteria as text (console)<a class="anc" href="#the-same-criteria-as-text-console" aria-label="Link to this section">#</a></h3>
+<p>For tests, <code>Nectryn.Match</code> and <code>Nectryn.Queue</code> read each criterion from one word:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="key-value">
+<td data-r="Write"><code>Key=Value</code></td>
+<td data-r="Meaning">Equals</td>
+</tr>
+<tr id="key-value-margin">
+<td data-r="Write"><code>Key~Value/<wbr>Margin</code></td>
+<td data-r="Meaning">Near, with a margin (<code>Key~Value</code> alone is exact)</td>
+</tr>
+<tr id="key-value-2">
+<td data-r="Write"><code>Key&gt;=Value</code></td>
+<td data-r="Meaning">At Least</td>
+</tr>
+<tr id="key-value-3">
+<td data-r="Write"><code>Key&lt;=Value</code></td>
+<td data-r="Meaning">At Most</td>
+</tr>
+<tr id="n">
+<td data-r="Write"><code>...*N</code></td>
+<td data-r="Meaning">Priority N (default 1)</td>
+</tr>
+<tr id="item">
+<td data-r="Write"><code>...!</code></td>
+<td data-r="Meaning">Required (put it last, after any <code>*N</code>)</td>
+</tr>
+<tr id="p-field-me-or-p-field-me-margin">
+<td data-r="Write"><code>@p.Field=@me</code> or <code>@p.<wbr>Field~@me/<wbr>Margin</code></td>
+<td data-r="Meaning">A profile field compared with the searcher&#39;s own value</td>
+</tr>
+</tbody></table></div>
+<p><code>true</code> and <code>false</code> become Bool, numbers become Int32 or Float (a dot makes it Float), anything else is text. Three commands to try; the third shows the options below:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>Nectryn.Match Mode=Coop*0! Region=BR*10 Level~1150/300*5 Map=Forest*1
+Nectryn.Match Mode=Coop! @p.Level~@me/10!
+Nectryn.Match Mode=Coop*0! Region=BR*10 --min=0.5 --attempts=3 --nohost</code></pre></div>
+<p>Options of <code>Nectryn.Match</code>: <code>--min=Score</code>, <code>--attempts=N</code>, <code>--players=N</code> (size of the session it hosts if nothing fits), <code>--nohost</code> and <code>--list</code> (only show the scored list, do not join). <code>Nectryn.<wbr>Cancel<wbr>Match</code> stops it. To put test sessions on the table, use <code>Nectryn.<wbr>Host<wbr>With Mode=Coop Region=BR Level=1200 --players=4 --name=Test</code> (more in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>).</p>
+<blockquote>
+<p>Names that start with <code>@</code> are reserved for values the table fills in itself (<code>@distance</code>, <code>@p.&lt;field&gt;</code>). A host that tries to advertise a variable starting with <code>@</code> is ignored with a warning, and a criterion with an unknown <code>@</code> name is refused.</p>
+</blockquote>
+<h2 id="63-join-best-session">6.3 Join Best Session<a class="anc" href="#63-join-best-session" aria-label="Link to this section">#</a></h2>
+<p><code>Matchmaking - Join Best Session</code> takes a <code>Nectryn Best Session Request</code> (drag from the <code>Request</code> pin and pick <code>Make Nectryn Best Session Request</code>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="criteria">
+<td data-r="Field"><code>Criteria</code></td>
+<td data-r="Meaning">The list from 6.2.</td>
+</tr>
+<tr id="minimum-score">
+<td data-r="Field"><code>Minimum Score</code></td>
+<td data-r="Meaning">0 to 1. A session scoring lower counts as &quot;does not fit&quot;.</td>
+</tr>
+<tr id="max-attempts">
+<td data-r="Field"><code>Max Attempts</code></td>
+<td data-r="Meaning">1 to 20 (default 5): how many sessions to try before giving up.</td>
+</tr>
+<tr id="host-if-no-match">
+<td data-r="Field"><code>Host If No Match</code></td>
+<td data-r="Meaning">When nothing fits, host a session of your own (default on).</td>
+</tr>
+<tr id="host-session">
+<td data-r="Field"><code>Host Session</code></td>
+<td data-r="Meaning">The session to host (name, size, variables, access...), used only when <code>Host If No Match</code> is on.</td>
+</tr>
+<tr id="host-level">
+<td data-r="Field"><code>Host Level</code></td>
+<td data-r="Meaning">The map opened as a listen server when hosting.</td>
+</tr>
+<tr id="advertise-criteria-when-hosting">
+<td data-r="Field"><code>Advertise Criteria When Hosting</code></td>
+<td data-r="Meaning">Default on. The Equals and Near criteria become variables of the session you host (unless <code>Host Session</code> already has one with that name), so the next player looking for the same thing finds you. At Least and At Most are limits, not values, so they are not advertised.</td>
+</tr>
+</tbody></table></div>
+<p>The steps are: search, reserve a seat, connect. If the connection fails (the host closed the game a moment ago, a router problem), the plugin waits for the engine to settle and tries the next session on the list. When the list ends, it hosts, if you allowed it.</p>
+<p id="tie-breaking"><strong>Tie-breaking.</strong> Scores that differ by less than 0.02 count as tied. Among tied sessions the order is: a session the table has proven reachable first; then one that is <strong>not idle</strong>; then one with a known ping; then the lowest ping; then the fuller one (the game starts sooner); then the oldest one (the player who has waited longest is served first).</p>
+<p>Related nodes:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr id="matchmaking-find-best-sessions-criteria-max-results">
+<td data-r="Node"><code>Matchmaking - Find Best Sessions</code> (<code>Criteria</code>, <code>Max Results</code>)</td>
+<td data-r="Use">Only the scored list, without joining: for a &quot;recommended sessions&quot; screen. The result goes into the same list as <code>Join Game Session</code>, so index 0 is the best.</td>
+</tr>
+<tr id="matchmaking-cancel-join-best-session">
+<td data-r="Node"><code>Matchmaking - Cancel Join Best Session</code></td>
+<td data-r="Use">Stops the search, even in the middle of a connection attempt.</td>
+</tr>
+<tr id="matchmaking-get-join-best-session-status">
+<td data-r="Node"><code>Matchmaking - Get Join Best Session Status</code></td>
+<td data-r="Use">Idle, Searching, Joining or Hosting.</td>
+</tr>
+</tbody></table></div>
+<p>Events (all on the Nectryn subsystem):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr id="on-join-best-session-status-changed-status-candidate">
+<td data-r="Event"><code>On Join Best Session Status Changed</code> (<code>Status</code>, <code>Candidate</code>)</td>
+<td data-r="When">Searching, then Joining with the session being tried, or Hosting, or Idle again.</td>
+</tr>
+<tr id="on-join-best-session-complete-result-session-info">
+<td data-r="Event"><code>On Join Best Session Complete</code> (<code>Result</code>, <code>Session Info</code>)</td>
+<td data-r="When">At the end, with one of the results below.</td>
+</tr>
+<tr id="on-find-best-sessions-complete-was-successful-matches">
+<td data-r="Event"><code>On Find Best Sessions Complete</code> (<code>Was Successful</code>, <code>Matches</code>)</td>
+<td data-r="When">After <code>Find Best Sessions</code>.</td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>When</th>
+<th>What to show</th>
+</tr>
+</thead>
+<tbody><tr id="joined">
+<td data-r="Result"><code>Joined</code></td>
+<td data-r="When">The player is in the host&#39;s map.</td>
+<td data-r="What to show">Nothing.</td>
+</tr>
+<tr id="hosted">
+<td data-r="Result"><code>Hosted</code></td>
+<td data-r="When">Nothing fitted, and the player&#39;s own session is open.</td>
+<td data-r="What to show">&quot;Waiting for players&quot;.</td>
+</tr>
+<tr id="nomatch">
+<td data-r="Result"><code>NoMatch</code></td>
+<td data-r="When">Nothing fitted or every try failed, and <code>Host If No Match</code> is off.</td>
+<td data-r="What to show">&quot;No match found&quot;, with a button to try again or host.</td>
+</tr>
+<tr id="failed">
+<td data-r="Result"><code>Failed</code></td>
+<td data-r="When">The search or the hosting did not work (causes below).</td>
+<td data-r="What to show">See below.</td>
+</tr>
+<tr id="cancelled">
+<td data-r="Result"><code>Cancelled</code></td>
+<td data-r="When"><code>Matchmaking - Cancel Join Best Session</code> was called.</td>
+<td data-r="What to show">Nothing.</td>
+</tr>
+</tbody></table></div>
+<p id="why-it-failed"><strong>Why it <code>Failed</code>.</strong> The event has no reason pin, and <code>Matchmaking - Get Last Queue Reason</code> is only for the queue. The Output Log names the cause. In Blueprint, check in this order:</p>
+<ol>
+<li><p><strong>On Create Session Failed</strong> fired too: the player&#39;s own session could not be created. <code>Session - Get Last Create Failure</code> tells why (<a href="hosting-and-joining.html#42-hosting-a-session">Section 4.2</a>).</p>
+</li>
+<li><p><code>Table - Get Status</code> is <code>Offline</code>: the table did not answer. Show &quot;Server offline&quot;.</p>
+</li>
+<li><p>Otherwise the call itself was wrong: the player is in a party of two or more, this game is already in a session (destroy it first), <code>Host Level</code> is empty while <code>Host If No Match</code> is on, or a criterion is not valid.</p>
+</li>
+<li><p>The <code>Host Level</code> did not open: it is not in the packaged game, it did not load, or the port did not open. The session is taken off the table. In a packaged game, check <strong>List of maps to include</strong> in Project Settings, Packaging.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Note: seamless travel in the menu.</strong> With <strong>Use Seamless Travel</strong> on in the menu&#39;s Game Mode, a player who hosts alone reaches the map without opening it to others, and the status stays in <code>Hosting</code>. Turn it off in the menu&#39;s Game Mode.</p>
+</blockquote>
+<p>If Join Best Session or a queue is already running, the node does nothing: no event fires, only a line in the log. Check that <code>Matchmaking - Get Join Best Session Status</code> and <code>Matchmaking - Get Queue Status</code> are <code>Idle</code> before you call it.</p>
+<p>Every session found carries <strong>Match Score</strong>, <strong>Ping</strong> and <strong>Distance Km</strong>.</p>
+<blockquote class="aviso">
+<p><strong>Warning: <code>Joined</code> and <code>Hosted</code> arrive after the new map has finished opening.</strong> The menu widget that called the node has already been destroyed by then. Listen for these two results from the <strong>Game Instance</strong> (or from the new map), not from the menu. The starter screens do exactly this (<a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>): the Game Instance has a <code>Listen<wbr>To<wbr>Matchmaking</code> event that the menu calls when it opens. Also note that the Game Instance&#39;s <code>Event Init</code> runs <em>before</em> Unreal creates the subsystems, so binding a Nectryn event there does nothing.</p>
+</blockquote>
+<figure><button type="button" data-g="img/06-quick-match-request-a-133d.webp" aria-label="Enlarge the picture"><img src="img/06-quick-match-request-a-133d.webp" alt="The default value of the QuickMatchRequest variable of WB_MainMenu in the Details panel: Mode = Coop required, Max Attempts 5, Host if No Match ticked, and the Host Session &quot;Quick Match&quot; for 4 players on Map_Lobby (top)" width="560" height="762" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/06-quick-match-request-b-276c.webp" aria-label="Enlarge the picture"><img src="img/06-quick-match-request-b-276c.webp" alt="The default value of the QuickMatchRequest variable of WB_MainMenu in the Details panel: Mode = Coop required, Max Attempts 5, Host if No Match ticked, and the Host Session &quot;Quick Match&quot; for 4 players on Map_Lobby (bottom)" width="560" height="521" loading="lazy" decoding="async"></button></figure>
+<p>The <strong>Quick Match</strong> button of <code>WB_MainMenu</code> shows the whole pattern. Its graph has no <code>Make Distance Criterion</code> or <code>Make Profile Criterion</code> nodes: the criteria sit in the default value of the variable <code>Quick<wbr>Match<wbr>Request</code>, and the graph only passes that variable to <code>Matchmaking - Join Best Session</code>.</p>
+<figure><button type="button" data-g="img/06-join-best-session-graph-a-635a.webp" aria-label="Enlarge the picture"><img src="img/06-join-best-session-graph-a-635a.webp" alt="The Quick Match button graph of WB_MainMenu: Party - Get Party, Break Nectryn Party Info, Members Length &gt;= 2 into a Branch; False: Remove from Parent, Create WB Matchmaking Widget, Add to Viewport, Matchmaking - Join Best Session with the variable QuickMatchRequest; True: Set Text on Party Notice Text &quot;Leave the party to play Quick Match alone&quot; (part 1 of 5)" width="525" height="466" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/06-join-best-session-graph-b-44ed.webp" aria-label="Enlarge the picture"><img src="img/06-join-best-session-graph-b-44ed.webp" alt="The Quick Match button graph of WB_MainMenu: Party - Get Party, Break Nectryn Party Info, Members Length &gt;= 2 into a Branch; False: Remove from Parent, Create WB Matchmaking Widget, Add to Viewport, Matchmaking - Join Best Session with the variable QuickMatchRequest; True: Set Text on Party Notice Text &quot;Leave the party to play Quick Match alone&quot; (part 2 of 5)" width="675" height="466" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/06-join-best-session-graph-c-77ae.webp" aria-label="Enlarge the picture"><img src="img/06-join-best-session-graph-c-77ae.webp" alt="The Quick Match button graph of WB_MainMenu: Party - Get Party, Break Nectryn Party Info, Members Length &gt;= 2 into a Branch; False: Remove from Parent, Create WB Matchmaking Widget, Add to Viewport, Matchmaking - Join Best Session with the variable QuickMatchRequest; True: Set Text on Party Notice Text &quot;Leave the party to play Quick Match alone&quot; (part 3 of 5)" width="535" height="466" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/06-join-best-session-graph-d-cb8f.webp" aria-label="Enlarge the picture"><img src="img/06-join-best-session-graph-d-cb8f.webp" alt="The Quick Match button graph of WB_MainMenu: Party - Get Party, Break Nectryn Party Info, Members Length &gt;= 2 into a Branch; False: Remove from Parent, Create WB Matchmaking Widget, Add to Viewport, Matchmaking - Join Best Session with the variable QuickMatchRequest; True: Set Text on Party Notice Text &quot;Leave the party to play Quick Match alone&quot; (part 4 of 5)" width="605" height="466" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/06-join-best-session-graph-e-92b6.webp" aria-label="Enlarge the picture"><img src="img/06-join-best-session-graph-e-92b6.webp" alt="The Quick Match button graph of WB_MainMenu: Party - Get Party, Break Nectryn Party Info, Members Length &gt;= 2 into a Branch; False: Remove from Parent, Create WB Matchmaking Widget, Add to Viewport, Matchmaking - Join Best Session with the variable QuickMatchRequest; True: Set Text on Party Notice Text &quot;Leave the party to play Quick Match alone&quot; (part 5 of 5)" width="590" height="466" loading="lazy" decoding="async"></button></figure>
+<h2 id="64-distance-and-ping">6.4 Distance and ping<a class="anc" href="#64-distance-and-ping" aria-label="Link to this section">#</a></h2>
+<p>No session table knows the ping between two homes; it is only a third point. Nectryn uses two approximations. Whatever cannot be measured becomes <em>unknown</em>, not bad.</p>
+<p id="distance"><strong>Distance.</strong> Cloudflare gives each address an approximate location. The table stores the host&#39;s location when it registers and returns the distance from the searcher to each session (<strong>Distance Km</strong>, in km). It never returns the host&#39;s location itself. When Cloudflare cannot locate an address, <strong>Distance Km</strong> is -1. Use <code>Matchmaking - Make Distance Criterion</code> to score by it. In the queue, distance works between two players the same way.</p>
+<p id="measured-ping"><strong>Measured ping.</strong> The game times how long it takes to open a connection to each session of the answer (by default up to 20 at a time, giving up after 1 second). The host&#39;s listening socket, which it already keeps open for the table&#39;s reachability check, answers. Since the operating system answers, not the game, the number is not distorted by the plugin&#39;s own loop. A host that cannot be reached directly has <strong>Ping</strong> -1. It works for the normal list (<code>Find Game Sessions</code>) and for matchmaking. Settings (Project Settings → Plugins → Nectryn → Ping):</p>
+<p>The settings are <code>Measure Ping</code> (on), <code>Ping Timeout Seconds</code> (1; the list waits for the slowest host, so keep it short) and <code>Sessions Pinged Per Search</code> (20). Their defaults and ranges are in <a href="configuration.html#37-rejoin-and-ping">Section 3.7</a>.</p>
+<p id="the-unknown-rule"><strong>The &quot;unknown&quot; rule:</strong> a criterion that could not be measured counts neither for nor against that session (it leaves that session&#39;s sum of weights). A <em>required</em> criterion that is unknown does not remove the session.</p>
+<h2 id="65-idle-lobbies">6.5 Idle lobbies<a class="anc" href="#65-idle-lobbies" aria-label="Link to this section">#</a></h2>
+<p>A host that left the game open in a lobby keeps sending its heartbeat, and would stay at the top of the list forever receiving players. Two defenses:</p>
+<ul>
+<li><strong>On the table:</strong> each session remembers the last time someone joined or left. A session with no change for more than 10 minutes goes to the end of the tie-break and is returned marked as idle. It does not disappear; it just stops cutting in line. (The 10 minutes is a table setting, see <a href="the-session-table.html#13-the-session-table">Section 13</a>.)</li>
+<li><strong>On the host:</strong> Project Settings → Plugins → Nectryn → <strong>Unlist Idle Session After Minutes</strong> (0 = off, the default). A listen-server host alone in its session for that long is taken off the <strong>list</strong> (the session stays on the table, and its session code keeps working unless <code>Allow Join By Code</code> is off, <a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>) and the event <strong>On Session Unlisted For Idle</strong> fires, so your game can ask &quot;keep waiting?&quot;. The node <code>Relist Session</code> puts it back; a player joining puts it back too. A session that is unlisted on purpose (private) is never touched, and dedicated servers are never unlisted.</li>
+</ul>
+<p>The lobby of the starter screens shows exactly this question (&quot;Nobody joined for a while, so the match left the list. Keep waiting?&quot;, with <strong>Keep waiting</strong> and <strong>Leave</strong>), see <a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>. For tests there is <code>Nectryn.Relist</code>.</p>
+<figure><button type="button" data-g="img/06-idle-lobby-prompt-abfe-g.webp" aria-label="Enlarge the picture"><img src="img/06-idle-lobby-prompt-abfe.webp" alt="The idle-lobby question in the starter screens" width="1100" height="588" loading="lazy" decoding="async"></button></figure>
+<h2 id="66-is-the-session-really-available-four-layers">6.6 Is the session really available? Four layers<a class="anc" href="#66-is-the-session-really-available-four-layers" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>The table only offers sessions that are alive and have room.</strong> Alive means a heartbeat in the last 45 seconds.</li>
+<li><strong>Seat reservation.</strong> Before connecting, the game asks the table to hold a seat. The table does it in one step, so two players racing for the last seat never both win: the second one is told &quot;full&quot; and moves on to the next session without wasting time connecting. The reservation lasts 30 seconds or until the host reports the player arrived, and one address holds at most one seat per session. The search already hides a session whose last seat is reserved; the normal server list ignores reservations.</li>
+<li><strong>The host refuses when full.</strong> Whatever way a game is hosted, the plugin passes the session&#39;s player limit on to the <code>GameSession</code> every time a map opens as host. A latecomer receives &quot;Server full.&quot;.</li>
+<li><strong>If the connection fails anyway</strong>, the plugin tries the next session; when the list ends it hosts (if allowed).</li>
+</ol>
+<p>With an older table that does not know matchmaking, the search fails with &quot;update the table server&quot;; with a table that has no reservation, the plugin just joins without reserving.</p>
+<h2 id="67-join-queue">6.7 Join Queue<a class="anc" href="#67-join-queue" aria-label="Link to this section">#</a></h2>
+<p>In the queue nobody chooses a session. The table groups compatible players and one of them hosts.</p>
+<ol>
+<li>The player enters the queue saying <strong>what they are</strong> (<code>My Attributes</code>, for example <code>Mode=Coop</code>, <code>Skill=1200</code>), <strong>what they accept</strong> (<code>Criteria</code>, exactly as in <a href="#62-match-criteria">6.2</a>) and the <strong>match size</strong>.</li>
+<li>Whenever someone joins or asks, the table tries to build groups, starting with whoever has waited longest and gathering the most compatible players. Compatibility is <strong>two-sided</strong>: I accept you <em>and</em> you accept me. A pair&#39;s score is the average of the two scores. Players only meet inside the same game, version, queue name and match size.</li>
+<li>While waiting, the margin of every <strong>Near</strong> criterion grows: it is multiplied by 1 + (seconds waited / <code>Widen Every Seconds</code>), up to 4 times the original (with the default 30 seconds: 2x after 30 s, 3x after 60 s, 4x from 90 s). After <code>Start Smaller After Seconds</code> the group may also start with fewer players, down to <code>Min Players</code>. Together these stop anyone waiting forever.</li>
+<li>Once a group is formed the table chooses who hosts: only players with <code>Can Host</code> on; among them, first one the table has seen reachable from outside in the last 24 hours, then whoever has waited longest.</li>
+<li>The chosen player creates a session that is <strong>hidden</strong>: it appears neither in the public list nor in Join Best Session; it exists only for that group. The others get the address and join.</li>
+<li>If the chosen host does not open the session within 20 seconds, the group goes back to the queue <strong>without losing its place</strong>. If the host leaves before anyone joins, the others go back too. The plugin repeats the attempt up to 2 times before giving up.</li>
+</ol>
+<p><code>Matchmaking - Join Queue</code> takes a <code>Nectryn Queue Request</code>:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="queue-name">
+<td data-r="Field"><code>Queue Name</code></td>
+<td data-r="Meaning">Default <code>default</code>. Different names never mix (&quot;ranked&quot;, &quot;casual&quot;).</td>
+</tr>
+<tr id="players">
+<td data-r="Field"><code>Players</code></td>
+<td data-r="Meaning">2 to 64: how many players make a match.</td>
+</tr>
+<tr id="min-players">
+<td data-r="Field"><code>Min Players</code></td>
+<td data-r="Meaning">0 to 64. 0 means the same as <code>Players</code>; a smaller number allows a smaller group after <code>Start Smaller After Seconds</code>.</td>
+</tr>
+<tr id="my-attributes">
+<td data-r="Field"><code>My Attributes</code></td>
+<td data-r="Meaning">What this player is: a list of session variables.</td>
+</tr>
+<tr id="criteria-2">
+<td data-r="Field"><code>Criteria</code></td>
+<td data-r="Meaning">What this player accepts (<a href="#62-match-criteria">6.2</a>).</td>
+</tr>
+<tr id="minimum-score-2">
+<td data-r="Field"><code>Minimum Score</code></td>
+<td data-r="Meaning">0 to 1: a pair scoring lower is not grouped.</td>
+</tr>
+<tr id="widen-every-seconds">
+<td data-r="Field"><code>Widen Every Seconds</code></td>
+<td data-r="Meaning">Default 30; 0 turns widening off.</td>
+</tr>
+<tr id="start-smaller-after-seconds">
+<td data-r="Field"><code>Start Smaller After Seconds</code></td>
+<td data-r="Meaning">Default 60; 0 turns the smaller start off.</td>
+</tr>
+<tr id="can-host">
+<td data-r="Field"><code>Can Host</code></td>
+<td data-r="Meaning">Default on. Off for a player whose machine should never host.</td>
+</tr>
+<tr id="host-session-host-level">
+<td data-r="Field"><code>Host Session</code>, <code>Host Level</code></td>
+<td data-r="Meaning">The session and map used if this player is the one who hosts.</td>
+</tr>
+<tr id="party-may-start-alone">
+<td data-r="Field"><code>Party May Start Alone</code></td>
+<td data-r="Meaning">Only for parties (<a href="party.html#8-party">Section 8</a>). <code>Auto</code> means yes for a queue that does not use rating, no for one that does.</td>
+</tr>
+</tbody></table></div>
+<p>Other nodes: <code>Matchmaking - Leave Queue</code>, <code>Matchmaking - Get Queue Status</code> and <code>Matchmaking - Get Last Queue Reason</code> (why the last queue run failed or was cancelled).</p>
+<p>Events:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="on-queue-status-changed-status-waited-seconds-players-waiting">
+<td data-r="Event"><code>On Queue Status Changed</code> (<code>Status</code>, <code>Waited Seconds</code>, <code>Players Waiting</code>)</td>
+<td data-r="Meaning">Status is <code>Waiting</code>, <code>MatchFound</code> (group found, waiting for the host to open), <code>Hosting</code>, <code>Joining</code> or <code>Idle</code>. It fires about once per second while waiting, with the waiting time counted in the game so it never jumps back.</td>
+</tr>
+<tr id="on-queue-complete-result-session-info">
+<td data-r="Event"><code>On Queue Complete</code> (<code>Result</code>, <code>Session Info</code>)</td>
+<td data-r="Meaning"><code>Joined</code>, <code>Hosted</code>, <code>Failed</code> or <code>Cancelled</code>. Like Join Best Session, <code>Joined</code> and <code>Hosted</code> arrive after the new map opened: listen from the Game Instance.</td>
+</tr>
+</tbody></table></div>
+<p>Console test: <code>Nectryn.Queue +Mode=Coop +Skill=1000 Mode=Coop! Skill~1000/<wbr>300*2 --players=2</code>. Here <code>+Key=Value</code> words are <em>your</em> attributes; the rest is as in <code>Nectryn.Match</code>. Options: <code>--players=N</code>, <code>--min-players=<wbr>N</code>, <code>--queue=Name</code>, <code>--widen=<wbr>Seconds</code>, <code>--shrink=<wbr>Seconds</code>, <code>--min=Score</code>, <code>--nohost</code>, <code>--party-alone=<wbr>yes|no|auto</code>. <code>Nectryn.<wbr>Leave<wbr>Queue</code> leaves. Attributes that start with <code>@</code> are ignored by the table, like host variables.</p>
+<blockquote>
+<p>A queue and a party work together: the party leader queues the whole group, and the table treats the group as one block that either fits the match whole or stays out. See <a href="party.html#8-party">Section 8</a>.</p>
+</blockquote>
+<figure><button type="button" data-g="img/06-queue-waiting-76ba.webp" aria-label="Enlarge the picture"><img src="img/06-queue-waiting-76ba.webp" alt="The waiting screen of the starter screens while in the queue" width="400" height="280" loading="lazy" decoding="async"></button></figure>
+<h3 id="how-the-game-learns-about-changes-poll-or-push">How the game learns about changes (poll or push)<a class="anc" href="#how-the-game-learns-about-changes-poll-or-push" aria-label="Link to this section">#</a></h3>
+<p>While the player waits, the game has to find out when a group is formed. There are two ways, and the game chooses by itself:</p>
+<ul>
+<li><strong>Push (the default).</strong> After entering the queue the game opens one connection to the table (a WebSocket) just for that queue ticket. The table sends a message only when something changes: group found, role (host or join), match ready, failure reason. The count of players waiting is sent at most every 2 seconds. While the connection is good the game does not ask; it only sends a small &quot;ping&quot; every few seconds that the table answers cheaply. The ticket&#39;s secret travels in a header, never in the address.</li>
+<li><strong>Poll (push turned off on the table, an older table, or a dropped connection).</strong> The game asks the table. It asks 1 second after any change, then waits 2 s, then 4 s, and stays at 4 s while nothing changes. It goes back to 1 s when the ticket&#39;s situation changes or a question fails. The table sets the longest allowed wait in every answer (<code>pollSeconds</code>, at most 5 seconds); the plugin never exceeds it.</li>
+</ul>
+<p>Push is a hint and the HTTP question is the truth: if the connection drops or goes silent, the game asks over HTTP immediately and keeps polling while it tries to reconnect, with growing waits. A ticket that gives no sign of life for 15 seconds disappears from the queue (a game closed by force). The table keeps the queue in its database, so the queue survives a restart of the table.</p>
+<p>You do not need to do anything for this to work. For measuring, the command-line switch <code>-Nectryn<wbr>Queue<wbr>Poll</code> forces polling even when push is available. The server-side settings (<code>NECTRYN_<wbr>QUEUE_<wbr>PUSH</code>, <code>NECTRYN_<wbr>QUEUE_<wbr>POLL</code>) are in <a href="the-session-table.html#13-the-session-table">Section 13</a>. The cost on the free Cloudflare plan is why push exists: waiting with push costs practically no requests per minute, against about 15 per minute of polling.</p>
+<h3 id="leaving-cancelling-and-reconnecting">Leaving, cancelling and reconnecting<a class="anc" href="#leaving-cancelling-and-reconnecting" aria-label="Link to this section">#</a></h3>
+<p><code>Matchmaking - Leave Queue</code> and <code>Matchmaking - Cancel Join Best Session</code> also work in the middle of a connection: the attempt is aborted, the result is <code>Cancelled</code>, and nothing else happens afterwards (no other host is tried, nothing is hosted, the ticket does not come back to the queue). If the player leaves the queue while still the one chosen to host, the table returns the others to the waiting list at once.</p>
+<p id="one-place-for-each-player"><strong>One place for each player.</strong> With player accounts (<strong>Use Player Data</strong>, <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>) and a table of 1.5.0 or later, a player who enters the queue again takes a new place and loses the old one, so nobody is ever matched with themselves. The wait starts again from zero. Do not let the same account wait on two devices at the same time: they take the place from each other, until one of them ends in <strong>Failed</strong>. Without player accounts, the table cannot tell that two places belong to the same player. In your own queue button, turn the button off while the player waits.</p>
+<h2 id="68-match-results-and-rating">6.8 Match results and rating<a class="anc" href="#68-match-results-and-rating" aria-label="Link to this section">#</a></h2>
+<p>Rating only exists for matches formed by the <strong>queue</strong> (only there does the table know who was in the group), and only on a table with the players drawer on and a field whose owner is <code>rating</code> (<a href="players-and-accounts.html#75-the-players-drawer-profile-fields-and-who-owns-each-one">Section 7.5</a>).</p>
+<ol>
+<li>At the end of the match, each player reports <strong>only their own placement</strong> with <code>Player Data - Report My Result</code> (<code>Rank</code>, <code>Match Id</code>). An empty <code>Match Id</code> means &quot;the last queue match&quot;. Nobody needs to know the others&#39; ids. The event <code>On Result Reported</code> (<code>Was Successful</code>, <code>Settled</code>, <code>Outcome</code>) answers.</li>
+<li>When every player has reported, the table checks the placements: they must be exactly 1, 2, 3... with <strong>no repeats</strong>. If two players both say &quot;1st&quot; in a 1v1 it is a dispute, and the result is <strong>discarded</strong>; nobody gains or loses anything. Ties are discarded for the same reason.</li>
+<li>If not everyone reports, the table waits <strong>10 minutes after the first report</strong>, then applies the result only if <strong>more than half</strong> of the players reported; whoever did not report gets the remaining (last) placements. If half or fewer reported, the result is discarded. In a 1v1 this means both players must report, which closes the cheat &quot;the loser claims victory, the winner leaves without reporting&quot;: the price is that someone who abandons a 1v1 escapes the loss.</li>
+<li>When applied, the rating is updated with Elo, everyone against everyone, K = 32, starting at 1000. In a 1v1 between two 1000s the winner goes to 1016 and the loser to 984. Only <code>rating</code> fields change this way; nobody writes them by hand.</li>
+<li>A rating field can be limited to one queue: <code>rating:ranked</code> counts only matches of the queue named <code>ranked</code>; a plain <code>rating</code> counts every queue.</li>
+</ol>
+<p><code>Outcome</code> is one of <code>applied</code>, <code>applied: players who did not report counted as last</code>, <code>discarded: the players did not agree on the result</code>, <code>discarded: not enough players reported the result</code>, or (for a match that does not count) <code>not rated: one party was most of the players in this match</code>. <code>Settled</code> is false while the table still waits for others. <code>Rank</code> outside 1..number of players, or a match id the player was not in, is refused.</p>
+<p id="a-party-that-is-most-of-the-match-makes"><strong>A party that is most of the match makes it unrated.</strong> If one party has more than half of a match&#39;s players (identified or not), the match is marked unrated for everybody: <code>Report My Result</code> answers false with the &quot;not rated&quot; text and nobody gains or loses points. Two friends against two strangers still count. For ranking, a party is compared with the others by the <strong>average</strong> level of its identified members; each player&#39;s own level moves only by their own result. See <a href="party.html#8-party">Section 8</a>.</p>
+<p>Console: <code>Nectryn.Report &lt;rank&gt; [match id]</code> reports your placement.</p>
+<p>The starter screens have no results screen; the nodes are there for your game to call when its match ends (<a href="the-starter-screens.html#16-the-starter-screens">Section 16</a>).</p>
+<blockquote>
+<p><strong>Note: player data is optional.</strong> Without the players drawer, or on a game with no <code>rating</code> field, the queue and parties work the same, just without levels.</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="connection.html" rel="prev"><small>Previous</small>5. Connection</a><a class="prox" href="players-and-accounts.html" rel="next"><small>Next</small>7. Players and Accounts</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#61-the-idea-behind-the-scoring">6.1 The idea behind the scoring</a></li><li><a href="#62-match-criteria">6.2 Match criteria</a></li><li class="n4"><a href="#the-same-criteria-as-text-console">The same criteria as text (console)</a></li><li><a href="#63-join-best-session">6.3 Join Best Session</a></li><li><a href="#64-distance-and-ping">6.4 Distance and ping</a></li><li><a href="#65-idle-lobbies">6.5 Idle lobbies</a></li><li><a href="#66-is-the-session-really-available-four-layers">6.6 Is the session really available? Four layers</a></li><li><a href="#67-join-queue">6.7 Join Queue</a></li><li class="n4"><a href="#how-the-game-learns-about-changes-poll-or-push">How the game learns about changes (poll or push)</a></li><li class="n4"><a href="#leaving-cancelling-and-reconnecting">Leaving, cancelling and reconnecting</a></li><li><a href="#68-match-results-and-rating">6.8 Match results and rating</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

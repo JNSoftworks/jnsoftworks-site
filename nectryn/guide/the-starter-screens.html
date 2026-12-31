@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Starter Screens · Nectryn guide</title>
+<meta name="description" content="The starter screens are a small working game menu that comes with the plugin: host, server list, lobby, quick match, queue, party, profile and sign-in…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/the-starter-screens.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Starter Screens · Nectryn guide"><meta property="og:description" content="The starter screens are a small working game menu that comes with the plugin: host, server list, lobby, quick match, queue, party, profile and sign-in…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/the-starter-screens.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html" aria-current="page">16. The Starter Screens</a><ul><li><a href="#161-what-you-get">16.1 What you get</a></li><li><a href="#162-the-two-blueprints-worth-reading-first">16.2 The two Blueprints worth reading first</a></li><li><a href="#163-the-screens">16.3 The screens</a></li><li><a href="#164-test-shortcuts-you-can-add">16.4 Test shortcuts you can add</a></li><li><a href="#165-trying-it-with-two-players-on-one-pc">16.5 Trying it with two players on one PC</a></li><li><a href="#166-a-quick-tour-what-to-try">16.6 A quick tour (what to try)</a></li><li><a href="#167-change-the-look-in-one-place">16.7 Change the look in one place</a></li><li><a href="#168-use-the-style-in-your-own-screens">16.8 Use the style in your own screens</a></li><li><a href="#169-keyboard-and-gamepad">16.9 Keyboard and gamepad</a></li></ul></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="16-the-starter-screens">16. The Starter Screens</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#161-what-you-get">16.1 What you get</a></li><li><a href="#162-the-two-blueprints-worth-reading-first">16.2 The two Blueprints worth reading first</a></li><li><a href="#163-the-screens">16.3 The screens</a></li><li><a href="#164-test-shortcuts-you-can-add">16.4 Test shortcuts you can add</a></li><li><a href="#165-trying-it-with-two-players-on-one-pc">16.5 Trying it with two players on one PC</a></li><li><a href="#166-a-quick-tour-what-to-try">16.6 A quick tour (what to try)</a></li><li><a href="#167-change-the-look-in-one-place">16.7 Change the look in one place</a></li><li><a href="#168-use-the-style-in-your-own-screens">16.8 Use the style in your own screens</a></li><li><a href="#169-keyboard-and-gamepad">16.9 Keyboard and gamepad</a></li></ul></details><!--g--><p>The starter screens are a small working game menu that comes with the plugin: host, server list, lobby, quick match, queue, party, profile and sign-in. <strong>Help &gt; Nectryn &gt; Add Starter Screens</strong> copies them into your project, in <code>Content\Nectryn</code> (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a> has the steps). They are meant to be changed: every screen is a normal Widget Blueprint, every call is a normal Nectryn Blueprint node (<a href="blueprint-reference.html#11-blueprint-reference">Section 11</a>), and the texts are in English.</p>
+<blockquote>
+<p><strong>The screens use your table.</strong> They talk to the address in <strong>Server Address</strong>. While you test, that is the table on your own PC (<a href="installation.html#24-check-that-it-works">Section 2.4</a>).</p>
+</blockquote>
+<blockquote>
+<p><strong>What works without an account, and what does not.</strong> Host, server list and join work as they come. The chat in the lobby, the profile and the friends need <code>Use Player Data</code> on (<a href="configuration.html#38-player-data-and-account">Section 3.8</a>), which is off at first. With it on, the menu asks the player for a nickname the first time (<code>WB_<wbr>Account<wbr>Setup</code>). Until the player confirms one, the chat stays closed.</p>
+</blockquote>
+<blockquote>
+<p><strong>Note: the names in some pictures.</strong> The graph pictures were taken in the project where the screens were made. There, <code>GI_Nectryn</code> is called <code>GI_JN_Test</code> and <code>GM_<wbr>Nectryn_<wbr>Lobby</code> is called <code>GM_JN_Lobby</code>. The nodes are the same.</p>
+</blockquote>
+<blockquote>
+<p><strong>Note: the look in some pictures.</strong> The screens come in two looks, the new one and the Classic Look (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>). This section describes the new one. Pictures of the screens in other sections, and the ones marked &quot;Classic Look&quot; here, show the older look.</p>
+</blockquote>
+<p>To give the screens the colors and the name of your game, go to <a href="#167-change-the-look-in-one-place">Section 16.7</a>.</p>
+<h2 id="161-what-you-get">16.1 What you get<a class="anc" href="#161-what-you-get" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Asset</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr id="maps">
+<td data-r="Folder"><code>Maps</code></td>
+<td data-r="Asset"><code>Map_MainMenu</code></td>
+<td data-r="Role">The start map (<strong>Set for Me</strong> makes it the <code>Game Default Map</code>). Only opens <code>WB_MainMenu</code>.</td>
+</tr>
+<tr id="maps-2">
+<td data-r="Folder"><code>Maps</code></td>
+<td data-r="Asset"><code>Map_Lobby</code></td>
+<td data-r="Role">The map every session travels to. Players wait here.</td>
+</tr>
+<tr id="blueprints">
+<td data-r="Folder"><code>Blueprints</code></td>
+<td data-r="Asset"><code>GI_Nectryn</code></td>
+<td data-r="Role">The Game Instance (set in Project Settings → Maps &amp; Modes). Listens to the matchmaking results.</td>
+</tr>
+<tr id="blueprints-2">
+<td data-r="Folder"><code>Blueprints</code></td>
+<td data-r="Asset"><code>GM_<wbr>Nectryn_<wbr>Lobby</code></td>
+<td data-r="Role">Game Mode of <code>Map_Lobby</code>. Registers and unregisters players with Nectryn.</td>
+</tr>
+<tr id="blueprints-3">
+<td data-r="Folder"><code>Blueprints</code></td>
+<td data-r="Asset"><code>PC_<wbr>Nectryn_<wbr>Lobby</code></td>
+<td data-r="Role">Player Controller of the lobby.</td>
+</tr>
+<tr id="blueprints-4">
+<td data-r="Folder"><code>Blueprints</code></td>
+<td data-r="Asset"><code>PS_<wbr>Nectryn_<wbr>Lobby</code></td>
+<td data-r="Role">Player State of the lobby. A child of <code>Nectryn<wbr>Player<wbr>State</code>, so player names follow the nickname rules.</td>
+</tr>
+<tr id="blueprints-5">
+<td data-r="Folder"><code>Blueprints</code></td>
+<td data-r="Asset"><code>BPI_<wbr>Nectryn_<wbr>Game<wbr>Instance</code>, <code>Struct_<wbr>Nectryn_<wbr>Lobby<wbr>Player</code></td>
+<td data-r="Role">Two helpers: an interface of the Game Instance and the data of one lobby row.</td>
+</tr>
+<tr id="ui">
+<td data-r="Folder"><code>UI</code></td>
+<td data-r="Asset"><code>WB_*</code></td>
+<td data-r="Role">The screens, listed in 16.3.</td>
+</tr>
+<tr id="images">
+<td data-r="Folder"><code>Images</code></td>
+<td data-r="Asset"><code>T_Background</code>, <code>T_<wbr>Background_<wbr>Hangar</code>, <code>T_Icon_*</code></td>
+<td data-r="Role">New look only. The two background pictures and the icons.</td>
+</tr>
+<tr id="the-folder-itself">
+<td data-r="Folder">(the folder itself)</td>
+<td data-r="Asset"><code>Style_Nectryn</code></td>
+<td data-r="Role">New look only. The colors, the letters, the background and the name of the game (<a href="#167-change-the-look-in-one-place">Section 16.7</a>).</td>
+</tr>
+<tr id="the-folder-itself-2">
+<td data-r="Folder">(the folder itself)</td>
+<td data-r="Asset"><code>Style_Hangar</code></td>
+<td data-r="Role">New look only. A second style with another background and other colors (<a href="#167-change-the-look-in-one-place">Section 16.7</a>).</td>
+</tr>
+</tbody></table></div>
+<h2 id="162-the-two-blueprints-worth-reading-first">16.2 The two Blueprints worth reading first<a class="anc" href="#162-the-two-blueprints-worth-reading-first" aria-label="Link to this section">#</a></h2>
+<p id="gi-nectryn-game-instance"><strong><code>GI_Nectryn</code> (Game Instance).</strong> Matchmaking can end after the map has changed (you are put into a session on another map). A widget would be gone by then, so the Game Instance does the listening. It binds <code>On Join Best Session Complete</code>, <code>On Queue Complete</code>, <code>On Queue Status Changed</code> and <code>On Party Left</code>, and prints what happened on screen and in the log. When the party leader joins the queue, the Game Instance also opens the waiting screen (<code>WB_Matchmaking</code>) for the other party members.</p>
+<blockquote class="aviso">
+<p><strong>Warning: a trap that these screens avoid.</strong> The Game Instance&#39;s <code>Event Init</code> runs <em>before</em> Unreal creates the subsystems, so binding a Nectryn event there does nothing. <code>GI_Nectryn</code> has a custom event <code>Listen<wbr>To<wbr>Matchmaking</code> that <code>WB_MainMenu</code> calls when it opens. If you copy the example into your own Game Instance, do the same: bind from an event that runs after start-up, not from <code>Event Init</code>.</p>
+</blockquote>
+<p id="gm-nectryn-lobby-pc-nectryn-lobby-ps-nectryn-lobby"><strong><code>GM_<wbr>Nectryn_<wbr>Lobby</code>, <code>PC_<wbr>Nectryn_<wbr>Lobby</code>, <code>PS_<wbr>Nectryn_<wbr>Lobby</code>.</strong> The lobby classes show the host-side calls of a listen server: when a player controller joins, the Game Mode tells Nectryn with <code>Register Connecting Player</code>, and when it leaves with <code>Unregister Connecting Player</code> (<a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>). In the graph, <code>Event OnPostLogin</code> adds the new player to a <code>Connected Players</code> array and calls <code>Register Connecting Player</code>; <code>Event OnLogout</code> casts to <code>Player<wbr>Controller</code>, removes it from the array and calls <code>Unregister Connecting Player</code>. The <code>Is Valid</code> and <code>Branch</code> before that call are there because the subsystem may already be gone when the game closes. <code>PS_<wbr>Nectryn_<wbr>Lobby</code> is the Player State that <code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code> reads the player name from.</p>
+<figure><button type="button" data-g="img/16-gi-jn-test-a-46ba.webp" aria-label="Enlarge the picture"><img src="img/16-gi-jn-test-a-46ba.webp" alt="GI_Nectryn: the custom event ListenToMatchmaking binds On Join Best Session Complete, On Queue Complete, On Queue Status Changed and On Party Left; OnMatchmakingFinished prints the result (left)" width="660" height="457" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gi-jn-test-b-501f.webp" aria-label="Enlarge the picture"><img src="img/16-gi-jn-test-b-501f.webp" alt="GI_Nectryn: the custom event ListenToMatchmaking binds On Join Best Session Complete, On Queue Complete, On Queue Status Changed and On Party Left; OnMatchmakingFinished prints the result (middle)" width="700" height="457" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gi-jn-test-c-04c4.webp" aria-label="Enlarge the picture"><img src="img/16-gi-jn-test-c-04c4.webp" alt="GI_Nectryn: the custom event ListenToMatchmaking binds On Join Best Session Complete, On Queue Complete, On Queue Status Changed and On Party Left; OnMatchmakingFinished prints the result (right)" width="620" height="457" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-a-1666.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-a-1666.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (join, left)" width="435" height="204" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-b-d05f.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-b-d05f.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (join, right)" width="602" height="306" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-c-f3bc.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-c-f3bc.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (logout, left)" width="533" height="238" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-d-81c0-g.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-d-81c0.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (logout, right)" width="1100" height="360" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-e-f0cf.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-e-f0cf.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (start game, left)" width="520" height="210" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-gm-jn-lobby-f-bd48.webp" aria-label="Enlarge the picture"><img src="img/16-gm-jn-lobby-f-bd48.webp" alt="GM_Nectryn_Lobby: Event OnPostLogin adds the player to an array and calls Register Connecting Player; Event OnLogout casts, removes the player and, while the Nectryn subsystem is still valid, calls Unregister Connecting Player (start game, right)" width="480" height="210" loading="lazy" decoding="async"></button></figure>
+<h2 id="163-the-screens">16.3 The screens<a class="anc" href="#163-the-screens" aria-label="Link to this section">#</a></h2>
+<p>The flow is: <code>WB_MainMenu</code> → (Host) <code>WB_HostOptions</code> → <code>WB_Lobby</code>; or <code>WB_MainMenu</code> → (Find Game) <code>WB_ServerList</code> with a <code>WB_ServerInfo</code> row per session → join → <code>WB_Lobby</code>. Matchmaking, party, profile and account screens open from the menu.</p>
+<p>The table describes the new look. The Classic Look has the same screens, and their graphs work the same way, without the background, the panels and the icons. Its menu and party buttons have no line of explanation. Its server list does not show the number of players and has no box for a room code. Its lobby has a &quot;Host: ...&quot; line and the level of each player, and it has no HOST, YOU and READY tags, no free seats, no player count, no room code and no Ready, Start and Leave buttons at the bottom. Its party screen has no <strong>Copy</strong> button, and there <strong>Find more players</strong> is called <strong>Queue</strong> and <strong>Play together</strong> is called <strong>Play with party</strong>. Its profile says the same things in other words.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>What it does</th>
+<th>Nectryn nodes it uses</th>
+</tr>
+</thead>
+<tbody><tr id="wb-mainmenu">
+<td data-r="Screen"><code>WB_MainMenu</code></td>
+<td data-r="What it does">The start screen. At the top left, the name of your game and a line under it, both from the screen style. Below, the buttons <strong>Quick Match</strong>, <strong>Find Game</strong> (server list), <strong>Create Room</strong>, <strong>Queue</strong>, <strong>Party</strong>, <strong>Profile</strong> and <strong>Quit</strong>. Each one, except <strong>Quit</strong>, has a small line that says what it does, such as &quot;Join an open room right now&quot; under <strong>Quick Match</strong>. At the top right, a card with the player&#39;s avatar, a &quot;Your name&quot; box with the nickname, and <strong>Sign in with Google</strong> (shown only when the table offers Google sign-in). A second card has the line &quot;Party K7Q2-MX9A: 2/4&quot; and a notice line; it is hidden when both are empty. At the bottom right, a <strong>Nectryn Last Message</strong> (<a href="hosting-and-joining.html#410-leaving-a-session">Section 4.10</a>) says why the last match ended or why a join was refused. <strong>Quick Match</strong> gets the party with <code>Party - Get Party</code> and breaks it with <code>Break Nectryn Party Info</code>; if the party has 2 or more members it only sets the notice &quot;Leave the party to play Quick Match alone&quot;, otherwise it opens <code>WB_Matchmaking</code> and calls <code>Matchmaking - Join Best Session</code> with <code>Quick<wbr>Match<wbr>Request</code>. There is no friends screen: build one with the Friends nodes (<a href="friends.html#9-friends">Section 9</a>).</td>
+<td data-r="Nectryn nodes it uses"><code>Account - Get My Nickname</code>, <code>Account - Set My Nickname</code>, <code>Party - Get Party</code>, <code>Matchmaking - Join Best Session</code>, <code>Matchmaking - Join Queue</code>, the account events (below)</td>
+</tr>
+<tr id="wb-hostoptions">
+<td data-r="Screen"><code>WB_HostOptions</code></td>
+<td data-r="What it does">&quot;Create a room&quot;: a short text, the buttons <strong>Create room</strong> and <strong>Back</strong>, and no input fields. If the session cannot be created, a line in red says why. The session is fixed in the graph (4 players, other fields at their defaults; the name is empty, so the list shows &quot;Nova&#39;s room&quot; for a host called Nova). <strong>Create room</strong> creates it and travels to <code>Map_Lobby</code>; to let the player choose, add your own fields and fill the Session Info Input from them.</td>
+<td data-r="Nectryn nodes it uses"><code>Create Game Session</code> (with a Session Info Input), <code>On Create Session Complete</code></td>
+</tr>
+<tr id="wb-serverlist">
+<td data-r="Screen"><code>WB_ServerList</code></td>
+<td data-r="What it does">&quot;Find a game&quot;: the open sessions with name, host, players (&quot;2 / 4&quot;), ping and distance (<code>-</code> when unknown), and the buttons <strong>Refresh</strong> and <strong>Back</strong>. A circle turns while it searches. When nothing is found, a line says so. A row is a <code>WB_ServerInfo</code>. At the bottom right, a <strong>Nectryn Join By Code</strong> (<a href="#168-use-the-style-in-your-own-screens">Section 16.8</a>): &quot;Have a code?&quot;, a box and <strong>Join</strong>, for a player who got the room code from a friend. If the room has a password, it asks for it there.</td>
+<td data-r="Nectryn nodes it uses"><code>Find Game Sessions</code>, <code>On Find Sessions Complete</code>, <code>Join Game Session</code>; the code line uses <code>Session - Join By Code</code></td>
+</tr>
+<tr id="wb-serverinfo">
+<td data-r="Screen"><code>WB_ServerInfo</code></td>
+<td data-r="What it does">One row of the list. Shows the session name, &quot;Host: name&quot; (in the Classic Look, also &quot;Unique account name&quot; when the table says the name is the host&#39;s account name), and &quot;Verified dedicated server&quot; in green for a verified dedicated server. The number of players is a <strong>Nectryn Session Players</strong>, which finds the session by the row&#39;s <code>SessionIndex</code>. <strong>Join</strong> joins.</td>
+<td data-r="Nectryn nodes it uses">Reads the Session Info Output (Session Name, Host Name, Current/Max Players, Ping, Distance Km, Server Verified)</td>
+</tr>
+<tr id="wb-lobby">
+<td data-r="Screen"><code>WB_Lobby</code></td>
+<td data-r="What it does">The waiting room of <code>Map_Lobby</code>. At the top, a <strong>Nectryn Lobby Info</strong>: the number of players (&quot;Players 2 / 4&quot;), the room code with a <strong>Copy</strong> button, which says <strong>Copied</strong> for 2 seconds (only the host sees them, and they are hidden while <code>Allow Join By Code</code> is off) and what everyone is waiting for. A guest also sees a route line (&quot;Connection: direct&quot;, &quot;hole punch&quot;, &quot;relay (through the table, more ping)&quot; or &quot;the project&#39;s own net driver&quot;). In the middle, one <code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code> card for each player, and a dim row for each free seat. At the bottom, a <strong>Nectryn Lobby Actions</strong>: <strong>Ready</strong>, <strong>Leave</strong> and, once you choose a map for it, <strong>Start</strong> (host only; see below the table). When the host presses <strong>Leave</strong>, it first asks, because that closes the match for everyone. If nobody joins for a while, an idle box with <strong>Leave</strong> and <strong>Keep waiting</strong> buttons asks &quot;Keep waiting?&quot;. On the right, the <strong>Nectryn Chat Panel</strong> (<a href="friends.html#97-chat-and-reports">Section 9.7</a>): it writes to everybody in the lobby and to the party, and needs <code>Use Player Data</code> on. It has no friend tab here, because these screens have no friend list: call <code>Chat Panel - Open Friend</code> from a list of your own.</td>
+<td data-r="Nectryn nodes it uses"><code>Session - Get Code</code>, <code>Session - Close For Everyone</code>, <code>Destroy Game Session</code>, <code>Server Travel</code>, <code>Connection - Get Route</code>, <code>On Session Unlisted For Idle</code>, <code>Relist Session</code></td>
+</tr>
+<tr id="wb-lobbyplayerinfo">
+<td data-r="Screen"><code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code></td>
+<td data-r="What it does">One player card of the lobby: the avatar (a circle with the first letter of the name), the name, the tags <strong>HOST</strong>, <strong>YOU</strong> and <strong>READY</strong> or <strong>NOT READY</strong> and, for the host, a <strong>Kick</strong> button on the other players. The level is there but hidden (see below the table).</td>
+<td data-r="Nectryn nodes it uses"><code>Kick Player</code></td>
+</tr>
+<tr id="wb-matchmaking">
+<td data-r="Screen"><code>WB_Matchmaking</code></td>
+<td data-r="What it does">The waiting screen of Quick Match and Queue: a turning circle, state, time waited, players waiting, and <strong>Cancel</strong> (<strong>Cancel for the party</strong> when queueing as a party). Returns to the menu on No Match, Failed or Cancelled.</td>
+<td data-r="Nectryn nodes it uses"><code>Matchmaking - Cancel Join Best Session</code>, <code>Matchmaking - Leave Queue</code>, <code>Matchmaking - Get Queue Status</code>, <code>On Queue Status Changed</code></td>
+</tr>
+<tr id="wb-party">
+<td data-r="Screen"><code>WB_Party</code></td>
+<td data-r="What it does">Create a party or join one by code. Shows the code with <strong>Copy</strong> (a <strong>Nectryn Copy Code</strong>) and <strong>New code</strong>, the line &quot;Share this code with your friends&quot;, the member list, <strong>Ready</strong>, two buttons for the leader and <strong>Leave party</strong>. <strong>Play together</strong> (&quot;Only your party&quot;) starts a match with nobody else. <strong>Find more players</strong> (&quot;Your party and other players&quot;) puts the party in the queue. Both need everybody ready. Create calls <code>Party - Create Party</code> (Max Members 4, Host Settings from <code>Party - Make Host Settings From Queue Request</code>); join calls <code>Party - Join Party</code> with the text of the Code box.</td>
+<td data-r="Nectryn nodes it uses"><code>Party - Create Party</code>, <code>Party - Make Host Settings From Queue Request</code>, <code>Party - Join Party</code>, <code>Party - New Code</code>, <code>Party - Set Ready</code>, <code>Party - Play Together Privately</code>, <code>Matchmaking - Join Queue</code>, <code>Party - Leave Party</code>, <code>Party - Get Party</code>, <code>On Party Changed</code></td>
+</tr>
+<tr id="wb-partymember">
+<td data-r="Screen"><code>WB_PartyMember</code></td>
+<td data-r="What it does">One member row: nickname (with &quot;(leader)&quot;), ready flag, state (In menu, In queue, In match, Offline) and, for the leader, buttons to kick and to hand over leadership.</td>
+<td data-r="Nectryn nodes it uses"><code>Party - Kick Member</code>, <code>Party - Make Leader</code></td>
+</tr>
+<tr id="wb-profile">
+<td data-r="Screen"><code>WB_Profile</code></td>
+<td data-r="What it does">The player id (&quot;Player ID: ...&quot;), the profile fields, one on each line (&quot;Level: ...&quot;), the account state line, <strong>Set up now</strong>, <strong>Start a new player</strong>, the sign-in line and the sign-in buttons. A guest sees <strong>Sign in with Google</strong> (when the table offers it). A player signed in with Google sees <strong>Sign out</strong>, <strong>Sign out of other PCs</strong> and <strong>Delete my account</strong>. A player signed in with Steam sees <strong>Sign out of other PCs</strong> and <strong>Delete my account</strong> (new in 1.6.0). <strong>Delete my account</strong> always asks first, with <strong>Keep my account</strong> next to it: for Google the button is <strong>Sign in to delete</strong> and opens the browser; for Steam it is <strong>Delete now</strong> and deletes right away. The screen says &quot;Your account was deleted&quot; only after <code>On Login Complete</code> answers Success.</td>
+<td data-r="Nectryn nodes it uses"><code>Player Data - Get My Profile</code>, <code>Session Variable - Value As String</code>, <code>Account - Get Account State</code>, <code>Account - Start New Player</code>, <code>Account - Get Login Provider</code>, <code>Account - Sign Out Other PCs</code>, <code>Account - Delete My Account</code>, <code>On Login Complete</code></td>
+</tr>
+<tr id="wb-accountsetup">
+<td data-r="Screen"><code>WB_<wbr>Account<wbr>Setup</code></td>
+<td data-r="What it does">&quot;Set up your account&quot;: nickname box already filled with a suggestion, a region list, <strong>Confirm</strong> and <strong>Later</strong>, and <strong>Sign in with Google instead</strong>. If the name is taken it says so and offers the suggestion.</td>
+<td data-r="Nectryn nodes it uses"><code>Account - Complete Account Setup</code>, <code>Account - Postpone Account Setup</code>, <code>On Account Setup Needed</code>, <code>On Nickname Taken</code></td>
+</tr>
+<tr id="wb-signin">
+<td data-r="Screen"><code>WB_SignIn</code></td>
+<td data-r="What it does">&quot;Check your browser&quot;: shown while the Google sign-in runs. <strong>Cancel</strong>. After a few seconds without a browser it shows the sign-in link to copy. Closes itself when the sign-in ends.</td>
+<td data-r="Nectryn nodes it uses"><code>On Login State Changed</code>, <code>On Login Complete</code></td>
+</tr>
+<tr id="wb-lostaccount">
+<td data-r="Screen"><code>WB_LostAccount</code></td>
+<td data-r="What it does">&quot;Your old account is back&quot;: the old and the current account side by side, with buttons <strong>Back to my old account</strong>, <strong>Keep this one</strong> and <strong>Keep this one and take my old name</strong>.</td>
+<td data-r="Nectryn nodes it uses"><code>Account - Is Lost Account Found</code>, <code>Account - Restore Lost Account</code>, <code>Account - Keep Current Account</code>, <code>On Lost Account Found</code></td>
+</tr>
+<tr id="wb-loadingscreen">
+<td data-r="Screen"><code>WB_<wbr>Loading<wbr>Screen</code></td>
+<td data-r="What it does">A cover widget: the background, the text &quot;Loading &quot; and a turning circle, with no graph logic. It is a plain widget and calls no Nectryn node.</td>
+<td data-r="Nectryn nodes it uses">None</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: the loading screen is not connected.</strong> No starter screen opens <code>WB_<wbr>Loading<wbr>Screen</code>, and the plugin does not either. To use it, create it and add it to the screen just before you call <strong>Server Travel</strong> or a join node, and remove it if the join fails. A widget goes away when the old map closes, so the end of the loading can still be black. To cover all of it, use Unreal&#39;s movie player (C++, <code>Get<wbr>Movie<wbr>Player()-&gt;Setup<wbr>Loading<wbr>Screen</code>) or a loading screen plugin.</p>
+</blockquote>
+<p id="what-the-account-line-of-the-profile-says"><strong>What the account line of the profile says.</strong> It puts the state of <code>Account - Get Account State</code> in words for the player:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>The line</th>
+<th>State</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="The line">&quot;Profile saved online&quot;</td>
+<td data-r="State">Ready</td>
+<td data-r="What it means">The table keeps the account.</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;Profile saved on this PC only&quot;</td>
+<td data-r="State">Saved On This PC Only</td>
+<td data-r="What it means">The table does not keep accounts.</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;Your account was not found online&quot;</td>
+<td data-r="State">Not Found On Table</td>
+<td data-r="What it means">The table does not know this account (<a href="players-and-accounts.html#76-lost-account-and-recovery">Section 7.6</a>).</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;The online service cannot be reached right now&quot;</td>
+<td data-r="State">Unavailable</td>
+<td data-r="What it means">The table did not answer, or refused the player.</td>
+</tr>
+</tbody></table></div>
+<p id="what-the-sign-in-line-of-the-profile-says"><strong>What the sign-in line of the profile says.</strong> It is the line above the sign-in buttons. It puts the answer of <code>Account - Get Login Provider</code> in words for the player:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>The line</th>
+<th>Provider</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="The line">&quot;Not signed in. You can only use this account on this PC.&quot;</td>
+<td data-r="Provider">Device</td>
+<td data-r="What it means">The player is a guest. The profile can be saved online, but only this PC can open it: on another PC the player starts with a new account. (A guest linked to Steam can show as Device too: <a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>.)</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;Signed in with Google. PCs signed in: 2.&quot;</td>
+<td data-r="Provider">Google</td>
+<td data-r="What it means">The player gets the same account on any PC where they sign in with the same Google account.</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;Signed in with Steam&quot;</td>
+<td data-r="Provider">Steam</td>
+<td data-r="What it means">The player gets the same account on any PC where they play with the same Steam account.</td>
+</tr>
+<tr>
+<td data-r="The line">&quot;Signed in with Epic Games&quot;, &quot;Signed in with Game Center&quot;</td>
+<td data-r="Provider">Epic, Game Center</td>
+<td data-r="What it means">The same, with that account. The screen has no sign-in buttons for these two: your game makes the calls (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>).</td>
+</tr>
+</tbody></table></div>
+<p id="show-the-level-of-each-player-in-the-lobby"><strong>Show the level of each player in the lobby.</strong> The card has a text for it, <code>PlayerLevelTXT</code>, but it is hidden: Nectryn does not know the level that your game uses, so the text would say &quot;Level 1&quot; for everybody. To use it:</p>
+<ol>
+<li>Open <code>WB_Lobby</code> and go to its graph. Find the <strong>Create Widget</strong> node that makes the <code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code> cards.</li>
+<li>Connect the level of that player to the <code>Player Level</code> pin, in place of the 0. The value has to come from your game, for example from a replicated variable of your Player State: Nectryn does not send it to the other players.</li>
+<li>Open <code>WB_<wbr>Lobby<wbr>Player<wbr>Info</code>, select <code>PlayerLevelTXT</code> in the Hierarchy and set its <strong>Visibility</strong> to <strong>Visible</strong> in the Details panel.</li>
+<li>Press <strong>Compile</strong> and <strong>Save</strong> in both.</li>
+</ol>
+<p id="add-the-start-button-to-the-lobby"><strong>Add the Start button to the lobby.</strong> The lobby does not know the level of your match, so at first it has no <strong>Start</strong> button.</p>
+<ol>
+<li>Open <code>WB_Lobby</code> and select <code>LobbyActions</code> in the Hierarchy.</li>
+<li>In the Details panel, under <strong>Nectryn</strong>, set <strong>Start Map</strong> to the level of your match.</li>
+<li>The host now has a <strong>Start</strong> button that takes everyone to that level.</li>
+</ol>
+<p><strong>Start</strong> can be pressed only when every player is ready, the host included. To let the host start at any time, untick <strong>Start Only When Everyone Is Ready</strong>. When you package the game, make sure that the level is in <strong>List of maps to include</strong>; without it, <strong>Start</strong> does nothing and the log says why.</p>
+<blockquote>
+<p><code>GM_<wbr>Nectryn_<wbr>Lobby</code> also has an event <code>StartGame</code> and a variable <code>StartLevel</code>. No screen calls that event. Use <strong>Start Map</strong>.</p>
+</blockquote>
+<p>The pictures below show the screens as the player sees them, except the last one, which was taken in the Editor.</p>
+<figure><button type="button" data-g="img/16-new-menu-e57b-g.webp" aria-label="Enlarge the picture"><img src="img/16-new-menu-e57b.webp" alt="Main menu of the starter screens" width="1100" height="619" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-new-server-list-e2c9-g.webp" aria-label="Enlarge the picture"><img src="img/16-new-server-list-e2c9.webp" alt="Find a game, with the box for a room code at the bottom" width="1100" height="619" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-new-room-e675-g.webp" aria-label="Enlarge the picture"><img src="img/16-new-room-e675.webp" alt="The room, with four players and the chat" width="1100" height="619" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-new-matchmaking-62af-g.webp" aria-label="Enlarge the picture"><img src="img/16-new-matchmaking-62af.webp" alt="Waiting in the queue" width="1100" height="619" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-new-party-8251-g.webp" aria-label="Enlarge the picture"><img src="img/16-new-party-8251.webp" alt="The party, as its leader sees it" width="1100" height="619" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-host-options-5d7d.webp" aria-label="Enlarge the picture"><img src="img/16-host-options-5d7d.webp" alt="Host options (Classic Look)" width="700" height="410" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-profile-0225.webp" aria-label="Enlarge the picture"><img src="img/16-profile-0225.webp" alt="Profile screen (Classic Look)" width="980" height="830" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-account-setup-29b1.webp" aria-label="Enlarge the picture"><img src="img/16-account-setup-29b1.webp" alt="Account setup (Classic Look)" width="1032" height="906" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-lost-account-88c3.webp" aria-label="Enlarge the picture"><img src="img/16-lost-account-88c3.webp" alt="Lost account dialog (Classic Look)" width="832" height="776" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/16-loading-screen-clean-d73d.webp" aria-label="Enlarge the picture"><img src="img/16-loading-screen-clean-d73d.webp" alt="WB_LoadingScreen, open in the Editor (Classic Look)" width="660" height="378" loading="lazy" decoding="async"></button></figure>
+<blockquote>
+<p><strong>Tip: menu requests are editable variables.</strong> <code>WB_MainMenu</code> keeps the Quick Match and Queue requests in two instance-editable variables, <code>Quick<wbr>Match<wbr>Request</code> (a Best Session Request whose criteria are stored in the variable&#39;s default value, not built by nodes in the graph: the criteria are <code>Mode</code> = Coop (required), <code>@p.Region</code>, <code>@p.Level</code> (Near, margin 300) and <code>Map</code> = Forest; if nothing fits it hosts a session called &quot;Quick Match&quot; for 4 players on <code>Map_Lobby</code>) and <code>QueueRequest</code> (a Queue Request: queue &quot;casual&quot;, 2 players, Coop). This is where you change the criteria for your own game (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</p>
+</blockquote>
+<p id="what-the-menu-does-when-it-opens"><strong>What the menu does when it opens.</strong> <code>WB_MainMenu</code> calls <code>Listen<wbr>To<wbr>Matchmaking</code> on the Game Instance, binds the account events (<code>On Account Setup Needed</code>, <code>On Nickname Taken</code>, <code>On Player Not Found</code>, <code>On Account Lost</code>, <code>On Lost Account Found</code>) and checks at once whether a setup is pending (opens <code>WB_<wbr>Account<wbr>Setup</code>), the account is provisional (shows a notice) or a lost account was found (opens <code>WB_LostAccount</code>). When the menu closes it removes the screens it opened.</p>
+<blockquote>
+<p>If you copy the account screens, bind <code>On Lost Account Found</code> early or ask with <code>Account - Is Lost Account Found</code> when the screen opens. Otherwise the plugin restores the old account on its own after 20 seconds (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</p>
+</blockquote>
+<h2 id="164-test-shortcuts-you-can-add">16.4 Test shortcuts you can add<a class="anc" href="#164-test-shortcuts-you-can-add" aria-label="Link to this section">#</a></h2>
+<p>In Development and DebugGame builds (not Shipping), a function key can run a console command, so a test needs no mouse click. The starter screens do not add these keys. To have them, paste this into your project&#39;s <code>Config\Default<wbr>Input.<wbr>ini</code> with the Editor closed:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[/Script/Engine.PlayerInput]</span>
+<span class="k">+DebugExecBindings</span>=(Key=F6,Command=<span class="s">&quot;Nectryn.Host&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F7,Command=<span class="s">&quot;Nectryn.Refresh&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F8,Command=<span class="s">&quot;Nectryn.JoinFirst&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F10,Command=<span class="s">&quot;Nectryn.Quit&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F6,Shift=<span class="n">True</span>,Command=<span class="s">&quot;Nectryn.Match Mode=Coop! --players=4&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F7,Shift=<span class="n">True</span>,Command=<span class="s">&quot;Nectryn.Queue --queue=casual +Mode=Coop Mode=Coop! --players=2&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F8,Shift=<span class="n">True</span>,Command=<span class="s">&quot;Nectryn.CancelMatch | Nectryn.LeaveQueue&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F10,Shift=<span class="n">True</span>,Command=<span class="s">&quot;Nectryn.Profile&quot;</span>)
+<span class="k">+DebugExecBindings</span>=(Key=F6,Control=<span class="n">True</span>,Command=<span class="s">&quot;Nectryn.Relist&quot;</span>)</code></pre></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Console command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr id="f6">
+<td data-r="Key">F6</td>
+<td data-r="Console command"><code>Nectryn.Host</code></td>
+<td data-r="Does">Hosts a test session with 4 places</td>
+</tr>
+<tr id="f7">
+<td data-r="Key">F7</td>
+<td data-r="Console command"><code>Nectryn.<wbr>Refresh</code></td>
+<td data-r="Does">Refreshes the session list</td>
+</tr>
+<tr id="f8">
+<td data-r="Key">F8</td>
+<td data-r="Console command"><code>Nectryn.<wbr>Join<wbr>First</code></td>
+<td data-r="Does">Joins the first session of the last list</td>
+</tr>
+<tr id="f10">
+<td data-r="Key">F10</td>
+<td data-r="Console command"><code>Nectryn.Quit</code></td>
+<td data-r="Does">Quits the game</td>
+</tr>
+<tr id="shift-f6">
+<td data-r="Key">Shift+F6</td>
+<td data-r="Console command"><code>Nectryn.Match ...</code></td>
+<td data-r="Does">Quick match (Coop, 4 players)</td>
+</tr>
+<tr id="shift-f7">
+<td data-r="Key">Shift+F7</td>
+<td data-r="Console command"><code>Nectryn.Queue ...</code></td>
+<td data-r="Does">Joins the queue &quot;casual&quot; for 2 players</td>
+</tr>
+<tr id="shift-f8">
+<td data-r="Key">Shift+F8</td>
+<td data-r="Console command"><code>Nectryn.<wbr>Cancel<wbr>Match</code> / <code>Nectryn.<wbr>Leave<wbr>Queue</code></td>
+<td data-r="Does">Cancels the match search or leaves the queue</td>
+</tr>
+<tr id="shift-f10">
+<td data-r="Key">Shift+F10</td>
+<td data-r="Console command"><code>Nectryn.<wbr>Profile</code></td>
+<td data-r="Does">Logs this player&#39;s profile from the table</td>
+</tr>
+<tr id="ctrl-f6">
+<td data-r="Key">Ctrl+F6</td>
+<td data-r="Console command"><code>Nectryn.Relist</code></td>
+<td data-r="Does">Lists an idle session again</td>
+</tr>
+</tbody></table></div>
+<p>The same commands work typed in the console (<code>~</code>). The full list is in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>. The commands that host open the lobby of the starter screens.</p>
+<h2 id="165-trying-it-with-two-players-on-one-pc">16.5 Trying it with two players on one PC<a class="anc" href="#165-trying-it-with-two-players-on-one-pc" aria-label="Link to this section">#</a></h2>
+<p>You need two game windows. Each needs its own player identity, because one PC can hold only one &quot;main&quot; account (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</p>
+<p id="a-inside-the-editor-simplest"><strong>A. Inside the Editor (simplest).</strong></p>
+<ol>
+<li>Start your table (<a href="installation.html#24-check-that-it-works">Section 2.4</a>) and open <code>Content/<wbr>Nectryn/<wbr>Maps/<wbr>Map_<wbr>Main<wbr>Menu</code>.</li>
+<li>In the Play dropdown set <strong>Number of Players</strong> to 2 and <strong>Net Mode</strong> to <strong>Play Standalone</strong>. (With <strong>Play As Listen Server</strong>, window 2 starts as a guest of window 1 and follows it into the lobby, so there is nothing to find or join.)</li>
+<li>Press Play. You get two windows. In window 1 press <strong>Create Room</strong>, then <strong>Create room</strong>; in window 2 press <strong>Find Game</strong>, then <strong>Refresh</strong>, then <strong>Join</strong> on the row of the room. Both windows land in <code>Map_Lobby</code>.</li>
+</ol>
+<p>The second window is an &quot;extra window&quot;: it gets a player of its own that starts as <code>Player-XXXX</code> and cannot save its nickname. That is enough to try hosting, finding and joining.</p>
+<p><strong>To try the chat of the lobby,</strong> turn on <code>Use Player Data</code> before you press Play. Window 1 asks for a nickname the first time: choose one and press <strong>Confirm</strong>. Window 2 is not asked. Then write in the chat panel of the lobby. Two <strong>Standalone Game</strong> copies (the same <strong>Number of Players</strong> and <strong>Net Mode</strong>, one press of Play) work in the same way: the first one asks, the second one is the extra window.</p>
+<p id="b-two-packaged-or-standalone-games"><strong>B. Two packaged or standalone games.</strong> Start the game twice with these switches:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>UnrealEditor.exe &quot;C:\MyProjects\MyGame\MyGame.uproject&quot; -game -windowed -ResX=960 -ResY=540 -nosteam -NectrynPlayerProfile=HostPlayer -NectrynPort=7777 -ini:Engine:[URL]:Port=7777
+UnrealEditor.exe &quot;C:\MyProjects\MyGame\MyGame.uproject&quot; -game -windowed -ResX=960 -ResY=540 -nosteam -NectrynPlayerProfile=GuestPlayer -NectrynPort=7778 -ini:Engine:[URL]:Port=7778</code></pre></div>
+<p>For a packaged build use the game <code>.exe</code> in place of <code>Unreal<wbr>Editor.<wbr>exe &quot;...<wbr>uproject&quot; -game</code>.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr id="nosteam">
+<td data-r="Switch"><code>-nosteam</code></td>
+<td data-r="Why">Keeps Steam out of the way so the Nectryn session table is the only path.</td>
+</tr>
+<tr id="nectrynplayerprofile-name">
+<td data-r="Switch"><code>-Nectryn<wbr>Player<wbr>Profile=&lt;name&gt;</code></td>
+<td data-r="Why">Gives each copy its own account file in <code>Saved\Nectryn</code>, so the two copies are two different players with their own nicknames. Without it the second copy becomes an extra window.</td>
+</tr>
+<tr id="nectrynport-n">
+<td data-r="Switch"><code>-Nectryn<wbr>Port=&lt;n&gt;</code></td>
+<td data-r="Why">The port this copy tells the table players should connect to.</td>
+</tr>
+<tr id="ini-engine-url-port-n">
+<td data-r="Switch"><code>-ini:<wbr>Engine:[URL]:<wbr>Port=&lt;n&gt;</code></td>
+<td data-r="Why">The port this copy actually listens on. Use the same number as <code>-NectrynPort</code>. Two copies on one PC need two different ports.</td>
+</tr>
+<tr id="nectrynmasterurl-url">
+<td data-r="Switch"><code>-Nectryn<wbr>Master<wbr>Url=&lt;url&gt;</code></td>
+<td data-r="Why">Optional. Uses another session table instead of the one in Project Settings, for example your own copy (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</td>
+</tr>
+</tbody></table></div>
+<p>Then do the same as in A: Host in one copy, Find Game and join in the other. With <code>Use Player Data</code> on, each copy asks for its own nickname the first time, because each one is a player of its own. Use this way when both players need a nickname that is kept, for example to test friends, blocking and reports.</p>
+<blockquote>
+<p><strong>Note: same PC, same router.</strong> Both copies reach each other directly on the local machine. To test the other connection paths (hole punch, relay, <a href="connection.html#5-connection">Section 5</a>) you need a second PC.</p>
+</blockquote>
+<blockquote>
+<p><strong>Tip: GPU.</strong> Two full copies of a game are heavy. Small windows, as in the lines above, help.</p>
+</blockquote>
+<h2 id="166-a-quick-tour-what-to-try">16.6 A quick tour (what to try)<a class="anc" href="#166-a-quick-tour-what-to-try" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Host and join.</strong> Host in copy 1. In copy 2 press Find Game: the session is in the list with ping and distance. Join. Both are in <code>WB_Lobby</code>; copy 2 shows the &quot;Connection:&quot; line. Press <strong>Ready</strong> in both: the tags change on both screens.</li>
+<li><strong>Join by code.</strong> Press <strong>Leave</strong> in copy 2. In copy 1 press <strong>Copy</strong>, next to the room code. In copy 2 press <strong>Find Game</strong>, click the box next to &quot;Have a code?&quot;, paste the code with Ctrl+V and press <strong>Join</strong>.</li>
+<li><strong>Idle notice.</strong> Host and wait. After the idle time set in Project Settings (<code>Unlist Idle Session After Minutes</code>) the notice &quot;Keep waiting?&quot; appears and the session leaves the list. <strong>Keep waiting</strong> lists it again.</li>
+<li><strong>Quick Match.</strong> In copy 1 press <strong>Quick Match</strong>: with no session available it hosts &quot;Quick Match&quot;. Press it in copy 2: it joins.</li>
+<li><strong>Queue.</strong> Press <strong>Queue</strong> in both copies: <code>WB_Matchmaking</code> shows the time and the players waiting, then both land in one lobby.</li>
+<li><strong>Party.</strong> Press <strong>Party</strong> in both. In copy 1 press <strong>Create party</strong>, then <strong>Copy</strong>. In copy 2 paste the code in the box and press <strong>Join</strong>, then <strong>Ready</strong>. In copy 1 press <strong>Play together</strong>.</li>
+<li><strong>Account.</strong> Open <strong>Profile</strong>: see the account state and change the nickname in the menu&#39;s &quot;Your name&quot; box.</li>
+<li><strong>Chat.</strong> With <code>Use Player Data</code> on and a nickname chosen, write in the panel of the lobby. Click a player&#39;s name to block or report.</li>
+<li><strong>When the host leaves.</strong> Close the copy that hosts. The other one goes back to the menu, and the text there says why. With <code>Use Player Data</code> on, it first tries to go back to the match, so this can take up to about two minutes (<a href="connection.html#57-rejoining-after-a-drop">Section 5.7</a>).</li>
+</ol>
+<h2 id="167-change-the-look-in-one-place">16.7 Change the look in one place<a class="anc" href="#167-change-the-look-in-one-place" aria-label="Link to this section">#</a></h2>
+<p>The new look comes from one asset, the <strong>Nectryn Screen Style</strong>. Change a color there and every screen changes, also the ones open in the Editor. The starter screens bring two ready, in <code>Content/<wbr>Nectryn</code>: <code>Style_Nectryn</code>, the one in use, and <code>Style_Hangar</code>.</p>
+<blockquote>
+<p><strong>Check this first.</strong> In <strong>Project Settings &gt; Plugins &gt; Nectryn &gt; Screens</strong>, <strong>Screen Style</strong> must be the style you are changing. <strong>Set for Me</strong> fills in <code>Style_Nectryn</code> (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>). While it is empty, the screens use the built-in look, and a change in the asset does nothing.</p>
+</blockquote>
+<figure><button type="button" data-g="img/16-new-style-asset-bd63.webp" aria-label="Enlarge the picture"><img src="img/16-new-style-asset-bd63.webp" alt="Style_Nectryn open in the Editor" width="1100" height="1090" loading="lazy" decoding="async"></button></figure>
+<p id="try-the-second-style"><strong>Try the second style</strong></p>
+<p><code>Style_Hangar</code> has the same screens with another background, a hangar with a small ship, and other colors: light blue in place of amber, and corners that are almost square. To use it, go to <strong>Project Settings &gt; Plugins &gt; Nectryn &gt; Screens</strong> and set <strong>Screen Style</strong> to <code>Style_Hangar</code>. The screens change at once. To go back, choose <code>Style_Nectryn</code> again.</p>
+<p>Each style has its own <strong>Game Title</strong> and <strong>Game Subtitle</strong>: when you change style, type them in the new one too.</p>
+<p id="change-a-style"><strong>Change a style</strong></p>
+<p>The steps below use <code>Style_Nectryn</code>. They are the same for <code>Style_Hangar</code>.</p>
+<p>Double-click <code>Style_Nectryn</code>, change what you want, and save it.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="To change"><strong>The name of the game</strong></td>
+<td data-r="Do this">Type it in <strong>Game Title</strong>. While it is empty, the menu shows the name of your project. <strong>Game Subtitle</strong> is the line under it; empty shows nothing.</td>
+</tr>
+<tr>
+<td data-r="To change"><strong>The main color</strong></td>
+<td data-r="Do this">Change <strong>Accent</strong>. It paints the main button of each screen, the HOST tag and what is selected. Then look at <strong>Accent Text</strong>, the text on top of it: dark text for a light accent, light text for a dark one.</td>
+</tr>
+<tr>
+<td data-r="To change"><strong>The other colors</strong></td>
+<td data-r="Do this">Start with <strong>Background</strong>, <strong>Panel</strong> and <strong>Card</strong>. To type a color from your own design, click it and use the <strong>Hex sRGB</strong> box.</td>
+</tr>
+<tr>
+<td data-r="To change"><strong>The corners</strong></td>
+<td data-r="Do this"><strong>Corner Radius</strong>: 0 gives square corners. <strong>Line Width</strong> is the thin line around panels, cards and buttons: 0 removes it.</td>
+</tr>
+<tr>
+<td data-r="To change"><strong>The letters</strong></td>
+<td data-r="Do this">Pick your font in <strong>Font</strong>, then write in <strong>Heading Typeface</strong> the name of its bold typeface, for example <code>Bold</code>. The size inside <strong>Font</strong> is not used: the sizes are in <strong>Title Size</strong>, <strong>Heading Size</strong>, <strong>Button Size</strong>, <strong>Body Size</strong> and <strong>Small Size</strong>.</td>
+</tr>
+<tr>
+<td data-r="To change"><strong>The background</strong></td>
+<td data-r="Do this">See the steps below.</td>
+</tr>
+</tbody></table></div>
+<p id="use-your-own-background-picture"><strong>Use your own background picture</strong></p>
+<ol>
+<li>Make a PNG of 2560x1440. Keep the left side calm, because the menu goes there. The screens darken the left and the edges, so that the text can be read.</li>
+<li>Drag it into the Content Browser.</li>
+<li>In <code>Style_Nectryn</code>, set <strong>Background Image</strong> to it.</li>
+<li>The picture drifts slowly while the game runs. To keep it still, set <strong>Background Motion</strong> to 0.</li>
+</ol>
+<p>The picture fills a screen of any shape without stretching; what does not fit is cut. With no picture, the background is a soft shade of your colors. <strong>To see your lobby level behind the lobby,</strong> untick <strong>Show Background In Lobby</strong>.</p>
+<p id="change-an-icon"><strong>Change an icon</strong></p>
+<ol>
+<li>Import your icon, white on a transparent background. The ones that come with the screens are PNG files of 128x128.</li>
+<li>Open the screen and select the icon in the Hierarchy. It has the name of its button and the word <code>Icon</code>: <code>HostBTIcon</code>, for example.</li>
+<li>In the Details panel, under <strong>Nectryn</strong>, set <strong>Texture</strong> to your icon and <strong>Size</strong> to the size on the screen.</li>
+</ol>
+<p>The color comes from the style, so one white picture works on every button. For a picture in its own colors, untick <strong>Use Style</strong> on that icon.</p>
+<p id="make-a-style-of-your-own"><strong>Make a style of your own</strong></p>
+<ol>
+<li>In the Content Browser, right-click <code>Style_Nectryn</code>, choose <strong>Duplicate</strong>, and give it a name, for example <code>Style_Winter</code>.</li>
+<li>Change the copy.</li>
+<li>In <strong>Project Settings &gt; Plugins &gt; Nectryn &gt; Screens</strong>, set <strong>Screen Style</strong> to the copy. The screens change at once.</li>
+</ol>
+<p>To go back, choose the one you had before. To start from nothing, use <strong>Add &gt; Miscellaneous &gt; Data Asset</strong> in the Content Browser and pick <strong>Nectryn Screen Style</strong>: it starts with the built-in values.</p>
+<p>If your own code changes the style while the game runs, call <code>Screen Style - Refresh Screens</code> after it.</p>
+<p id="every-property-of-the-style"><strong>Every property of the style</strong></p>
+<p>The defaults are those of the built-in look. <code>Style_Nectryn</code> starts with the same values, plus two: <strong>Background Image</strong> is <code>T_Background</code>, and <strong>Show Background In Lobby</strong> is on. <code>Style_Hangar</code> also shows its picture in the lobby, and these are its own values; the others are the defaults:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>In <code>Style_Hangar</code></th>
+</tr>
+</thead>
+<tbody><tr id="background-image">
+<td data-r="Property"><strong>Background Image</strong></td>
+<td data-r="In Style_Hangar"><code>T_<wbr>Background_<wbr>Hangar</code></td>
+</tr>
+<tr id="corner-radius">
+<td data-r="Property"><strong>Corner Radius</strong></td>
+<td data-r="In Style_Hangar">3</td>
+</tr>
+<tr id="accent-accent-text">
+<td data-r="Property"><strong>Accent</strong>, <strong>Accent Text</strong></td>
+<td data-r="In Style_Hangar"><code>54C7F0</code>, <code>04151D</code></td>
+</tr>
+<tr id="background-panel">
+<td data-r="Property"><strong>Background</strong>, <strong>Panel</strong></td>
+<td data-r="In Style_Hangar"><code>0B1016</code>, <code>121A22</code> (94% opaque)</td>
+</tr>
+<tr id="card-card-hover">
+<td data-r="Property"><strong>Card</strong>, <strong>Card Hover</strong></td>
+<td data-r="In Style_Hangar"><code>1D2933</code>, <code>2A3B49</code></td>
+</tr>
+<tr id="field-line">
+<td data-r="Property"><strong>Field</strong>, <strong>Line</strong></td>
+<td data-r="In Style_Hangar"><code>0A1017</code>, <code>3A5061</code></td>
+</tr>
+</tbody></table></div>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr id="game-title">
+<td data-r="Property"><strong>Game Title</strong></td>
+<td data-r="Default">empty</td>
+<td data-r="What it is for">The name of the game in the menu. Empty: the name of the project.</td>
+</tr>
+<tr id="game-subtitle">
+<td data-r="Property"><strong>Game Subtitle</strong></td>
+<td data-r="Default">empty</td>
+<td data-r="What it is for">The line under the name.</td>
+</tr>
+<tr id="background">
+<td data-r="Property"><strong>Background</strong></td>
+<td data-r="Default"><code>0A0F1E</code></td>
+<td data-r="What it is for">The shade behind everything, the darker edges, and the veil behind a window.</td>
+</tr>
+<tr id="panel">
+<td data-r="Property"><strong>Panel</strong></td>
+<td data-r="Default"><code>121A2F</code>, 94% opaque</td>
+<td data-r="What it is for">The large boxes.</td>
+</tr>
+<tr id="card">
+<td data-r="Property"><strong>Card</strong></td>
+<td data-r="Default"><code>1C2744</code></td>
+<td data-r="What it is for">Player cards, rows of a list and normal buttons.</td>
+</tr>
+<tr id="card-hover">
+<td data-r="Property"><strong>Card Hover</strong></td>
+<td data-r="Default"><code>283760</code></td>
+<td data-r="What it is for">The same with the mouse or the gamepad on them.</td>
+</tr>
+<tr id="field">
+<td data-r="Property"><strong>Field</strong></td>
+<td data-r="Default"><code>0B1122</code></td>
+<td data-r="What it is for">Behind text boxes.</td>
+</tr>
+<tr id="line">
+<td data-r="Property"><strong>Line</strong></td>
+<td data-r="Default"><code>33436D</code></td>
+<td data-r="What it is for">The thin line around panels, cards and boxes.</td>
+</tr>
+<tr id="accent">
+<td data-r="Property"><strong>Accent</strong></td>
+<td data-r="Default"><code>FFB224</code></td>
+<td data-r="What it is for">The main button, the host and what is selected.</td>
+</tr>
+<tr id="accent-text">
+<td data-r="Property"><strong>Accent Text</strong></td>
+<td data-r="Default"><code>1B1304</code></td>
+<td data-r="What it is for">Text on top of the accent color.</td>
+</tr>
+<tr id="text">
+<td data-r="Property"><strong>Text</strong></td>
+<td data-r="Default"><code>EFF3FB</code></td>
+<td data-r="What it is for">Normal text.</td>
+</tr>
+<tr id="text-dim">
+<td data-r="Property"><strong>Text Dim</strong></td>
+<td data-r="Default"><code>A3B0CC</code></td>
+<td data-r="What it is for">Less important text, and the text of Back and Quit. In the chat panel with <strong>Use Screen Style</strong> on, also a tab that cannot be used and the hint in the empty text box.</td>
+</tr>
+<tr id="good">
+<td data-r="Property"><strong>Good</strong></td>
+<td data-r="Default"><code>4FD18B</code></td>
+<td data-r="What it is for">The READY tag, &quot;Everyone is ready&quot;, a verified server.</td>
+</tr>
+<tr id="warning">
+<td data-r="Property"><strong>Warning</strong></td>
+<td data-r="Default"><code>FF9152</code></td>
+<td data-r="What it is for">Warnings, such as why the last match ended.</td>
+</tr>
+<tr id="danger">
+<td data-r="Property"><strong>Danger</strong></td>
+<td data-r="Default"><code>F0565F</code></td>
+<td data-r="What it is for">Errors, and buttons such as Kick and Delete.</td>
+</tr>
+<tr id="font">
+<td data-r="Property"><strong>Font</strong></td>
+<td data-r="Default">Roboto</td>
+<td data-r="What it is for">The font of every text.</td>
+</tr>
+<tr id="heading-typeface">
+<td data-r="Property"><strong>Heading Typeface</strong></td>
+<td data-r="Default"><code>Bold</code></td>
+<td data-r="What it is for">The typeface of titles, headings and buttons. A font without it uses its first one.</td>
+</tr>
+<tr id="title-size-heading-size-button-size-body-size-small">
+<td data-r="Property"><strong>Title Size</strong>, <strong>Heading Size</strong>, <strong>Button Size</strong>, <strong>Body Size</strong>, <strong>Small Size</strong></td>
+<td data-r="Default">32, 22, 17, 15, 13</td>
+<td data-r="What it is for">The five sizes of text.</td>
+</tr>
+<tr id="corner-radius-2">
+<td data-r="Property"><strong>Corner Radius</strong></td>
+<td data-r="Default">8</td>
+<td data-r="What it is for">How round the corners are, from 0 to 64.</td>
+</tr>
+<tr id="line-width">
+<td data-r="Property"><strong>Line Width</strong></td>
+<td data-r="Default">1</td>
+<td data-r="What it is for">How thick the thin line is, from 0 to 16.</td>
+</tr>
+<tr id="background-image-2">
+<td data-r="Property"><strong>Background Image</strong></td>
+<td data-r="Default">empty</td>
+<td data-r="What it is for">The picture behind the menus.</td>
+</tr>
+<tr id="background-tint">
+<td data-r="Property"><strong>Background Tint</strong></td>
+<td data-r="Default">white</td>
+<td data-r="What it is for">Multiplies the picture. White leaves it as it is; gray makes it darker.</td>
+</tr>
+<tr id="background-motion">
+<td data-r="Property"><strong>Background Motion</strong></td>
+<td data-r="Default">0.5</td>
+<td data-r="What it is for">How much the picture drifts, from 0 (still) to 1.</td>
+</tr>
+<tr id="show-background-in-lobby">
+<td data-r="Property"><strong>Show Background In Lobby</strong></td>
+<td data-r="Default">off</td>
+<td data-r="What it is for">On: the lobby shows the picture. Off: it shows your lobby level.</td>
+</tr>
+</tbody></table></div>
+<p>The circles with the first letter of a player&#39;s name do not use the style. Each name gets one of eight fixed colors, the same on every PC.</p>
+<p id="a-color-i-set-on-a-widget-does-nothing"><strong>A color I set on a widget does nothing.</strong> The widget takes its look from the style. Select it and untick <strong>Use Style</strong>: from then on it is a normal Unreal widget, and its own font, colors and brushes count. The other widgets keep the style. The <strong>Nectryn Last Message</strong> and the <strong>Nectryn Chat Panel</strong> have the same option with the name <strong>Use Screen Style</strong>.</p>
+<p id="move-things-but-keep-the-names"><strong>Move things, but keep the names.</strong> You can move the widgets of a screen, resize them and add your own. Do not rename or delete a button, a text or a box that the graph of the screen uses, or the screen stops working or no longer compiles. To take one off the screen, set its <strong>Visibility</strong> to <strong>Collapsed</strong>; if the graph shows it again, remove that node too.</p>
+<h2 id="168-use-the-style-in-your-own-screens">16.8 Use the style in your own screens<a class="anc" href="#168-use-the-style-in-your-own-screens" aria-label="Link to this section">#</a></h2>
+<p>The widgets of the new look also work in a screen of your own. Open your Widget Blueprint and look in the Palette, under <strong>Nectryn</strong>. They use the style in Project Settings, or the built-in look when there is none. You do not need the starter screens for this.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it is</th>
+<th>What to set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Widget"><strong>Nectryn Button</strong></td>
+<td data-r="What it is">A button.</td>
+<td data-r="What to set"><strong>Role</strong>: Primary (the one main action of the screen), Secondary, Quiet (Back, Cancel, Quit) or Danger (Kick, Delete).</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Text</strong></td>
+<td data-r="What it is">A text.</td>
+<td data-r="What to set"><strong>Role</strong>: the size and the color. Inside a button, use the role Button, and Small or Dim for a second line that explains it: they take a softer shade of the color of the button. <strong>Source</strong> shows the Game Title or the Game Subtitle of the style. <strong>Collapse When Empty</strong> takes no room while there is no text.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Panel</strong></td>
+<td data-r="What it is">A box around other widgets.</td>
+<td data-r="What to set"><strong>Role</strong>: Backdrop, Panel, Card, Header, Field or Dim. <strong>Highlight On Hover</strong>, for the rows of a list. <strong>Collapse When Empty</strong>.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Text Box</strong></td>
+<td data-r="What it is">A box to write in.</td>
+<td data-r="What to set">Nothing.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Combo Box</strong></td>
+<td data-r="What it is">A drop-down list.</td>
+<td data-r="What to set">The options, as in Unreal&#39;s own Combo Box (String). A new font shows the next time the screen opens.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Throbber</strong></td>
+<td data-r="What it is">The turning circle of a wait.</td>
+<td data-r="What to set">Nothing.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Icon</strong></td>
+<td data-r="What it is">A white picture painted in a color of the style.</td>
+<td data-r="What to set"><strong>Texture</strong>, <strong>Size</strong> and <strong>Role</strong>.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Backdrop</strong></td>
+<td data-r="What it is">The background picture, with darker edges. Put it first, behind the rest, and let it fill the screen.</td>
+<td data-r="What to set"><strong>Left Shade</strong> and <strong>Edge Shade</strong>: how dark the left and the edges are. <strong>Lobby</strong>: tick it in a lobby, so that <strong>Show Background In Lobby</strong> decides.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Avatar</strong></td>
+<td data-r="What it is">A circle with the first letter of a name.</td>
+<td data-r="What to set"><strong>Name Widget</strong>: the name of the text or text box in the same screen that holds the player&#39;s name. Or leave it empty and call <code>Set Player Name</code>.</td>
+</tr>
+</tbody></table></div>
+<p>A small example, a button that says Play:</p>
+<ol>
+<li>Drag a <strong>Nectryn Button</strong> into your screen and set its <strong>Role</strong> to Primary.</li>
+<li>Drag a <strong>Nectryn Text</strong> into the button. Set its <strong>Role</strong> to Button and write <code>Play</code> in <strong>Text</strong>.</li>
+<li>Use the button&#39;s <code>On Clicked</code>, as with any Unreal button.</li>
+</ol>
+<p id="for-a-lobby-and-a-server-list"><strong>For a lobby and a server list</strong></p>
+<p>These read what they need from Nectryn. There is nothing to wire.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it shows</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Widget"><strong>Nectryn Session Players</strong></td>
+<td data-r="What it shows">&quot;2 / 4&quot;, in a row of your server list. Empty when the number is not known.</td>
+<td data-r="What it needs">An integer variable in the row with the <code>Session Index</code> of the search. Its name goes in <strong>Index Variable</strong> (<code>SessionIndex</code>).</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Player Badges</strong></td>
+<td data-r="What it shows">The tags HOST, YOU and READY or NOT READY of one player.</td>
+<td data-r="What it needs">A variable in the player&#39;s card that holds the Player State. Its name goes in <strong>Player Variable</strong> (<code>Target<wbr>Player<wbr>State</code>). For the ready tag, a bool in your Player State, named in <strong>Ready Variable</strong> (<code>IsReady</code>). <strong>Host Icon</strong> is a small picture before HOST; <code>T_Icon_Crown</code> is ready for it.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Empty Seats</strong></td>
+<td data-r="What it shows">A dim row for each free seat, up to <strong>Max Rows</strong> (7).</td>
+<td data-r="What it needs">The player limit of the session.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Lobby Info</strong></td>
+<td data-r="What it shows">The number of players, the room code with <strong>Copy</strong> (host only) and what everyone is waiting for.</td>
+<td data-r="What it needs">The bool in <strong>Ready Variable</strong>, for the line about ready players.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Join By Code</strong></td>
+<td data-r="What it shows">A line, a box for a room code and a <strong>Join</strong> button.</td>
+<td data-r="What it needs">Nothing. <strong>Label</strong> is the line before the box (&quot;Have a code?&quot;); empty shows no line.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Copy Code</strong></td>
+<td data-r="What it shows">A <strong>Copy</strong> button that puts a code on the clipboard, so that the player can paste it in a chat. It says <strong>Copied</strong> for 2 seconds.</td>
+<td data-r="What it needs"><strong>Code</strong>: which code it copies. <strong>Room</strong> is the code of the room this game hosts, so only the host sees the button. <strong>Party</strong> is the code of the party the player is in. While there is no code, the button does not show.</td>
+</tr>
+<tr>
+<td data-r="Widget"><strong>Nectryn Lobby Actions</strong></td>
+<td data-r="What it shows">The buttons <strong>Ready</strong>, <strong>Start</strong> (host only) and <strong>Leave</strong>.</td>
+<td data-r="What it needs"><strong>Ready Function</strong>: an event of your Player Controller, with no inputs, that turns ready on and off on the server (<code>Server ToggleIsReady</code>). <strong>Start Map</strong>: the level of your match; empty shows no Start button. <strong>Menu Map</strong>: the level that Leave opens. <strong>Stacked</strong> puts one button under the other.</td>
+</tr>
+</tbody></table></div>
+<p id="what-nectryn-join-by-code-does"><strong>What Nectryn Join By Code does</strong></p>
+<ul>
+<li>The player types or pastes the code and presses <strong>Join</strong>, or Enter. Dashes, spaces and letter case do not matter.</li>
+<li>If the room has a password, a password box appears. The player types it and presses <strong>Join</strong> again. Another code takes that box away.</li>
+<li>While it waits, a line under the box says &quot;Looking for the room...&quot;, and <strong>Join</strong> is paler and does nothing. It can still have the focus, so a player with a gamepad can move from it to <strong>Back</strong>. When the join does not work, the same line says why, with the text of <code>Text - Describe Join Result</code>.</li>
+<li>If the player leaves the screen before the answer, the search for the code stops, and the game does not go to that room later. No event fires, and a join from the list goes on.</li>
+</ul>
+<blockquote>
+<p><strong>Guests see no player limit?</strong> Set the <strong>Game State Class</strong> of your lobby&#39;s Game Mode to <code>Nectryn<wbr>Lobby<wbr>Game<wbr>State</code>, or to a child of it. It tells every PC the limit and who hosts. <code>GM_<wbr>Nectryn_<wbr>Lobby</code> already uses it. Without it, the guests see only the number of players, and no free seats. It needs a new build of the game for the host and for the guests.</p>
+</blockquote>
+<p>If the ready bool or the ready event does not exist, that tag, line or button does not show. Nothing breaks.</p>
+<p>In C++, include <code>Nectryn<wbr>Screen<wbr>Widgets.<wbr>h</code>, <code>Nectryn<wbr>Lobby<wbr>Widgets.<wbr>h</code> or <code>Nectryn<wbr>Screen<wbr>Style.<wbr>h</code>.</p>
+<h2 id="169-keyboard-and-gamepad">16.9 Keyboard and gamepad<a class="anc" href="#169-keyboard-and-gamepad" aria-label="Link to this section">#</a></h2>
+<p id="the-menus-open-with-one-button-already-chosen"><strong>The menus open with one button already chosen.</strong> So the arrow keys and the gamepad work at once, with no click first.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Chosen button</th>
+</tr>
+</thead>
+<tbody><tr id="wb-mainmenu-2">
+<td data-r="Screen"><code>WB_MainMenu</code></td>
+<td data-r="Chosen button"><strong>Quick Match</strong></td>
+</tr>
+<tr id="wb-serverlist-2">
+<td data-r="Screen"><code>WB_ServerList</code></td>
+<td data-r="Chosen button"><strong>Refresh</strong></td>
+</tr>
+<tr id="wb-hostoptions-2">
+<td data-r="Screen"><code>WB_HostOptions</code></td>
+<td data-r="Chosen button"><strong>Create room</strong></td>
+</tr>
+<tr id="wb-matchmaking-2">
+<td data-r="Screen"><code>WB_Matchmaking</code></td>
+<td data-r="Chosen button"><strong>Cancel</strong></td>
+</tr>
+<tr id="wb-party-2">
+<td data-r="Screen"><code>WB_Party</code></td>
+<td data-r="Chosen button"><strong>Create party</strong>; inside a party, <strong>Play together</strong> for the leader and <strong>Ready</strong> for the others</td>
+</tr>
+<tr id="wb-profile-2">
+<td data-r="Screen"><code>WB_Profile</code></td>
+<td data-r="Chosen button"><strong>Back</strong></td>
+</tr>
+<tr id="wb-lobby-2">
+<td data-r="Screen"><code>WB_Lobby</code></td>
+<td data-r="Chosen button"><strong>Ready</strong>; when nobody joined for a while, <strong>Keep waiting</strong></td>
+</tr>
+<tr id="wb-accountsetup-2">
+<td data-r="Screen"><code>WB_<wbr>Account<wbr>Setup</code></td>
+<td data-r="Chosen button"><strong>Confirm</strong></td>
+</tr>
+<tr id="wb-lostaccount-2">
+<td data-r="Screen"><code>WB_LostAccount</code></td>
+<td data-r="Chosen button"><strong>Back to my old account</strong></td>
+</tr>
+<tr id="wb-signin-2">
+<td data-r="Screen"><code>WB_SignIn</code></td>
+<td data-r="Chosen button"><strong>Cancel</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>If your players walk around in the lobby,</strong> select <code>LobbyActions</code> in <code>WB_Lobby</code> and turn <strong>Focus When Shown</strong> off. While a button has the focus, the keys do not reach the character.</p>
+<p>A strong line around the button shows which one is chosen. It moves with the arrow keys and the gamepad, and a mouse click takes it away.</p>
+<p><strong>To choose the first button in a screen of your own,</strong> use a <strong>Nectryn Button</strong> and tick <strong>Focus When Shown</strong>, on one button only. It works with <strong>Use Style</strong> off too, but then the line is the one of your own button style. It does not take the focus from a player who is writing in a text box.</p>
+<blockquote>
+<p><strong>Use Focus When Shown in menus only.</strong> While a button has the focus, the keys do not reach the character.</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="what-works-without-the-table.html" rel="prev"><small>Previous</small>15. What Works Without the Table</a><a class="prox" href="faq-and-troubleshooting.html" rel="next"><small>Next</small>17. FAQ and Troubleshooting</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#161-what-you-get">16.1 What you get</a></li><li><a href="#162-the-two-blueprints-worth-reading-first">16.2 The two Blueprints worth reading first</a></li><li><a href="#163-the-screens">16.3 The screens</a></li><li><a href="#164-test-shortcuts-you-can-add">16.4 Test shortcuts you can add</a></li><li><a href="#165-trying-it-with-two-players-on-one-pc">16.5 Trying it with two players on one PC</a></li><li><a href="#166-a-quick-tour-what-to-try">16.6 A quick tour (what to try)</a></li><li><a href="#167-change-the-look-in-one-place">16.7 Change the look in one place</a></li><li><a href="#168-use-the-style-in-your-own-screens">16.8 Use the style in your own screens</a></li><li><a href="#169-keyboard-and-gamepad">16.9 Keyboard and gamepad</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

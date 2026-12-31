@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors · Nectryn guide</title>
+<meta name="description" content="Nectryn does not use numbered error codes such as &quot;ERR 5008&quot;. A message like that comes from the game, not from the plugin. Nectryn reports a failure in…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/errors.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Errors · Nectryn guide"><meta property="og:description" content="Nectryn does not use numbered error codes such as &quot;ERR 5008&quot;. A message like that comes from the game, not from the plugin. Nectryn reports a failure in…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/errors.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html" aria-current="page">14. Errors</a><ul><li><a href="#141-how-nectryn-reports-a-problem">14.1 How Nectryn reports a problem</a></li><li><a href="#142-table-and-network">14.2 Table and network</a></li><li><a href="#143-sessions-create-update-find-join">14.3 Sessions (create, update, find, join)</a></li><li><a href="#144-matchmaking-and-the-queue">14.4 Matchmaking and the queue</a></li><li><a href="#145-rejoin-after-a-drop">14.5 Rejoin after a drop</a></li><li><a href="#146-passwords-and-codes">14.6 Passwords and codes</a></li><li><a href="#147-players-and-accounts">14.7 Players and accounts</a></li><li><a href="#148-party">14.8 Party</a></li><li><a href="#149-friends-invites-and-chat">14.9 Friends, invites and chat</a></li><li><a href="#1410-if-an-error-is-not-listed">14.10 If an error is not listed</a></li></ul></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="14-errors">14. Errors</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#141-how-nectryn-reports-a-problem">14.1 How Nectryn reports a problem</a></li><li><a href="#142-table-and-network">14.2 Table and network</a></li><li><a href="#143-sessions-create-update-find-join">14.3 Sessions (create, update, find, join)</a></li><li><a href="#144-matchmaking-and-the-queue">14.4 Matchmaking and the queue</a></li><li><a href="#145-rejoin-after-a-drop">14.5 Rejoin after a drop</a></li><li><a href="#146-passwords-and-codes">14.6 Passwords and codes</a></li><li><a href="#147-players-and-accounts">14.7 Players and accounts</a></li><li><a href="#148-party">14.8 Party</a></li><li><a href="#149-friends-invites-and-chat">14.9 Friends, invites and chat</a></li><li><a href="#1410-if-an-error-is-not-listed">14.10 If an error is not listed</a></li></ul></details><!--g--><h2 id="141-how-nectryn-reports-a-problem">14.1 How Nectryn reports a problem<a class="anc" href="#141-how-nectryn-reports-a-problem" aria-label="Link to this section">#</a></h2>
+<p>Nectryn does <strong>not</strong> use numbered error codes such as &quot;ERR 5008&quot;. A message like that comes from the game, not from the plugin. Nectryn reports a failure in two layers:</p>
+<ol>
+<li><strong>A result value in Blueprint.</strong> Almost every action ends in an event that carries an enum or a <code>bWasSuccessful</code> flag, for example <strong>On Join Session Result</strong> (an <code>ENectryn<wbr>Join<wbr>By<wbr>Code<wbr>Result</code>), <strong>On Create Session Failed</strong>, <strong>On Rejoin Failed</strong>, <strong>On Login Complete</strong> or <strong>On Party Join Complete</strong>. These enums are the plugin&#39;s real &quot;error codes&quot;: they are stable names a game can switch on. Sections <a href="#143-sessions-create-update-find-join">14.3</a> to <a href="#149-friends-invites-and-chat">14.9</a> list every value, what it means and what to do.</li>
+<li><strong>A message from the table.</strong> When the session table refuses a call, it answers with an HTTP status and a short text (JSON <code>{&quot;error&quot;: &quot;...&quot;}</code>, or plain text for a wrong route). Some events pass that text on in an <code>Error</code> or <code>Detail</code> string. The texts are in 14.2 to 14.9 next to the values they cause. The plugin logs failed table calls to the Output Log; the exact wording of those log lines can differ from the table text.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> the <code>Text - Describe ...</code> nodes turn a join, create, rejoin, sign-in or session-end result into a short line for the player, in English and ready for the Localization Dashboard. For your own wording, <code>Switch on</code> the enum in Blueprint and set one <code>Text</code> per value. Do not show the raw table text to players: it is written for developers and is in English only.</p>
+</blockquote>
+<figure><button type="button" data-g="img/14-join-session-result-a-5f64.webp" aria-label="Enlarge the picture"><img src="img/14-join-session-result-a-5f64.webp" alt="On Join Session Result feeding a Switch on ENectrynJoinByCodeResult, one message per value (bind and switch)" width="720" height="580" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/14-join-session-result-b-3e2b.webp" aria-label="Enlarge the picture"><img src="img/14-join-session-result-b-3e2b.webp" alt="On Join Session Result feeding a Switch on ENectrynJoinByCodeResult, one message per value (Print String nodes, first part)" width="724" height="796" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/14-join-session-result-c-c89b.webp" aria-label="Enlarge the picture"><img src="img/14-join-session-result-c-c89b.webp" alt="On Join Session Result feeding a Switch on ENectrynJoinByCodeResult, one message per value (Print String nodes, continued)" width="724" height="822" loading="lazy" decoding="async"></button></figure>
+<p id="how-a-game-maps-these-to-its-own-codes"><strong>How a game maps these to its own codes.</strong> A game that wants numbered codes keeps one table in its own code: enum value in, game code and player-friendly message out. For example, a game could turn the result <strong>Too Many Tries</strong> of <strong>On Join Session Result</strong> into its own &quot;wait ten minutes&quot; message, and <strong>Unreachable</strong> of <strong>On Create Session Failed</strong> into its own &quot;no connection to the server&quot; code. Codes such as &quot;ERR 5008 · CONNECTION TIMED OUT&quot; seen in a shipped game are produced by that game from these values, not by Nectryn. The plugin has no list of game codes, so none is listed here.</p>
+<p>The table&#39;s HTTP statuses follow normal rules: <code>400</code> the request was wrong, <code>403</code> not allowed or wrong secret, <code>404</code> not found, <code>409</code> the current state does not allow it, <code>410</code> gone or expired, <code>413</code> too big, <code>426</code> a WebSocket was needed, <code>429</code> too many tries or too fast (the answer usually has a <code>Retry-After</code> header: the number of seconds to wait), <code>502</code> the table could not reach another service (Google), <code>503</code> the table cannot serve this right now: a relay limit was reached, or a deployed table has test settings on. The reason is in the text of the answer.</p>
+<h2 id="142-table-and-network">14.2 Table and network<a class="anc" href="#142-table-and-network" aria-label="Link to this section">#</a></h2>
+<p>How a game learns that the table is not reachable: the event <strong>On Table Status Changed</strong> gives an <code>ENectryn<wbr>Table<wbr>Status</code>.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Result / text</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="table-status-offline-enectryntablestatus">
+<td data-r="Result / text">Table status <strong>Offline</strong> (<code>ENectryn<wbr>Table<wbr>Status</code>)</td>
+<td data-r="Meaning">The table did not answer.</td>
+<td data-r="What to do">Check the player&#39;s internet, then <strong>Server Address</strong> (it must end with <code>/api</code>, <a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>). Check that the table is deployed (open its address in a browser).</td>
+</tr>
+<tr id="table-status-unknown">
+<td data-r="Result / text">Table status <strong>Unknown</strong></td>
+<td data-r="Meaning">The plugin has not asked the table yet.</td>
+<td data-r="What to do">Wait; it changes after the first call.</td>
+</tr>
+<tr id="create-session-failed-unreachable-enectryncreatesessionfailure">
+<td data-r="Result / text">Create session failed: <strong>Unreachable</strong> (<code>ENectryn<wbr>Create<wbr>Session<wbr>Failure</code>)</td>
+<td data-r="Meaning">The table did not answer when creating a session (offline, wrong address, no internet).</td>
+<td data-r="What to do">As for Offline above.</td>
+</tr>
+<tr id="create-session-failed-toomanyfromaddress">
+<td data-r="Result / text">Create session failed: <strong>TooManyFromAddress</strong></td>
+<td data-r="Meaning">The table is full, or this address already hosts as many sessions as the table allows. Table texts: <code>session table is full</code> (<code>NECTRYN_<wbr>MAX_<wbr>SESSIONS</code>), <code>too many sessions from this address</code> (<code>NECTRYN_<wbr>MAX_<wbr>PER_<wbr>IP</code>), both HTTP 429.</td>
+<td data-r="What to do">Close an old session, or raise the limits in <a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>.</td>
+</tr>
+<tr id="create-session-failed-gamebudget-table-text-this-game-used">
+<td data-r="Result / text">Create session failed: <strong>GameBudget</strong>. Table text: <code>this game used its daily budget of new sessions on this table; new hosts open again at 00:00 UTC</code> (429)</td>
+<td data-r="Meaning">The game opened as many new sessions today as <code>NECTRYN_<wbr>GAME_<wbr>DAILY_<wbr>SESSIONS</code> allows (a limit that comes turned off, <a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+<td data-r="What to do">Wait for 00:00 UTC, or raise the limit.</td>
+</tr>
+<tr id="create-session-failed-refused">
+<td data-r="Result / text">Create session failed: <strong>Refused</strong></td>
+<td data-r="Meaning">The table answered with a refusal: wrong settings, a refused server key or player, or an old table.</td>
+<td data-r="What to do">Read the Output Log for the table&#39;s text. Check <strong>Game Id</strong>, the server key (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>) and that the table is up to date.</td>
+</tr>
+<tr id="create-session-failed-other">
+<td data-r="Result / text">Create session failed: <strong>Other</strong></td>
+<td data-r="Meaning">The session could not start for another reason (it already exists, or the answer made no sense).</td>
+<td data-r="What to do">Read the Output Log.</td>
+</tr>
+<tr id="404-page-not-found">
+<td data-r="Result / text"><code>404 page not found</code></td>
+<td data-r="Meaning">The address does not exist on the table (a wrong path, often an address typed without <code>/api</code>).</td>
+<td data-r="What to do">Fix <strong>Server Address</strong>.</td>
+</tr>
+<tr id="405-method-not-allowed">
+<td data-r="Result / text"><code>405 Method Not Allowed</code></td>
+<td data-r="Meaning">Right path, wrong HTTP method.</td>
+<td data-r="What to do">Update the plugin and the table to the same release.</td>
+</tr>
+<tr id="could-not-read-request-body-400">
+<td data-r="Result / text"><code>could not read request body: ...</code> (400)</td>
+<td data-r="Meaning">The table could not read what the plugin sent.</td>
+<td data-r="What to do">The plugin and the table are different releases. Update both.</td>
+</tr>
+<tr id="this-table-does-not-offer-a-relay-404-this">
+<td data-r="Result / text"><code>this table does not offer a relay</code> (404) / <code>this session did not ask for the relay</code> (403)</td>
+<td data-r="Meaning">The relay is switched off (<code>NECTRYN_RELAY</code>), or this session did not ask for one.</td>
+<td data-r="What to do">Use another connection route (<a href="connection.html#5-connection">Section 5</a>), or switch the relay on.</td>
+</tr>
+<tr id="the-relay-is-full-n-sessions-are-using-it">
+<td data-r="Result / text"><code>the relay is full: &lt;N&gt; sessions are using it right now</code> (503)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>SESSIONS</code> was reached.</td>
+<td data-r="What to do">Try again in a minute, or raise the cap (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="the-relay-used-its-daily-budget-of-n-messages">
+<td data-r="Result / text"><code>the relay used its daily budget of &lt;N&gt; messages; it opens again at 00:00 UTC</code> (503)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>RELAY_<wbr>DAILY_<wbr>MESSAGES</code> was reached (for voice games, <code>NECTRYN_<wbr>RELAY_<wbr>VOICE_<wbr>DAILY_<wbr>MESSAGES</code>).</td>
+<td data-r="What to do">Wait for 00:00 UTC, or raise the cap. Hosts that players reach directly keep working.</td>
+</tr>
+<tr id="the-sessions-of-this-host-s-address-used-their">
+<td data-r="Result / text"><code>the sessions of this host&#39;s address used their daily budget of &lt;N&gt; relay messages; it opens again at 00:00 UTC</code> (503)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>RELAY_<wbr>DAILY_<wbr>MESSAGES_<wbr>PER_<wbr>ADDRESS</code> was reached (for voice games, <code>NECTRYN_<wbr>RELAY_<wbr>VOICE_<wbr>DAILY_<wbr>MESSAGES_<wbr>PER_<wbr>ADDRESS</code>). Other hosts are not affected.</td>
+<td data-r="What to do">Wait for 00:00 UTC, or raise the limit. Several dedicated servers on one machine count as one address.</td>
+</tr>
+<tr id="this-address-already-uses-the-relay-in-n-sessions">
+<td data-r="Result / text"><code>this address already uses the relay in &lt;N&gt; sessions</code> (503)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>ROOMS_<wbr>PER_<wbr>ADDRESS</code>, a limit that comes turned off.</td>
+<td data-r="What to do">Close a session, or raise the limit.</td>
+</tr>
+<tr id="this-relay-room-is-full-503">
+<td data-r="Result / text"><code>this relay room is full</code> (503)</td>
+<td data-r="Meaning">The room holds as many player connections as it may (<code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>CONNECTIONS</code>), and all of them are in the match or have only just arrived.</td>
+<td data-r="What to do">Try again in a few seconds.</td>
+</tr>
+<tr id="this-address-was-closed-for-flooding-this-relay-room">
+<td data-r="Result / text"><code>this address was closed for flooding this relay room; try again later</code> (429)</td>
+<td data-r="Meaning">A player at this address flooded the room, or sent a message that was too big, less than 5 minutes ago.</td>
+<td data-r="What to do">Wait for the time in <code>Retry-After</code>. If an honest player gets this, raise the limit that closed the connection (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="too-many-relay-connections-from-this-address-try-again">
+<td data-r="Result / text"><code>too many relay connections from this address; try again in a minute</code> (429)</td>
+<td data-r="Meaning">More than 20 connections to one room in a minute from one address (four times the player limit, if that is larger).</td>
+<td data-r="What to do">Wait; look for a client that keeps reconnecting.</td>
+</tr>
+<tr id="too-many-open-relay-connections-from-this-address-429">
+<td data-r="Result / text"><code>too many open relay connections from this address</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>RELAY_<wbr>MAX_<wbr>CONNECTIONS_<wbr>PER_<wbr>ADDRESS</code>, a limit that comes turned off.</td>
+<td data-r="What to do">Raise it if your players share one address (a school, a LAN party).</td>
+</tr>
+<tr id="log-line-meeting-room-connection-closed-code-reason">
+<td data-r="Result / text">Log line <code>Meeting room: ... connection closed (&lt;code&gt; &lt;reason&gt;)</code></td>
+<td data-r="Meaning">The table closed a relay connection. <code>1008</code>: too many messages, or a connection that never joined the match. <code>1009</code>: a message too big. <code>4003</code>: a daily budget is used up (of the table, or of the host&#39;s address). <code>4005</code>: the host did not come back. <code>4404</code>: the session left the table.</td>
+<td data-r="What to do"><a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a> explains each code and the setting behind it.</td>
+</tr>
+<tr id="expected-a-websocket-upgrade-426-role-must-be-host">
+<td data-r="Result / text"><code>expected a WebSocket upgrade</code> (426), <code>role must be host or client</code> (400)</td>
+<td data-r="Meaning">A WebSocket route was called as a normal request, or a relay call was malformed.</td>
+<td data-r="What to do">Plugin and table are different releases. Update both.</td>
+</tr>
+<tr id="this-table-has-test-settings-on-name-so-player">
+<td data-r="Result / text"><code>this table has test settings on (&lt;NAME&gt;), so player routes only answer on wrangler dev</code> (503)</td>
+<td data-r="Meaning">A test-only setting such as <code>NECTRYN_<wbr>TEST_<wbr>HOOKS</code> is on in a deployed table.</td>
+<td data-r="What to do">Remove the test setting from <code>wrangler.toml</code> and deploy again (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</td>
+</tr>
+</tbody></table></div>
+<h2 id="143-sessions-create-update-find-join">14.3 Sessions (create, update, find, join)<a class="anc" href="#143-sessions-create-update-find-join" aria-label="Link to this section">#</a></h2>
+<p>Each way of joining has its own event: <strong>On Join Session Result</strong> for the server list, <strong>On Join By Code Complete</strong> for a session code and <strong>On Join Friend Complete</strong> for a friend&#39;s session. All three carry an <code>ENectryn<wbr>Join<wbr>By<wbr>Code<wbr>Result</code>; the first two also carry a <code>Retry<wbr>After<wbr>Seconds</code> number. <strong>On Join Session Complete</strong> also still fires with true or false.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Table text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="joined">
+<td data-r="Result"><strong>Joined</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The join started.</td>
+<td data-r="What to do">Nothing; the game travels to the host. If the host then refuses the player, <strong>On Join Refused</strong> tells why: see &quot;When the connection fails after <code>Joined</code>&quot; in <a href="hosting-and-joining.html#43-the-server-list">Section 4.3</a>.</td>
+</tr>
+<tr id="notfound">
+<td data-r="Result"><strong>NotFound</strong></td>
+<td data-r="Table text (HTTP)"><code>session code not found</code> (404), <code>session not found</code> (404)</td>
+<td data-r="Meaning">No session has that code, or it ended or timed out (a session expires after <code>NECTRYN_TTL</code> without a heartbeat).</td>
+<td data-r="What to do">Check the code; refresh the list; ask the host if the session is still open.</td>
+</tr>
+<tr id="full">
+<td data-r="Result"><strong>Full</strong></td>
+<td data-r="Table text (HTTP)"><code>session is full</code> (409)</td>
+<td data-r="Meaning">No free player slot.</td>
+<td data-r="What to do">Try later, or another session.</td>
+</tr>
+<tr id="codenotallowed">
+<td data-r="Result"><strong>CodeNotAllowed</strong></td>
+<td data-r="Table text (HTTP)"><code>this session does not take players by code</code> (404)</td>
+<td data-r="Meaning">The host turned <strong>Allow Join By Code</strong> off. A game older than 1.5.0 shows <strong>NotFound</strong> instead.</td>
+<td data-r="What to do">Ask the host for an invite, or join from the list if the session is there (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</td>
+</tr>
+<tr id="otherversion">
+<td data-r="Result"><strong>OtherVersion</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The session plays another <strong>Game Version</strong>.</td>
+<td data-r="What to do">Update the game.</td>
+</tr>
+<tr id="ownsession">
+<td data-r="Result"><strong>OwnSession</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The code is of the session this player hosts.</td>
+<td data-r="What to do">Nothing to do.</td>
+</tr>
+<tr id="toomanytries">
+<td data-r="Result"><strong>TooManyTries</strong></td>
+<td data-r="Table text (HTTP)"><code>too many wrong session codes from this address; try again in N minutes</code> (429)</td>
+<td data-r="Meaning">Too many wrong codes from one address (<code>NECTRYN_<wbr>SESSION_<wbr>CODE_<wbr>TRIES</code>).</td>
+<td data-r="What to do">Wait; <code>Retry<wbr>After<wbr>Seconds</code> says how long.</td>
+</tr>
+<tr id="notsupported">
+<td data-r="Result"><strong>NotSupported</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The table is an old release without this feature.</td>
+<td data-r="What to do">Publish the table that comes with this version of the plugin (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</td>
+</tr>
+<tr id="failed">
+<td data-r="Result"><strong>Failed</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Another failure (no answer, bad answer), or your game stopped the join with <code>Session - Release Seat</code>.</td>
+<td data-r="What to do">Read the Output Log.</td>
+</tr>
+<tr id="friendsonly">
+<td data-r="Result"><strong>FriendsOnly</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The session is for friends only and this player is not a friend.</td>
+<td data-r="What to do">Ask the host for a friend request.</td>
+</tr>
+<tr id="notjoinable">
+<td data-r="Result"><strong>NotJoinable</strong></td>
+<td data-r="Table text (HTTP)"><code>your friend is not in a session you can join</code> (409)</td>
+<td data-r="Meaning">A friend&#39;s session cannot be joined (not hosting, private).</td>
+<td data-r="What to do">Try again when the friend shows Joinable.</td>
+</tr>
+<tr id="passwordmissing">
+<td data-r="Result"><strong>PasswordMissing</strong></td>
+<td data-r="Table text (HTTP)"><code>this session needs a password</code> (403)</td>
+<td data-r="Meaning">The session has a password and none was sent.</td>
+<td data-r="What to do">Ask for the password; show the password box.</td>
+</tr>
+<tr id="passwordwrong">
+<td data-r="Result"><strong>PasswordWrong</strong></td>
+<td data-r="Table text (HTTP)"><code>wrong session password</code> (403)</td>
+<td data-r="Meaning">The password is wrong.</td>
+<td data-r="What to do">Try again.</td>
+</tr>
+<tr id="toomanytries-password">
+<td data-r="Result"><strong>TooManyTries</strong> (password)</td>
+<td data-r="Table text (HTTP)"><code>too many wrong session passwords from this address; try again in N minutes</code> (429)</td>
+<td data-r="Meaning">Too many wrong passwords from one address (<code>NECTRYN_<wbr>SESSION_<wbr>PASSWORD_<wbr>TRIES</code>).</td>
+<td data-r="What to do">Wait for <code>Retry<wbr>After<wbr>Seconds</code>.</td>
+</tr>
+</tbody></table></div>
+<p>Other table texts when hosting or updating a session:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="this-session-plays-version-x-of-the-game-this">
+<td data-r="Text (HTTP)"><code>this session plays version X of the game; this game is Y</code> (409)</td>
+<td data-r="Meaning">The result <strong>OtherVersion</strong>: different <strong>Game Version</strong>.</td>
+<td data-r="What to do">Update the game.</td>
+</tr>
+<tr id="a-queue-match-has-no-session-code-409-could">
+<td data-r="Text (HTTP)"><code>a queue match has no session code</code> (409), <code>could not make a session code, try again</code> (503), <code>too many new session codes from this address; try again in N minutes</code> (429)</td>
+<td data-r="Meaning">Session code requests: queue matches have no code; a rare clash; or too many new codes.</td>
+<td data-r="What to do">Try again, or wait.</td>
+</tr>
+<tr id="too-many-address-refreshes-for-this-session-try-again">
+<td data-r="Text (HTTP)"><code>too many address refreshes for this session; try again in N minutes</code> (429), <code>too many member reports for this session; ...</code> (429)</td>
+<td data-r="Meaning">The host changes its address or reports players too often.</td>
+<td data-r="What to do">Slow down.</td>
+</tr>
+<tr id="wrong-session-token-403">
+<td data-r="Text (HTTP)"><code>wrong session token</code> (403)</td>
+<td data-r="Meaning">The host&#39;s session token does not match; the session was re-created or the call came from someone else.</td>
+<td data-r="What to do">The host should re-create the session.</td>
+</tr>
+<tr id="no-usable-address-for-this-session-400">
+<td data-r="Text (HTTP)"><code>no usable address for this session</code> (400)</td>
+<td data-r="Meaning">The table could not find a public address for the host.</td>
+<td data-r="What to do">Check the host&#39;s network (<a href="connection.html#5-connection">Section 5</a>).</td>
+</tr>
+<tr id="password-is-too-long-at-most-128-bytes-400">
+<td data-r="Text (HTTP)"><code>password is too long (at most 128 bytes)</code> (400)</td>
+<td data-r="Meaning">Session password over 128 bytes.</td>
+<td data-r="What to do">Use a shorter password.</td>
+</tr>
+<tr id="game-is-required-400">
+<td data-r="Text (HTTP)"><code>game is required</code> (400)</td>
+<td data-r="Meaning"><strong>Game Id</strong> is empty.</td>
+<td data-r="What to do">Set <strong>Game Id</strong> in Project Settings → Plugins → Nectryn.</td>
+</tr>
+<tr id="players-must-be-between-2-and-64-minplayers-must">
+<td data-r="Text (HTTP)"><code>players must be between 2 and 64</code>, <code>minPlayers must be between 2 and players</code> (400)</td>
+<td data-r="Meaning">Bad player limits in a queue or session request.</td>
+<td data-r="What to do">Fix the limits in the node.</td>
+</tr>
+<tr id="a-queue-match-cannot-have-a-password-400">
+<td data-r="Text (HTTP)"><code>a queue match cannot have a password</code> (400)</td>
+<td data-r="Meaning">A password was set on a session opened by the matchmaking queue.</td>
+<td data-r="What to do">Remove the password.</td>
+</tr>
+<tr id="session-update-nothosting-notsupported-toomanytries-failed-enectrynsessionupdateresult">
+<td data-r="Text (HTTP)">Session update: <strong>NotHosting</strong>, <strong>NotSupported</strong>, <strong>TooManyTries</strong>, <strong>Failed</strong> (<code>ENectryn<wbr>Session<wbr>Update<wbr>Result</code>)</td>
+<td data-r="Meaning">Not hosting a session now; table without the feature; too many updates; other failure. <strong>Updated</strong> means it worked.</td>
+<td data-r="What to do">Host a session first; reduce how often you change the session.</td>
+</tr>
+</tbody></table></div>
+<h2 id="144-matchmaking-and-the-queue">14.4 Matchmaking and the queue<a class="anc" href="#144-matchmaking-and-the-queue" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="matchmaking-result-nomatch-enectrynmatchmakingresult-on-join-best-session-complete">
+<td data-r="Result">Matchmaking result <strong>NoMatch</strong> (<code>ENectryn<wbr>Matchmaking<wbr>Result</code>; <strong>On Join Best Session Complete</strong>, <strong>On Queue Complete</strong>)</td>
+<td data-r="Meaning">No session fits the criteria, and the player is not meant to host.</td>
+<td data-r="What to do">Widen the criteria or let the game host one.</td>
+</tr>
+<tr id="failed-2">
+<td data-r="Result"><strong>Failed</strong></td>
+<td data-r="Meaning">The table answered with a failure or did not answer.</td>
+<td data-r="What to do">See <a href="#142-table-and-network">14.2</a>.</td>
+</tr>
+<tr id="cancelled">
+<td data-r="Result"><strong>Cancelled</strong></td>
+<td data-r="Meaning">The player or the game cancelled.</td>
+<td data-r="What to do">Nothing. <strong>Joined</strong> and <strong>Hosted</strong> are the success values.</td>
+</tr>
+<tr id="matchmaking-queue-is-full-429">
+<td data-r="Result"><code>matchmaking queue is full</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>TICKETS</code> reached.</td>
+<td data-r="What to do">Try later; raise the limit.</td>
+</tr>
+<tr id="too-many-tickets-from-this-address-429">
+<td data-r="Result"><code>too many tickets from this address</code> (429)</td>
+<td data-r="Meaning">One address holds too many queue tickets.</td>
+<td data-r="What to do">Leave the queue first.</td>
+</tr>
+<tr id="ticket-not-found-404">
+<td data-r="Result"><code>ticket not found</code> (404)</td>
+<td data-r="Meaning">The queue ticket expired (no answer within <code>NECTRYN_<wbr>TICKET_<wbr>TTL</code>), was removed, or the same player entered the queue again, here or on another device.</td>
+<td data-r="What to do">Join the queue again.</td>
+</tr>
+<tr id="this-ticket-cannot-open-that-match-403">
+<td data-r="Result"><code>this ticket cannot open that match</code> (403)</td>
+<td data-r="Meaning">The ticket does not belong to that queue match.</td>
+<td data-r="What to do">Join the queue again.</td>
+</tr>
+<tr id="minscore-must-be-between-0-and-1-widenseconds-must">
+<td data-r="Result"><code>minScore must be between 0 and 1</code>, <code>widenSeconds must be zero or more</code>, <code>shrink<wbr>After<wbr>Seconds must be zero or more</code> (400)</td>
+<td data-r="Meaning">A matchmaking setting is out of range.</td>
+<td data-r="What to do">Fix the value in the node.</td>
+</tr>
+<tr id="quickjoin-was-removed-from-this-table-use-get-api">
+<td data-r="Result"><code>quickjoin was removed from this table; use GET /api/match or GET /api/sessions</code> (410)</td>
+<td data-r="Meaning">The old Quick Join route was called by an outdated plugin.</td>
+<td data-r="What to do">Update the plugin.</td>
+</tr>
+</tbody></table></div>
+<h2 id="145-rejoin-after-a-drop">14.5 Rejoin after a drop<a class="anc" href="#145-rejoin-after-a-drop" aria-label="Link to this section">#</a></h2>
+<p><strong>On Rejoin Failed</strong> gives an <code>ENectryn<wbr>Rejoin<wbr>Failure</code> and a <code>Detail</code> text.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="cancelled-2">
+<td data-r="Reason"><strong>Cancelled</strong></td>
+<td data-r="Meaning">The player cancelled the rejoin.</td>
+<td data-r="What to do">Nothing.</td>
+</tr>
+<tr id="left">
+<td data-r="Reason"><strong>Left</strong></td>
+<td data-r="Meaning">The player had left the session on purpose.</td>
+<td data-r="What to do">Join normally.</td>
+</tr>
+<tr id="kicked">
+<td data-r="Reason"><strong>Kicked</strong></td>
+<td data-r="Meaning">The host kicked the player.</td>
+<td data-r="What to do">The player may join again unless banned.</td>
+</tr>
+<tr id="banned">
+<td data-r="Reason"><strong>Banned</strong></td>
+<td data-r="Meaning">The host banned the player from this session.</td>
+<td data-r="What to do">The player cannot return while it runs.</td>
+</tr>
+<tr id="sessionended">
+<td data-r="Reason"><strong>SessionEnded</strong></td>
+<td data-r="Meaning">The session no longer exists.</td>
+<td data-r="What to do">Join or host another one.</td>
+</tr>
+<tr id="expired">
+<td data-r="Reason"><strong>Expired</strong></td>
+<td data-r="Meaning">The rejoin pass or the time window ran out.</td>
+<td data-r="What to do">Join normally.</td>
+</tr>
+<tr id="refused">
+<td data-r="Reason"><strong>Refused</strong></td>
+<td data-r="Meaning">The table or the host refused the pass.</td>
+<td data-r="What to do">Join normally.</td>
+</tr>
+<tr id="toomanytries-2">
+<td data-r="Reason"><strong>TooManyTries</strong></td>
+<td data-r="Meaning">Too many rejoin attempts.</td>
+<td data-r="What to do">Wait a few minutes.</td>
+</tr>
+<tr id="notsupported-2">
+<td data-r="Reason"><strong>NotSupported</strong></td>
+<td data-r="Meaning">The table does not support rejoin.</td>
+<td data-r="What to do">Publish the table that comes with this version of the plugin (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</td>
+</tr>
+<tr id="nopass">
+<td data-r="Reason"><strong>NoPass</strong></td>
+<td data-r="Meaning">The plugin has no saved rejoin pass for this session. It can also happen when a pass sealed with the Linux keyring cannot be opened because the keyring has lost its key (<a href="players-and-accounts.html#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>).</td>
+<td data-r="What to do">Join normally.</td>
+</tr>
+<tr id="failed-3">
+<td data-r="Reason"><strong>Failed</strong></td>
+<td data-r="Meaning">Another failure.</td>
+<td data-r="What to do">Read the Output Log.</td>
+</tr>
+</tbody></table></div>
+<p>What the table says for the reasons above: <code>this rejoin pass is not valid for this player and session</code> (403, Refused), <code>this session has ended</code> (404, SessionEnded), <code>the time to rejoin this session is over</code> (410, Expired), <code>this player ...</code> followed by what the host reported, such as left, kicked or banned (403), <code>the host has not reported this player in the session yet</code> (409, the host&#39;s game must report its players with Register Connecting Player, <a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>), <code>too many rejoin attempts for this player; try again in N minutes</code> and <code>too many refused rejoin attempts from this address; ...</code> (429, TooManyTries).</p>
+<p>Table texts: <code>bad rejoin key</code>, <code>bad rejoin pass</code>, <code>bad player id</code>, <code>bad member key</code> (400), <code>member state must be in, dropped, left, kicked or banned</code> (400). They appear only when plugin and table are different releases.</p>
+<h2 id="146-passwords-and-codes">14.6 Passwords and codes<a class="anc" href="#146-passwords-and-codes" aria-label="Link to this section">#</a></h2>
+<p>Wrong session passwords and wrong session codes are in 14.3 (the <strong>PasswordMissing</strong>, <strong>PasswordWrong</strong>, <strong>TooManyTries</strong> and <strong>NotFound</strong> results). The limits are <code>NECTRYN_<wbr>SESSION_<wbr>PASSWORD_<wbr>TRIES</code> and <code>NECTRYN_<wbr>SESSION_<wbr>CODE_<wbr>TRIES</code> (10 wrong tries per address in 10 minutes). Party codes are in 14.8 and friend codes in 14.9.</p>
+<h2 id="147-players-and-accounts">14.7 Players and accounts<a class="anc" href="#147-players-and-accounts" aria-label="Link to this section">#</a></h2>
+<p>Account state: <strong>On Account State Changed</strong> gives an <code>ENectryn<wbr>Account<wbr>State</code>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Account state</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Account state"><strong>Off</strong></td>
+<td data-r="Meaning"><strong>Use Player Data</strong> is off, or the table does not keep players.</td>
+<td data-r="What to do">Turn on Use Player Data; check <code>NECTRYN_GAMES</code> and <code>NECTRYN_<wbr>PLAYER_<wbr>FIELDS</code>.</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>Loading</strong></td>
+<td data-r="Meaning">The plugin is asking the table.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>Ready</strong></td>
+<td data-r="Meaning">Normal.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>SetupPending</strong></td>
+<td data-r="Meaning">The player must choose a nickname first (<strong>On Account Setup Needed</strong>).</td>
+<td data-r="What to do">Show the setup screen.</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>LocalOnly</strong> (Saved On This PC Only)</td>
+<td data-r="Meaning">The player exists on this PC but the table has no copy (table was reset or is another table).</td>
+<td data-r="What to do">Offer recovery (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>NotFound</strong> (Not Found On Table)</td>
+<td data-r="Meaning">The table does not know this player (lost account).</td>
+<td data-r="What to do"><strong>On Player Not Found</strong>, <strong>On Account Lost</strong> and the <strong>When Lost Account Returns</strong> setting decide what happens (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>Unavailable</strong></td>
+<td data-r="Meaning">The table cannot be reached.</td>
+<td data-r="What to do">See <a href="#142-table-and-network">14.2</a>.</td>
+</tr>
+<tr>
+<td data-r="Account state"><strong>SignInNeeded</strong></td>
+<td data-r="Meaning">The player must sign in again.</td>
+<td data-r="What to do">Start the sign-in.</td>
+</tr>
+<tr>
+<td data-r="Account state">No player data, log error about the keyring (Linux)</td>
+<td data-r="Meaning">The keyring answered but does not hold the key (locked, reset, or the <code>Saved</code> folder came from another PC or user). The player&#39;s file is <strong>not</strong> overwritten and no new player is made by itself. The error gives the full path of the folder.</td>
+<td data-r="What to do">Put the key back in the keyring, or remove from <code>Saved/Nectryn</code> the files sealed with the keyring; the next run then creates a new player (<a href="players-and-accounts.html#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>).</td>
+</tr>
+</tbody></table></div>
+<p>Sign-in: <strong>On Login Complete</strong> gives an <code>ENectryn<wbr>Login<wbr>Result</code>, the provider and an <code>Error</code> text. To know which call it answers, read <code>Account - Get Login Action</code> (new in 1.7.0, <a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>).</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Result"><strong>Success</strong></td>
+<td data-r="Meaning">Signed in.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Cancelled</strong></td>
+<td data-r="Meaning">The player closed the sign-in.</td>
+<td data-r="What to do">Nothing.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>DeniedInBrowser</strong></td>
+<td data-r="Meaning">The player refused in the browser (Google, Steam and so on).</td>
+<td data-r="What to do">Ask again if needed.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>TimedOut</strong></td>
+<td data-r="Meaning">Nobody finished the sign-in in time.</td>
+<td data-r="What to do">Try again.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>NotAvailable</strong></td>
+<td data-r="Meaning">This table does not offer that sign-in, or it is not set up.</td>
+<td data-r="What to do">Check <code>NECTRYN_<wbr>ACCOUNTS</code> and the provider&#39;s ids and secrets (Section <a href="the-session-table.html#133-settings-vars-in-wranglertoml">13.3</a>, <a href="the-session-table.html#134-secrets">13.4</a>).</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>InMatch</strong></td>
+<td data-r="Meaning">A sign-in cannot start in the middle of a match.</td>
+<td data-r="What to do">Finish the match first.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>AlreadyInProgress</strong></td>
+<td data-r="Meaning">A sign-in is already open.</td>
+<td data-r="What to do">Wait for it.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>BrowserFailed</strong></td>
+<td data-r="Meaning">The browser could not be opened.</td>
+<td data-r="What to do">Check the PC&#39;s default browser.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>TableUnreachable</strong></td>
+<td data-r="Meaning">The table did not answer.</td>
+<td data-r="What to do">See <a href="#142-table-and-network">14.2</a>.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Refused</strong></td>
+<td data-r="Meaning">The table refused the sign-in (see the texts below).</td>
+<td data-r="What to do">Read <code>Error</code>.</td>
+</tr>
+<tr>
+<td data-r="Result"><strong>Failed</strong></td>
+<td data-r="Meaning">Another failure.</td>
+<td data-r="What to do">Read the Output Log.</td>
+</tr>
+</tbody></table></div>
+<p>Table texts for players and sign-in:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="this-table-does-not-keep-player-data-404">
+<td data-r="Text (HTTP)"><code>this table does not keep player data</code> (404)</td>
+<td data-r="Meaning">The players drawer is off (<code>NECTRYN_<wbr>PLAYER_<wbr>FIELDS</code> is empty).</td>
+<td data-r="What to do">Set <code>NECTRYN_<wbr>PLAYER_<wbr>FIELDS</code>.</td>
+</tr>
+<tr id="this-table-does-not-keep-player-data-nectryn-games">
+<td data-r="Text (HTTP)"><code>this table does not keep player data: NECTRYN_GAMES is not set</code> / <code>... for the game &lt;id&gt; (it is not in NECTRYN_GAMES)</code> (404)</td>
+<td data-r="Meaning">The game&#39;s id is missing from <code>NECTRYN_GAMES</code>.</td>
+<td data-r="What to do">Add the <strong>Game Id</strong> to <code>NECTRYN_GAMES</code> and deploy. The match is exact.</td>
+</tr>
+<tr id="player-not-found-404">
+<td data-r="Text (HTTP)"><code>player not found</code> (404)</td>
+<td data-r="Meaning">The player id does not exist on this table.</td>
+<td data-r="What to do">Account recovery (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr id="wrong-player-token-403">
+<td data-r="Text (HTTP)"><code>wrong player token</code> (403)</td>
+<td data-r="Meaning">The saved player secret no longer fits, or the account was deleted. From 1.6.0 on, the answer for a deleted account also has <code>&quot;gone&quot;:&quot;deleted&quot;</code>.</td>
+<td data-r="What to do">Account recovery (7.6); deleted accounts (7.13).</td>
+</tr>
+<tr id="too-many-new-players-from-this-address-429-from">
+<td data-r="Text (HTTP)"><code>too many new players from this address</code> (429), <code>... from this address today (UTC)</code> (429), <code>this table reached its limit of new players for today (UTC)</code> (429)</td>
+<td data-r="Meaning">New-player caps (<code>NECTRYN_<wbr>MAX_<wbr>NEW_<wbr>PLAYERS_<wbr>PER_<wbr>HOUR</code>, <code>...<wbr>_<wbr>PER_<wbr>ADDRESS_<wbr>PER_<wbr>DAY</code>, <code>..._PER_DAY</code>). From three quarters of the day limit on, only an address that created no player today can still create one.</td>
+<td data-r="What to do">Try later (the day limit resets at 00:00 UTC) or raise the caps.</td>
+</tr>
+<tr id="this-table-reached-its-limit-of-new-google-players">
+<td data-r="Text (HTTP)"><code>this table reached its limit of new Google players for today (UTC)</code> (429), <code>... new players from this platform ...</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>NEW_<wbr>GOOGLE_<wbr>PLAYERS_<wbr>PER_<wbr>DAY</code> or <code>NECTRYN_<wbr>MAX_<wbr>NEW_<wbr>PLATFORM_<wbr>PLAYERS_<wbr>PER_<wbr>DAY</code>.</td>
+<td data-r="What to do">Try tomorrow or raise the cap.</td>
+</tr>
+<tr id="too-many-changes-for-this-player-try-again-in">
+<td data-r="Text (HTTP)"><code>too many changes for this player, try again in a minute</code> / <code>too many requests for this player, try again in a minute</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>PLAYER_<wbr>WRITES_<wbr>PER_<wbr>MINUTE</code>, or too many names in use tried in one minute (<code>NECTRYN_<wbr>MAX_<wbr>NICKNAME_<wbr>REFUSALS_<wbr>PER_<wbr>MINUTE</code>).</td>
+<td data-r="What to do">Slow down; wait a minute.</td>
+</tr>
+<tr id="nickname-already-taken-409">
+<td data-r="Text (HTTP)"><code>nickname already taken</code> (409)</td>
+<td data-r="Meaning">Another player has that nickname (when <code>NECTRYN_<wbr>NICKNAME_<wbr>MODE</code> is <code>unique</code>).</td>
+<td data-r="What to do">Pick another.</td>
+</tr>
+<tr id="the-nickname-is-empty-once-spaces-at-the-ends">
+<td data-r="Text (HTTP)"><code>the nickname is empty once spaces at the ends, invisible characters and ? # = &amp; &quot; are taken out</code> (400)</td>
+<td data-r="Meaning">The nickname has nothing left after cleaning.</td>
+<td data-r="What to do">Type a real nickname.</td>
+</tr>
+<tr id="too-many-sign-ins-from-this-address-try-again">
+<td data-r="Text (HTTP)"><code>too many sign-ins from this address, try again in a minute</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>SIGN_<wbr>INS_<wbr>PER_<wbr>MINUTE</code>.</td>
+<td data-r="What to do">Wait a minute.</td>
+</tr>
+<tr id="this-table-does-not-offer-sign-in-with-google">
+<td data-r="Text (HTTP)"><code>this table does not offer sign-in with Google (NECTRYN_<wbr>ACCOUNTS)</code></td>
+<td data-r="Meaning"><code>google</code> is not in <code>NECTRYN_<wbr>ACCOUNTS</code>.</td>
+<td data-r="What to do">Add it and set the Google ids and secret.</td>
+</tr>
+<tr id="bad-sign-in-nonce-ask-the-table-for-one">
+<td data-r="Text (HTTP)"><code>bad sign-in nonce (ask the table for one with POST /<wbr>api/<wbr>players/<wbr>login/<wbr>nonce)</code> (400)</td>
+<td data-r="Meaning">The nonce of a phone sign-in is not 32 lowercase letters and digits, or the ID token is too large (over 8192 characters).</td>
+<td data-r="What to do">Ask for a nonce with <code>Account - Request Google Sign In Nonce</code> and pass it unchanged.</td>
+</tr>
+<tr id="this-sign-in-nonce-is-unknown-expired-or-used">
+<td data-r="Text (HTTP)"><code>this sign-in nonce is unknown, expired or used; ask the table for a new one</code> (401)</td>
+<td data-r="Meaning">The nonce is older than 10 minutes, was used already, or did not come from this table.</td>
+<td data-r="What to do">Ask for a new nonce and start the phone sign-in again (<a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>).</td>
+</tr>
+<tr id="too-many-sign-ins-in-progress-try-again-in">
+<td data-r="Text (HTTP)"><code>too many sign-ins in progress, try again in a minute</code> (429)</td>
+<td data-r="Meaning">Too many phone sign-ins of this address are waiting for their nonce to be used (<code>NECTRYN_<wbr>MAX_<wbr>OPEN_<wbr>SIGN_<wbr>INS_<wbr>PER_<wbr>ADDRESS</code>).</td>
+<td data-r="What to do">Finish one, or wait: each one ends after 10 minutes.</td>
+</tr>
+<tr id="google-did-not-accept-the-sign-in-code-it">
+<td data-r="Text (HTTP)"><code>Google did not accept the sign-in code (it may be old or used already); sign in again</code> (401)</td>
+<td data-r="Meaning">The code is old or used.</td>
+<td data-r="What to do">Sign in again.</td>
+</tr>
+<tr id="the-google-sign-in-could-not-be-verified-401">
+<td data-r="Text (HTTP)"><code>the Google sign-in could not be verified</code> (401)</td>
+<td data-r="Meaning">Google&#39;s answer failed the checks. On a phone: the ID token is expired, or was made for a client id that is not in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>ID</code> / <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>, or carries another nonce. The nonce is <strong>not</strong> used up.</td>
+<td data-r="What to do">Sign in again; on a phone check the client ids (Section <a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">7.10</a>, <a href="the-session-table.html#133-settings-vars-in-wranglertoml">13.3</a>).</td>
+</tr>
+<tr id="the-table-s-google-client-is-not-set-up">
+<td data-r="Text (HTTP)"><code>the table&#39;s Google client is not set up correctly</code> (502)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>ID</code> or <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>SECRET</code> is wrong or missing.</td>
+<td data-r="What to do">Fix them (Section <a href="the-session-table.html#133-settings-vars-in-wranglertoml">13.3</a>, <a href="the-session-table.html#134-secrets">13.4</a>).</td>
+</tr>
+<tr id="google-could-not-be-reached-try-again-502">
+<td data-r="Text (HTTP)"><code>Google could not be reached, try again</code> (502)</td>
+<td data-r="Meaning">Google did not answer.</td>
+<td data-r="What to do">Try again.</td>
+</tr>
+<tr id="this-sign-in-proof-was-used-already-ask-the">
+<td data-r="Text (HTTP)"><code>this sign-in proof was used already; ask the platform for a new one</code> (409)</td>
+<td data-r="Meaning">A Steam, Epic or Game Center proof was reused.</td>
+<td data-r="What to do">Ask the platform for a new proof.</td>
+</tr>
+<tr id="this-google-account-belongs-to-another-player-409">
+<td data-r="Text (HTTP)"><code>this Google account belongs to another player</code> (409)</td>
+<td data-r="Meaning">The Google account is linked to another Nectryn player.</td>
+<td data-r="What to do">Sign in with the right account.</td>
+</tr>
+<tr id="this-player-has-no-linked-sign-in-so-its">
+<td data-r="Text (HTTP)"><code>this player has no linked sign-in, so its only password is kept</code> (409)</td>
+<td data-r="Meaning">Cannot remove the only way to sign in.</td>
+<td data-r="What to do">Link a sign-in first.</td>
+</tr>
+<tr id="a-player-with-a-linked-google-sign-in-can">
+<td data-r="Text (HTTP)"><code>a player with a linked Google sign-in can only be merged away by a fresh sign-in with that Google account; sign in with Google instead</code> (409)</td>
+<td data-r="Meaning">Merge rule.</td>
+<td data-r="What to do">Sign in with Google.</td>
+</tr>
+<tr id="this-table-only-creates-players-that-sign-in-nectryn">
+<td data-r="Text (HTTP)"><code>this table only creates players that sign in (NECTRYN_<wbr>ACCOUNTS has no device)</code> (403)</td>
+<td data-r="Meaning">The table needs a real sign-in, not a device player.</td>
+<td data-r="What to do">Sign in.</td>
+</tr>
+<tr id="bad-sign-in-challenge-bad-sign-in-state-or">
+<td data-r="Text (HTTP)"><code>bad sign-in challenge</code>, <code>bad sign-in state or nonce</code>, <code>bad sign-in code</code>, <code>bad sign-in verifier</code>, <code>bad sign-in expect (a player id is 16 hex characters)</code>, <code>the sign-in redirect must be http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:&lt;port&gt;</code>, <code>unknown sign-in provider</code> (400)</td>
+<td data-r="Meaning">The sign-in request is malformed.</td>
+<td data-r="What to do">Plugin and table are different releases; update both.</td>
+</tr>
+<tr id="bad-steam-ticket-an-epic-sign-in-needs-idtoken">
+<td data-r="Text (HTTP)"><code>bad Steam ticket ...</code>, <code>an Epic sign-in needs idToken ...</code>, <code>a Game Center sign-in needs publicKeyUrl, signature, salt, timestamp, playerId and bundleId</code> (400)</td>
+<td data-r="Meaning">A platform proof is missing or malformed.</td>
+<td data-r="What to do">Check the platform setup (<a href="friends.html#9-friends">Section 9</a>).</td>
+</tr>
+<tr id="this-needs-the-server-key-changing-a-nickname-as">
+<td data-r="Text (HTTP)"><code>this needs the server key</code> / <code>... changing a nickname as the server needs this game&#39;s own key in NECTRYN_<wbr>SERVER_<wbr>KEYS</code> (403)</td>
+<td data-r="Meaning">A server-only call without the right key.</td>
+<td data-r="What to do">Use the dedicated server&#39;s key (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+</tr>
+<tr id="not-a-verified-dedicated-server-409-session-needed-400">
+<td data-r="Text (HTTP)"><code>not a verified dedicated server</code> (409), <code>session needed</code> (400)</td>
+<td data-r="Meaning">A dedicated-server-only call from something that is not one.</td>
+<td data-r="What to do">Check the server key and registration (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+</tr>
+<tr id="this-player-was-not-in-that-match-403-match">
+<td data-r="Text (HTTP)"><code>this player was not in that match</code> (403), <code>match not found</code> (404), <code>rank must be a whole number between 1 and the number of players</code> (400)</td>
+<td data-r="Meaning">A match result was reported wrongly.</td>
+<td data-r="What to do">Check the ids and ranks you send (<a href="matchmaking.html#6-matchmaking">Section 6</a>).</td>
+</tr>
+<tr id="the-list-of-deleted-players-is-off-on-this">
+<td data-r="Text (HTTP)"><code>the list of deleted players is off on this table (NECTRYN_<wbr>DELETED_<wbr>LIST)</code> / <code>deleting players as the owner is off on this table (NECTRYN_<wbr>OWNER_<wbr>DELETE)</code> (404)</td>
+<td data-r="Meaning">The option is off.</td>
+<td data-r="What to do">Turn it on and deploy (Section <a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">13.19</a>, <a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">13.20</a>).</td>
+</tr>
+<tr id="the-list-of-deleted-players-and-the-deletion-by">
+<td data-r="Text (HTTP)"><code>the list of deleted players and the deletion by the owner need this game&#39;s own key in NECTRYN_<wbr>SERVER_<wbr>KEYS</code> (403)</td>
+<td data-r="Meaning">You sent the general key.</td>
+<td data-r="What to do">Give the game its own key (<a href="the-session-table.html#134-secrets">Section 13.4</a>).</td>
+</tr>
+<tr id="this-player-signs-in-with-so-nothing-was-deleted">
+<td data-r="Text (HTTP)"><code>this player signs in with ..., so nothing was deleted. ...</code> (409)</td>
+<td data-r="Meaning">You asked, as the owner, to delete a player who is not a guest.</td>
+<td data-r="What to do">Ask the player to delete it with that sign-in (<a href="players-and-accounts.html#713-deleting-the-account-without-the-game-web-page">Section 7.13</a>). If the player cannot, read <a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a> before you confirm with <code>&amp;linked=<wbr>true</code>.</td>
+</tr>
+<tr id="this-steam-account-belongs-to-another-player-409">
+<td data-r="Text (HTTP)"><code>this Steam account belongs to another player</code> (409)</td>
+<td data-r="Meaning">The Steam ticket is of another account than the player to delete or to sign out. In the game: <em>Refused</em>, <code>this Steam account is not the one this player signed in with</code>. Nothing was changed.</td>
+<td data-r="What to do">Open Steam with the account the player used.</td>
+</tr>
+<tr id="this-game-reached-its-limit-of-players-deleted-by">
+<td data-r="Text (HTTP)"><code>this game reached its limit of players deleted by the owner for today (UTC) (NECTRYN_<wbr>MAX_<wbr>OWNER_<wbr>DELETES_<wbr>PER_<wbr>DAY)</code> (429)</td>
+<td data-r="Meaning">The daily limit of <a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a>.</td>
+<td data-r="What to do">Wait until 00:00 UTC, or raise it.</td>
+</tr>
+<tr id="this-table-gives-players-no-tag-nectryn-nickname-mode">
+<td data-r="Text (HTTP)"><code>this table gives players no tag (NECTRYN_<wbr>NICKNAME_<wbr>MODE is not &quot;tagged&quot;), so look for the nickname alone</code> (400)</td>
+<td data-r="Meaning">The search of <a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a> got a tag.</td>
+<td data-r="What to do">Leave the tag out.</td>
+</tr>
+<tr id="since-must-be-milliseconds-since-1970-the-cursor-is">
+<td data-r="Text (HTTP)"><code>since must be milliseconds since 1970</code>, <code>the cursor is not one this table gave</code> (400)</td>
+<td data-r="Meaning">A wrong parameter in the list of <a href="the-session-table.html#1319-the-list-of-deleted-accounts-for-your-own-server">Section 13.19</a>.</td>
+<td data-r="What to do">Send a whole number, and the <code>next</code> unchanged.</td>
+</tr>
+<tr id="a-backup-is-being-loaded-into-this-game-s">
+<td data-r="Text (HTTP)"><code>a backup is being loaded into this game&#39;s store, so the answer would be incomplete; ask again when it is finished</code> (503)</td>
+<td data-r="Meaning">Somebody is restoring a backup (<a href="the-session-table.html#1312-backup-and-export">Section 13.12</a>).</td>
+<td data-r="What to do">Finish it, then ask again.</td>
+</tr>
+<tr id="proof-not-found-or-already-used-404-too-many">
+<td data-r="Text (HTTP)"><code>proof not found or already used</code> (404), <code>too many proofs for this player</code> (429)</td>
+<td data-r="Meaning">A dedicated-server proof is wrong, or <code>NECTRYN_<wbr>MAX_<wbr>OPEN_<wbr>PROOFS</code> / <code>NECTRYN_<wbr>MAX_<wbr>PROOFS_<wbr>PER_<wbr>MINUTE</code> was passed.</td>
+<td data-r="What to do">Ask for a new proof.</td>
+</tr>
+</tbody></table></div>
+<p>Setup and profile events carry an <code>Error</code> string too (<strong>On Account Setup Complete</strong>, <strong>On Lost Account Resolved</strong>): they contain the table text from the list above.</p>
+<h2 id="148-party">14.8 Party<a class="anc" href="#148-party" aria-label="Link to this section">#</a></h2>
+<p><strong>On Party Join Complete</strong> gives an <code>ENectryn<wbr>Party<wbr>Result</code> and an <code>Error</code> text. <strong>On Party Left</strong> gives an <code>ENectryn<wbr>Party<wbr>Left<wbr>Reason</code> and a message. <strong>On Party Action Failed</strong> gives the action (<code>ENectryn<wbr>Party<wbr>Action</code>) and an <code>Error</code>.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Table text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="success">
+<td data-r="Result"><strong>Success</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning"></td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="notfound-2">
+<td data-r="Result"><strong>NotFound</strong></td>
+<td data-r="Table text (HTTP)"><code>party not found</code> (404)</td>
+<td data-r="Meaning">No party has that code, or it ended.</td>
+<td data-r="What to do">Check the code.</td>
+</tr>
+<tr id="full-2">
+<td data-r="Result"><strong>Full</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The party is at <code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code>.</td>
+<td data-r="What to do">Ask the leader.</td>
+</tr>
+<tr id="inqueue">
+<td data-r="Result"><strong>InQueue</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The party is in the matchmaking queue.</td>
+<td data-r="What to do">Join after the queue ends.</td>
+</tr>
+<tr id="otherversion-2">
+<td data-r="Result"><strong>OtherVersion</strong></td>
+<td data-r="Table text (HTTP)"><code>game or version does not match the party</code> (409)</td>
+<td data-r="Meaning">Another game or version.</td>
+<td data-r="What to do">Update the game.</td>
+</tr>
+<tr id="toomanytries-3">
+<td data-r="Result"><strong>TooManyTries</strong></td>
+<td data-r="Table text (HTTP)"><code>too many wrong party codes from this address; try again in N minutes</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>PARTY_<wbr>CODE_<wbr>TRIES</code>.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+<tr id="notsupported-3">
+<td data-r="Result"><strong>NotSupported</strong></td>
+<td data-r="Table text (HTTP)"><code>this table does not offer parties</code> (404)</td>
+<td data-r="Meaning"><code>NECTRYN_PARTY</code> is off, or an old release of the table.</td>
+<td data-r="What to do">Set <code>NECTRYN_PARTY</code> to <code>&quot;true&quot;</code> and deploy (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</td>
+</tr>
+<tr id="busy">
+<td data-r="Result"><strong>Busy</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Another party action is running.</td>
+<td data-r="What to do">Try again.</td>
+</tr>
+<tr id="failed-4">
+<td data-r="Result"><strong>Failed</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Another failure.</td>
+<td data-r="What to do">Read the Output Log.</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Left reason</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="left-2">
+<td data-r="Left reason"><strong>Left</strong></td>
+<td data-r="Meaning">The player left.</td>
+</tr>
+<tr id="kicked-2">
+<td data-r="Left reason"><strong>Kicked</strong></td>
+<td data-r="Meaning">The leader removed the player (text: <code>You were removed from the party</code>).</td>
+</tr>
+<tr id="ended">
+<td data-r="Left reason"><strong>Ended</strong></td>
+<td data-r="Meaning">The party was closed.</td>
+</tr>
+<tr id="lost">
+<td data-r="Left reason"><strong>Lost</strong></td>
+<td data-r="Meaning">The connection to the party was lost for longer than <code>NECTRYN_<wbr>PARTY_<wbr>GRACE</code>.</td>
+</tr>
+</tbody></table></div>
+<p>What the party leader&#39;s actions and the party queue can answer (these come to <strong>On Party Action Failed</strong> or <strong>On Party Join Complete</strong> in <code>Error</code>):</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="only-the-party-leader-can-do-that-only-the">
+<td data-r="Text (HTTP)"><code>only the party leader can do that</code> / <code>only the party leader can remove someone else</code> (403)</td>
+<td data-r="Meaning">A member called a leader action (queue, kick, make leader, new code, host settings).</td>
+<td data-r="What to do">Show these buttons to the leader only.</td>
+</tr>
+<tr id="that-player-is-not-in-this-party-404">
+<td data-r="Text (HTTP)"><code>that player is not in this party</code> (404)</td>
+<td data-r="Meaning">The member to kick or promote already left.</td>
+<td data-r="What to do">Refresh the member list.</td>
+</tr>
+<tr id="the-party-is-in-the-queue-right-now-409">
+<td data-r="Text (HTTP)"><code>the party is in the queue right now</code> (409) / <code>the party is already in the queue</code> (409)</td>
+<td data-r="Meaning">A change or a second queue join while the party queues.</td>
+<td data-r="What to do">Cancel the queue first.</td>
+</tr>
+<tr id="the-party-is-full-409">
+<td data-r="Text (HTTP)"><code>the party is full</code> (409)</td>
+<td data-r="Meaning">The party has <code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code> members.</td>
+<td data-r="What to do">Ask the leader to free a place.</td>
+</tr>
+<tr id="name-seems-offline-name-is-in-a-match-409">
+<td data-r="Text (HTTP)"><code>&lt;name&gt; seems offline</code>, <code>&lt;name&gt; is in a match</code> (409)</td>
+<td data-r="Meaning">The leader tried to queue while a member is offline or still playing.</td>
+<td data-r="What to do">Wait for that member.</td>
+</tr>
+<tr id="not-everyone-in-the-party-is-ready-names-409">
+<td data-r="Text (HTTP)"><code>not everyone in the party is ready: &lt;names&gt;</code> (409)</td>
+<td data-r="Meaning">The leader queued before everybody pressed Ready.</td>
+<td data-r="What to do">Wait for Ready (<a href="party.html#8-party">Section 8</a>).</td>
+</tr>
+<tr id="nobody-in-the-party-can-host-the-match-409">
+<td data-r="Text (HTTP)"><code>nobody in the party can host the match</code> (409)</td>
+<td data-r="Meaning">Every member&#39;s Host Settings forbid hosting.</td>
+<td data-r="What to do">Allow at least one member to host.</td>
+</tr>
+<tr id="the-party-has-n-players-but-a-match-of">
+<td data-r="Text (HTTP)"><code>the party has N players but a match of this queue has M</code> (400)</td>
+<td data-r="Meaning">The party does not fit the queue&#39;s match size.</td>
+<td data-r="What to do">Use a queue request that fits, or a smaller party.</td>
+</tr>
+<tr id="too-many-parties-from-this-address-too-many-new">
+<td data-r="Text (HTTP)"><code>too many parties from this address</code>, <code>too many new parties from this address; try again in N minutes</code>, <code>the table holds too many parties</code>, <code>the table is busy with parties right now; ...</code> (429)</td>
+<td data-r="Meaning">Party limits of the table were reached.</td>
+<td data-r="What to do">Wait; or raise the limits (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</td>
+</tr>
+<tr id="too-many-party-changes-from-this-address-the-party">
+<td data-r="Text (HTTP)"><code>too many party changes from this address; ...</code> / <code>the party joined the queue too often; try again in N s</code> (429)</td>
+<td data-r="Meaning">Rate limits.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+</tbody></table></div>
+<p>Other party texts: <code>wrong party token</code> (403), <code>too many party actions; slow down</code> (429, the whole-table or per-address write caps), <code>could not make a party code, try again</code> (try once more), <code>a private party match needs at least 2 players in the party</code> (400), <code>maxMembers must be 2 or more</code> (400).</p>
+<h2 id="149-friends-invites-and-chat">14.9 Friends, invites and chat<a class="anc" href="#149-friends-invites-and-chat" aria-label="Link to this section">#</a></h2>
+<p>Friends actions give an <code>ENectryn<wbr>Friends<wbr>Result</code>; chat gives an <code>ENectryn<wbr>Chat<wbr>Result</code>; invites give an <code>ENectryn<wbr>Invite<wbr>Result</code>. All of them also have a <code>Failed</code> value for anything unexpected.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Table text (HTTP)</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="friends-alreadyfriends">
+<td data-r="Result">Friends <strong>AlreadyFriends</strong></td>
+<td data-r="Table text (HTTP)"><code>you are already friends</code> (409)</td>
+<td data-r="Meaning">Already friends.</td>
+<td data-r="What to do">Nothing.</td>
+</tr>
+<tr id="friends-notfound">
+<td data-r="Result">Friends <strong>NotFound</strong></td>
+<td data-r="Table text (HTTP)"><code>no player with that name or code takes friend requests</code> (404), <code>not found</code> (404)</td>
+<td data-r="Meaning">No such player, or that player does not take requests.</td>
+<td data-r="What to do">Check the name or code.</td>
+</tr>
+<tr id="friends-limitreached">
+<td data-r="Result">Friends <strong>LimitReached</strong></td>
+<td data-r="Table text (HTTP)"><code>the friend list or the open requests reached their limit</code> (409)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>FRIENDS</code> or <code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>FRIEND_<wbr>REQUESTS</code>.</td>
+<td data-r="What to do">Remove a friend or an old request.</td>
+</tr>
+<tr id="friends-toomanytries">
+<td data-r="Result">Friends <strong>TooManyTries</strong></td>
+<td data-r="Table text (HTTP)"><code>too many wrong names or codes from this address; try again in a few minutes</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>FRIEND_<wbr>CODE_<wbr>TRIES</code>.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+<tr id="friends-toofast">
+<td data-r="Result">Friends <strong>TooFast</strong></td>
+<td data-r="Table text (HTTP)"><code>too many friend changes right now; try again later</code> (429)</td>
+<td data-r="Meaning">The limit of the player, of the address (<code>NECTRYN_<wbr>MAX_<wbr>FRIEND_<wbr>WRITES_<wbr>PER_<wbr>ADDRESS</code>) or of the whole game (<code>NECTRYN_<wbr>MAX_<wbr>FRIEND_<wbr>WRITES_<wbr>PER_<wbr>HOUR</code>).</td>
+<td data-r="What to do">Wait until the next hour.</td>
+</tr>
+<tr id="friends-setuppending">
+<td data-r="Result">Friends <strong>SetupPending</strong></td>
+<td data-r="Table text (HTTP)"><code>finish the account setup before using friends</code> (409)</td>
+<td data-r="Meaning">No nickname yet.</td>
+<td data-r="What to do">Finish the account setup (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr id="friends-notsupported-notavailable">
+<td data-r="Result">Friends <strong>NotSupported</strong>, <strong>NotAvailable</strong></td>
+<td data-r="Table text (HTTP)"><code>this table does not offer friends</code> (404); the live friends connection closes with the reason <code>friends are off on this table</code></td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>FRIENDS</code> is off, or the table has no friends.</td>
+<td data-r="What to do">Switch friends on.</td>
+</tr>
+<tr id="friends-success-becamefriends">
+<td data-r="Result">Friends <strong>Success</strong>, <strong>BecameFriends</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Worked.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="join-a-friend">
+<td data-r="Result">(join a friend)</td>
+<td data-r="Table text (HTTP)"><code>you are not friends with that player</code> (404), <code>your friend&#39;s session plays another version of the game</code> (409), <code>session is full</code> (409)</td>
+<td data-r="Meaning">A friend join was refused.</td>
+<td data-r="What to do">Update the game, or wait for a free slot.</td>
+</tr>
+<tr id="import">
+<td data-r="Result">(import)</td>
+<td data-r="Table text (HTTP)"><code>this player has not signed in with that platform</code> (409), <code>importing platform friends is off for this player</code> (409), <code>the list of platform friends is too big</code> (413)</td>
+<td data-r="Meaning">Platform friend import refused.</td>
+<td data-r="What to do">Sign in with the platform (<a href="friends.html#9-friends">Section 9</a>).</td>
+</tr>
+<tr id="chat-delivered-savedforlater">
+<td data-r="Result">Chat <strong>Delivered</strong>, <strong>SavedForLater</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Sent, or stored for a friend who is offline. In the party and the room, a block between two players does not change this answer (<a href="friends.html#97-chat-and-reports">Section 9.7</a>).</td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="chat-friendoffline">
+<td data-r="Result">Chat <strong>FriendOffline</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The friend is offline and the message was not kept.</td>
+<td data-r="What to do">Try when the friend is online.</td>
+</tr>
+<tr id="chat-notfriends">
+<td data-r="Result">Chat <strong>NotFriends</strong></td>
+<td data-r="Table text (HTTP)"><code>you are not friends with that player</code> (404)</td>
+<td data-r="Meaning"><code>Chat - Send</code> writes to friends only.</td>
+<td data-r="What to do">Add the friend first. To write to players who are not friends, use <code>Chat - Send To Party</code> or <code>Chat - Send To Room</code>.</td>
+</tr>
+<tr id="chat-toofast">
+<td data-r="Result">Chat <strong>TooFast</strong></td>
+<td data-r="Table text (HTTP)"><code>too many messages right now; wait a little</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>CHAT_<wbr>PER_<wbr>MINUTE</code> passed (friends, party and room count together), or 5 messages in 5 seconds.</td>
+<td data-r="What to do">Do not retry at once; wait.</td>
+</tr>
+<tr id="chat-toolong">
+<td data-r="Result">Chat <strong>TooLong</strong></td>
+<td data-r="Table text (HTTP)"><code>the message is too long or has too many lines</code> (413)</td>
+<td data-r="Meaning">Longer than <code>NECTRYN_<wbr>CHAT_<wbr>MAX_<wbr>LENGTH</code>, or too many lines.</td>
+<td data-r="What to do">Shorten the message.</td>
+</tr>
+<tr id="chat-chatoff">
+<td data-r="Result">Chat <strong>ChatOff</strong></td>
+<td data-r="Table text (HTTP)"><code>chat is off for you, your friend or this table</code> (409)</td>
+<td data-r="Meaning">Chat is switched off by this player, the friend or the table.</td>
+<td data-r="What to do">Show that chat is off.</td>
+</tr>
+<tr id="chat-empty">
+<td data-r="Result">Chat (empty)</td>
+<td data-r="Table text (HTTP)"><code>the message is empty</code> (400)</td>
+<td data-r="Meaning">Nothing to send.</td>
+<td data-r="What to do">Do not send empty messages.</td>
+</tr>
+<tr id="chat-muted">
+<td data-r="Result">Chat <strong>Muted</strong></td>
+<td data-r="Table text (HTTP)"><code>other players reported your messages; you can write again later</code> (403)</td>
+<td data-r="Meaning">Other players reported this player, or you muted the player (<a href="the-session-table.html#1318-reading-reports-and-muting-a-player">Section 13.18</a>). <code>Retry After Seconds</code> says how long is left.</td>
+<td data-r="What to do">Show the time left. To let the player write again now, use the route of <a href="the-session-table.html#1318-reading-reports-and-muting-a-player">Section 13.18</a>.</td>
+</tr>
+<tr id="chat-terms-needed">
+<td data-r="Result">Chat <strong>Terms Needed</strong></td>
+<td data-r="Table text (HTTP)"><code>accept the chat terms before writing</code> (403)</td>
+<td data-r="Meaning">The table asks for the chat terms (<code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code>) and this player has not accepted this version.</td>
+<td data-r="What to do">Show your terms, and call <code>Chat - Accept Terms</code> when the player accepts.</td>
+</tr>
+<tr id="chat-not-in-group">
+<td data-r="Result">Chat <strong>Not In Group</strong></td>
+<td data-r="Table text (HTTP)"><code>sign in with an account and join again before writing here</code> (409)</td>
+<td data-r="Meaning">Party: this game is in no party, or joined it without an account. Room: this game is in no session, or the host has <strong>Chat Enabled</strong> off.</td>
+<td data-r="What to do">Join a party or a session first. If the player had no account when joining the party, join it again.</td>
+</tr>
+<tr id="chat-nobody-here">
+<td data-r="Result">Chat <strong>Nobody Here</strong></td>
+<td data-r="Table text (HTTP)">(200)</td>
+<td data-r="Meaning">Nobody else in the party or the room can read it now: they are not connected to the table, have no account, or turned their chat off.</td>
+<td data-r="What to do">Tell the player that nobody is reading.</td>
+</tr>
+<tr id="chat-not-supported">
+<td data-r="Result">Chat <strong>Not Supported</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The table has no friends or, for <code>Chat - Send To Party</code> and <code>Chat - Send To Room</code>, it is older than version 1.4.0.</td>
+<td data-r="What to do">Update the table: publish the <code>Table</code> folder of this version (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>).</td>
+</tr>
+<tr id="chat-not-connected">
+<td data-r="Result">Chat <strong>Not Connected</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Friends are off, or the account or the first friend list is not ready yet.</td>
+<td data-r="What to do">Check that <code>Use Player Data</code> is on and that the player has chosen a nickname, then wait for the friends state <code>Online</code> (<a href="friends.html#92-the-state-of-the-friend-list">Section 9.2</a>).</td>
+</tr>
+<tr id="chat-historyunavailable-failed">
+<td data-r="Result">Chat <strong>HistoryUnavailable</strong>, <strong>Failed</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The history is off or out of reach; any other failure, such as no answer after about 40 seconds of tries (10 seconds with a table older than 1.5.0).</td>
+<td data-r="What to do">Show a general message. For <strong>Failed</strong>, offer a Try Again button that calls <code>Chat - Send Again</code> (<a href="friends.html#97-chat-and-reports">Section 9.7</a>).</td>
+</tr>
+<tr id="accept-the-chat-terms">
+<td data-r="Result">Accept the chat terms</td>
+<td data-r="Table text (HTTP)"><code>this table has another version of the chat terms</code> (409)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>CHAT_<wbr>TERMS</code> changed while the player was reading. The plugin takes the new version by itself.</td>
+<td data-r="What to do">Read <code>Terms Version</code> again with <code>Chat - Get Status</code> and show the new terms.</td>
+</tr>
+<tr id="friends-chat-invites">
+<td data-r="Result">Friends, chat, invites</td>
+<td data-r="Table text (HTTP)"><code>finish the account setup before using friends</code> (409)</td>
+<td data-r="Meaning">The player has no nickname yet.</td>
+<td data-r="What to do">Finish the account setup (<a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>).</td>
+</tr>
+<tr id="invite-sent">
+<td data-r="Result">Invite <strong>Sent</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">Worked.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="invite-notfriends">
+<td data-r="Result">Invite <strong>NotFriends</strong></td>
+<td data-r="Table text (HTTP)"><code>you are not friends with that player</code> (404)</td>
+<td data-r="Meaning">Invites go to friends only.</td>
+<td data-r="What to do">Add the friend first.</td>
+</tr>
+<tr id="invite-notinsession">
+<td data-r="Result">Invite <strong>NotInSession</strong></td>
+<td data-r="Table text (HTTP)"><code>you are not hosting that session or not in that party</code> (409)</td>
+<td data-r="Meaning">The sender has no session or party to invite to.</td>
+<td data-r="What to do">Host or form a party first.</td>
+</tr>
+<tr id="invite-toomanypending">
+<td data-r="Result">Invite <strong>TooManyPending</strong></td>
+<td data-r="Table text (HTTP)"><code>too many invites are waiting for an answer</code> (409)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>PENDING_<wbr>INVITES</code>.</td>
+<td data-r="What to do">Wait for an answer.</td>
+</tr>
+<tr id="invite-toofast">
+<td data-r="Result">Invite <strong>TooFast</strong></td>
+<td data-r="Table text (HTTP)"><code>too many invites right now; try again later</code> (429)</td>
+<td data-r="Meaning"><code>NECTRYN_<wbr>MAX_<wbr>INVITES_<wbr>PER_<wbr>HOUR</code>.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+<tr id="invite-notfound">
+<td data-r="Result">Invite <strong>NotFound</strong></td>
+<td data-r="Table text (HTTP)"><code>no such invite</code> (404)</td>
+<td data-r="Meaning">The invite or ticket does not exist.</td>
+<td data-r="What to do">Ask for a new one.</td>
+</tr>
+<tr id="invite-expired-cancelled-declined">
+<td data-r="Result">Invite <strong>Expired</strong>, <strong>Cancelled</strong>, <strong>Declined</strong></td>
+<td data-r="Table text (HTTP)"><code>this invite expired</code> (410), <code>this invite was cancelled</code> (409), <code>this invite was declined</code> (409), <code>this invite was already accepted</code> (409)</td>
+<td data-r="Meaning">The invite is closed.</td>
+<td data-r="What to do">Ask for a new one.</td>
+</tr>
+<tr id="invite-accept">
+<td data-r="Result">Invite (accept)</td>
+<td data-r="Table text (HTTP)"><code>session is full</code> (409), <code>the session of this invite plays another version of the game</code> (409)</td>
+<td data-r="Meaning">The invited session has no free slot, or plays another <strong>Game Version</strong>.</td>
+<td data-r="What to do">Wait for a free slot, or update the game.</td>
+</tr>
+<tr id="invite-notsupported">
+<td data-r="Result">Invite <strong>NotSupported</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">No invites on this table.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="invite-opened">
+<td data-r="Result">Invite <strong>Opened</strong></td>
+<td data-r="Table text (HTTP)"></td>
+<td data-r="Meaning">The ticket was opened.</td>
+<td data-r="What to do"></td>
+</tr>
+<tr id="invite-wrong-ticket">
+<td data-r="Result">Invite wrong ticket</td>
+<td data-r="Table text (HTTP)"><code>too many wrong invite tickets or friend codes from this address; try again in a few minutes</code> (429)</td>
+<td data-r="Meaning">Wrong tickets count like wrong friend codes.</td>
+<td data-r="What to do">Wait.</td>
+</tr>
+<tr id="invite-request">
+<td data-r="Result">Invite request</td>
+<td data-r="Table text (HTTP)"><code>kind must be hub or party</code>, <code>access must be public, friends or private</code>, <code>carrier must be nectryn, steam, epic, gamecenter or other</code>, <code>a nectryn invite needs to</code> (400)</td>
+<td data-r="Meaning">The invite request is malformed.</td>
+<td data-r="What to do">Plugin and table are different releases; update both.</td>
+</tr>
+<tr id="mute-a-player-13-18">
+<td data-r="Result">Mute a player (13.18)</td>
+<td data-r="Table text (HTTP)"><code>hours must be from 0 (write again) to 87600</code> (400), <code>no such player</code> (404), <code>this needs the server key</code> (403), <code>muting a player needs this game&#39;s own key in NECTRYN_<wbr>SERVER_<wbr>KEYS</code> (403)</td>
+<td data-r="Meaning">The request to <code>/<wbr>api/<wbr>reports/<wbr>mute</code> was refused. The last text means the game has no key of its own.</td>
+<td data-r="What to do">Fix the value, or give the game its own key in <code>NECTRYN_<wbr>SERVER_<wbr>KEYS</code> (<a href="the-session-table.html#134-secrets">Section 13.4</a>).</td>
+</tr>
+<tr id="player-report">
+<td data-r="Result">Player report</td>
+<td data-r="Table text (HTTP)"><code>the report is too big</code> (413)</td>
+<td data-r="Meaning">A report about a player carried too much text or too many messages.</td>
+<td data-r="What to do">Send a shorter report.</td>
+</tr>
+</tbody></table></div>
+<h2 id="1410-if-an-error-is-not-listed">14.10 If an error is not listed<a class="anc" href="#1410-if-an-error-is-not-listed" aria-label="Link to this section">#</a></h2>
+<p>The table&#39;s texts are in the Worker source (mostly <code>src\index.ts</code> in the <code>Table</code> folder, some in <code>src\registry.<wbr>ts</code>) and a few more texts show only in the Worker&#39;s log (open the Worker&#39;s <strong>Logs</strong> page in the Cloudflare dashboard). If you meet one that this section does not list, check first that the plugin and the table are the same release, then check the Output Log of the game: it prints the table&#39;s text next to the failing call.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="the-session-table.html" rel="prev"><small>Previous</small>13. The Session Table</a><a class="prox" href="what-works-without-the-table.html" rel="next"><small>Next</small>15. What Works Without the Table</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#141-how-nectryn-reports-a-problem">14.1 How Nectryn reports a problem</a></li><li><a href="#142-table-and-network">14.2 Table and network</a></li><li><a href="#143-sessions-create-update-find-join">14.3 Sessions (create, update, find, join)</a></li><li><a href="#144-matchmaking-and-the-queue">14.4 Matchmaking and the queue</a></li><li><a href="#145-rejoin-after-a-drop">14.5 Rejoin after a drop</a></li><li><a href="#146-passwords-and-codes">14.6 Passwords and codes</a></li><li><a href="#147-players-and-accounts">14.7 Players and accounts</a></li><li><a href="#148-party">14.8 Party</a></li><li><a href="#149-friends-invites-and-chat">14.9 Friends, invites and chat</a></li><li><a href="#1410-if-an-error-is-not-listed">14.10 If an error is not listed</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ and Troubleshooting · Nectryn guide</title>
+<meta name="description" content="A game calls a session a &quot;hub&quot;. Is that the same thing? Yes. Some games name a running, joinable game &quot;hub&quot; in their own menus. In Nectryn it is a session…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/faq-and-troubleshooting.html">
+<meta property="og:type" content="article"><meta property="og:title" content="FAQ and Troubleshooting · Nectryn guide"><meta property="og:description" content="A game calls a session a &quot;hub&quot;. Is that the same thing? Yes. Some games name a running, joinable game &quot;hub&quot; in their own menus. In Nectryn it is a session…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/faq-and-troubleshooting.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html" aria-current="page">17. FAQ and Troubleshooting</a><ul><li><a href="#171-frequent-questions">17.1 Frequent questions</a></li><li><a href="#172-it-does-not-work-what-now">17.2 It does not work, what now?</a></li><li><a href="#173-before-you-ask-for-help">17.3 Before you ask for help</a></li></ul></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="17-faq-and-troubleshooting">17. FAQ and Troubleshooting</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#171-frequent-questions">17.1 Frequent questions</a></li><li class="n4"><a href="#a-game-calls-a-session-a-hub-is-that">A game calls a session a &quot;hub&quot;. Is that the same thing?</a></li><li class="n4"><a href="#does-my-game-need-its-own-session-table">Does my game need its own session table?</a></li><li class="n4"><a href="#do-i-need-steam-or-epic">Do I need Steam or Epic?</a></li><li class="n4"><a href="#do-i-need-a-player-account-use-player-data">Do I need a player account (Use Player Data)?</a></li><li class="n4"><a href="#does-a-dedicated-server-list-itself">Does a dedicated server list itself?</a></li><li class="n4"><a href="#what-happens-when-i-ask-for-a-bigger-party">What happens when I ask for a bigger party than the table allows?</a></li><li class="n4"><a href="#can-i-use-unreal-s-standard-session-nodes">Can I use Unreal&#x27;s standard session nodes?</a></li><li class="n4"><a href="#how-long-does-a-session-stay-in-the-list">How long does a session stay in the list after the host crashes?</a></li><li class="n4"><a href="#can-players-find-a-session-that-is-not-in">Can players find a session that is not in the list?</a></li><li class="n4"><a href="#can-i-try-it-with-two-copies-on-one">Can I try it with two copies on one PC?</a></li><li class="n4"><a href="#do-i-have-to-use-these-screens">Do I have to use these screens?</a></li><li class="n4"><a href="#how-do-i-change-the-colors-of-the-starter">How do I change the colors of the starter screens?</a></li><li class="n4"><a href="#i-liked-the-old-look-can-i-keep-it">I liked the old look. Can I keep it?</a></li><li class="n4"><a href="#where-is-the-full-list-of-console-commands-and">Where is the full list of console commands and error texts?</a></li><li class="n4"><a href="#can-i-use-nectryn-in-a-game-that-i">Can I use Nectryn in a game that I sell? Do I owe royalties?</a></li><li class="n4"><a href="#what-can-a-stranger-see-about-my-players">What can a stranger see about my players?</a></li><li class="n4"><a href="#the-host-leaves-does-another-player-take-over-host">The host leaves. Does another player take over (host migration)?</a></li><li class="n4"><a href="#can-players-sign-in-with-an-e-mail-and">Can players sign in with an e-mail and a password?</a></li><li class="n4"><a href="#how-many-players-fit-in-one-match">How many players fit in one match?</a></li><li class="n4"><a href="#is-there-a-spectator-mode">Is there a spectator mode?</a></li><li class="n4"><a href="#does-nectryn-have-voice-chat">Does Nectryn have voice chat?</a></li><li class="n4"><a href="#can-i-set-the-volume-of-each-player-s">Can I set the volume of each player&#x27;s voice, or make voices fade with distance?</a></li><li class="n4"><a href="#does-nectryn-have-written-chat">Does Nectryn have written chat?</a></li><li class="n4"><a href="#where-is-the-player-s-password-stored-and-does">Where is the player&#x27;s password stored, and does it work on Linux and Mac?</a></li><li class="n4"><a href="#why-does-a-relay-room-with-voice-hit-a">Why does a relay room with voice hit a limit?</a></li><li class="n4"><a href="#can-players-sign-in-with-google-on-a-phone">Can players sign in with Google on a phone?</a></li><li class="n4"><a href="#can-a-player-delete-the-account-without-the-game">Can a player delete the account without the game installed?</a></li><li class="n4"><a href="#can-i-show-a-sign-in-screen-first-and">Can I show a sign-in screen first and let the player choose to play as a guest?</a></li><li class="n4"><a href="#relayed-voice-stutters-when-the-window-is-minimized-on">Relayed voice stutters when the window is minimized on Windows 11. Why?</a></li><li class="n4"><a href="#my-own-web-service-wants-to-know-who-the">My own web service wants to know who the player is. Can I send it the player&#x27;s token?</a></li><li class="n4"><a href="#the-screen-is-black-when-a-player-joins-or">The screen is black when a player joins or the map changes. Is that Nectryn?</a></li><li class="n4"><a href="#how-do-i-update-the-plugin-and-what-happens">How do I update the plugin, and what happens to the game I already published?</a></li><li class="n4"><a href="#a-player-asks-how-to-send-me-their-save">A player asks how to send me their save data. What do I ask for?</a></li><li><a href="#172-it-does-not-work-what-now">17.2 It does not work, what now?</a></li><li><a href="#173-before-you-ask-for-help">17.3 Before you ask for help</a></li></ul></details><!--g--><h2 id="171-frequent-questions">17.1 Frequent questions<a class="anc" href="#171-frequent-questions" aria-label="Link to this section">#</a></h2>
+<p id="a-game-calls-a-session-a-hub-is-that" class="perg"><strong>A game calls a session a &quot;hub&quot;. Is that the same thing?</strong>
+Yes. Some games name a running, joinable game &quot;hub&quot; in their own menus. In Nectryn it is a <strong>session</strong> (<a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>). You will see the word &quot;hub&quot; in two places only: the presence <code>In Hub</code> (in an open session, <a href="friends.html#94-presence">Section 9.4</a>) and the invite kind <code>Hub</code> (an invite to the session, <a href="friends.html#96-invites-nectryns-own">Section 9.6</a>).</p>
+<p id="does-my-game-need-its-own-session-table" class="perg"><strong>Does my game need its own session table?</strong>
+Yes. There is no shared table. While you develop, it runs on your own PC (<a href="installation.html#24-check-that-it-works">Section 2.4</a>). A shipped game runs its own copy on Cloudflare, so its players, limits and costs are its own. That takes a Cloudflare account and a few commands (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>).</p>
+<p id="do-i-need-steam-or-epic" class="perg"><strong>Do I need Steam or Epic?</strong>
+No. Nectryn works on its own. Steam and the optional <code>NectrynSteam</code> module only add Steam friends and invites (<a href="installation.html#25-the-optional-nectrynsteam-module">Section 2.5</a> and <a href="friends.html#9-friends">Section 9</a>).</p>
+<p id="do-i-need-a-player-account-use-player-data" class="perg"><strong>Do I need a player account (<code>Use Player Data</code>)?</strong>
+Only for the features that remember a player: nickname on the table, rejoin after a drop, friends, the chat, ratings, verified dedicated servers. Hosting, the server list, joining by code and parties work without it. The setting is off by default (<a href="configuration.html#38-player-data-and-account">Section 3.8</a>).</p>
+<p id="does-a-dedicated-server-list-itself" class="perg"><strong>Does a dedicated server list itself?</strong>
+No. Your game must call <code>Create Game Session</code>, or the server must start with <code>-Exec<wbr>Cmds=&quot;Nectryn.<wbr>Host<wbr>With ...&quot;</code> (<a href="dedicated-servers.html#102-starting-the-server-and-listing-it">Section 10.2</a>).</p>
+<p id="what-happens-when-i-ask-for-a-bigger-party" class="perg"><strong>What happens when I ask for a bigger party than the table allows?</strong>
+The table creates the party with its own cap (<code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code>, default 8) and does not report an error. Read the real size from the party you get back (<a href="party.html#82-create-join-leave">Section 8.2</a>).</p>
+<p id="can-i-use-unreal-s-standard-session-nodes" class="perg"><strong>Can I use Unreal&#39;s standard session nodes?</strong>
+Yes, if <code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code> is set in <code>Default<wbr>Engine.<wbr>ini</code> (<a href="installation.html#23-the-lines-in-configdefaultengineini">Section 2.3</a>). They cannot give a password, list/hide a session or kick; use the Nectryn nodes for those (<a href="hosting-and-joining.html#41-two-ways-to-use-nectryn">Section 4.1</a>).</p>
+<p id="how-long-does-a-session-stay-in-the-list" class="perg"><strong>How long does a session stay in the list after the host crashes?</strong>
+Until the table misses the heartbeats for <code>NECTRYN_TTL</code> (45 seconds by default). The host sends one every <code>Heartbeat Seconds</code> (15 by default).</p>
+<p id="can-players-find-a-session-that-is-not-in" class="perg"><strong>Can players find a session that is not in the list?</strong>
+Yes, with its session code (<code>XXX-XXX-XXX</code>), if the host did not remove it from the table. A private session is not in the list, but the code still finds it (<a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>). To keep out even players who have the code, turn <code>Allow Join By Code</code> off: then only invited players get into a private session (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</p>
+<p id="can-i-try-it-with-two-copies-on-one" class="perg"><strong>Can I try it with two copies on one PC?</strong>
+Yes. Start each copy with its own <code>-Nectryn<wbr>Player<wbr>Profile=</code> and its own <code>-NectrynPort=</code>, and add <code>-nosteam</code> (see the commands in <a href="the-starter-screens.html#165-trying-it-with-two-players-on-one-pc">Section 16.5</a>).</p>
+<p id="do-i-have-to-use-these-screens" class="perg"><strong>Do I have to use these screens?</strong>
+No. The starter screens are an example that works, and nothing in the plugin needs them. You can build your own menu with the Nectryn nodes (<a href="blueprint-reference.html#11-blueprint-reference">Section 11</a>), and use only the parts you like, such as the chat panel or the lobby buttons (<a href="the-starter-screens.html#168-use-the-style-in-your-own-screens">Section 16.8</a>). If you never use the menu entry of <a href="installation.html#29-add-the-starter-screens">Section 2.9</a>, nothing is added to your project.</p>
+<p id="how-do-i-change-the-colors-of-the-starter" class="perg"><strong>How do I change the colors of the starter screens?</strong>
+Open <code>Content/<wbr>Nectryn/<wbr>Style_<wbr>Nectryn</code> and change <strong>Accent</strong>: the main buttons of every screen change with it. The same asset has the other colors, the letters, the corners, the background and the name of the game. If nothing changes, check that <strong>Screen Style</strong> in <strong>Project Settings &gt; Plugins &gt; Nectryn</strong> is this asset. For a ready change, choose <code>Style_Hangar</code> there: another background and other colors. <a href="the-starter-screens.html#167-change-the-look-in-one-place">Section 16.7</a> has the steps. The Classic Look does not use this asset: change its colors in each widget.</p>
+<p id="i-liked-the-old-look-can-i-keep-it" class="perg"><strong>I liked the old look. Can I keep it?</strong>
+Yes. Screens that are already in your project stay as they are when you update the plugin. In a new project, choose <strong>Help &gt; Nectryn &gt; Add Starter Screens (Classic Look)</strong>. A project has one look or the other; <a href="installation.html#29-add-the-starter-screens">Section 2.9</a> shows how to change.</p>
+<p id="where-is-the-full-list-of-console-commands-and" class="perg"><strong>Where is the full list of console commands and error texts?</strong>
+<a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a> and <a href="errors.html#14-errors">Section 14</a>. Nectryn has no numbered error codes; it returns result values such as <code>Password Wrong</code> or <code>Too Many Tries</code>, and your game decides what to show.</p>
+<p id="can-i-use-nectryn-in-a-game-that-i" class="perg"><strong>Can I use Nectryn in a game that I sell? Do I owe royalties?</strong>
+Yes, you can sell the game, and Nectryn asks for no royalty and no fee per player. The license is the one of the store where you got the plugin (on Fab, the Fab Standard License): it lets you ship the plugin inside your games, paid or free, on any store. It does not let you sell or give away the plugin itself, or its source code, as a separate product. Two costs are not ours: Cloudflare, if your table outgrows its free plan (<a href="the-session-table.html#13-the-session-table">Section 13</a>), and Unreal Engine, whose own license has its own royalty rules. If this answer and the license text ever differ, the license text is what counts.</p>
+<p id="what-can-a-stranger-see-about-my-players" class="perg"><strong>What can a stranger see about my players?</strong>
+The public session list shows the session name, the owner&#39;s nickname, the players and the join address (the host&#39;s IP and port). The fields <code>publicIp</code> and <code>localAddress</code> are sent only to clients on the host&#39;s own network. See <a href="the-session-table.html#1311-what-is-public">Section 13.11</a>.</p>
+<p id="the-host-leaves-does-another-player-take-over-host" class="perg"><strong>The host leaves. Does another player take over (host migration)?</strong>
+No. The match runs on the host&#39;s computer, so it ends when the host leaves, and the guests go back to the menu, which can show them the reason (<a href="hosting-and-joining.html#410-leaving-a-session">Section 4.10</a>). <code>Auto Rejoin</code> does not change this: it brings a player back to a host that is still there. For a match that must go on, use a dedicated server (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>). In a game with parties, the party stays together after the match, so the friends can press Ready and start a new one (<a href="party.html#87-when-somebody-drops">Section 8.7</a>).</p>
+<p id="can-players-sign-in-with-an-e-mail-and" class="perg"><strong>Can players sign in with an e-mail and a password?</strong>
+No. An account belongs to the PC (<code>Device</code>, the one every player gets without typing anything), or to a sign-in with <code>Google</code>, <code>Steam</code>, <code>Epic</code> or <code>Game Center</code>. Epic and Game Center were tested only with fake platforms so far (<a href="friends.html#910-epic-and-game-center">Section 9.10</a>). To keep the same account on another PC, offer one of those sign-ins (<a href="players-and-accounts.html#74-sign-in-device-or-google-and-other-providers">Section 7.4</a>).</p>
+<p id="how-many-players-fit-in-one-match" class="perg"><strong>How many players fit in one match?</strong>
+Nectryn sets no number: <code>Max Players</code> is your choice, and <code>0</code> means no limit. The largest match we have run is <strong>8 players</strong>, a host and 7 guests. All 8 games ran without a window on one PC (Unreal 5.5, an earlier version of the plugin), through the relay of a table on that same PC, without voice. That shows that 8 can join. It does not show how a real match of 8 plays, and we have not tested more than 8. The real limit is usually your game and the host&#39;s computer and upload speed, so test with your own game, on separate PCs. The chat of the room holds 128 players (<a href="friends.html#97-chat-and-reports">Section 9.7</a>), and the relay has limits of its own (<a href="the-session-table.html#1317-relay-rooms-of-4-and-8-players-and-the-limit-for-voice-games">Section 13.17</a>).</p>
+<p id="is-there-a-spectator-mode" class="perg"><strong>Is there a spectator mode?</strong>
+No. Nectryn has no node to join as a spectator and no separate places for them: a spectator joins like any other player and takes one of the <code>Max Players</code> places. Unreal has the pieces to build it in your Game Mode, such as <strong>Start Players as Spectators</strong> and, in C++, <code>APlayer<wbr>Controller::<wbr>Start<wbr>Spectating<wbr>Only()</code>. Raise <code>Max Players</code> by the number of spectators you want. We have not tested this with Nectryn.</p>
+<p id="does-nectryn-have-voice-chat" class="perg"><strong>Does Nectryn have voice chat?</strong>
+Yes, and it is off by default. When you turn it on, the microphone is open unless you turn on <code>Push To Talk</code>, so your game must warn the player, show who is talking and offer a mute (<a href="voice-chat.html#18-voice-chat">Section 18</a>).</p>
+<p id="can-i-set-the-volume-of-each-player-s" class="perg"><strong>Can I set the volume of each player&#39;s voice, or make voices fade with distance?</strong>
+Nectryn has no node for either. It can mute one player (<code>Voice - Mute Player</code>), and everybody in the match hears everybody else. Unreal&#39;s own <strong>VOIP Talker</strong> component can do both on top of Nectryn&#39;s voice. <a href="voice-chat.html#187-volume-of-each-player-and-voices-that-fade-with-distance">Section 18.7</a> has the steps, which we have not tested.</p>
+<p id="does-nectryn-have-written-chat" class="perg"><strong>Does Nectryn have written chat?</strong>
+Yes: with one friend (<code>Chat - Send</code>), with the party (<code>Chat - Send To Party</code>) and with everybody in the same match (<code>Chat - Send To Room</code>). The players of the match do not have to be friends. Each one needs an account, and the party and the match need the table of version 1.4.0. <a href="friends.html#97-chat-and-reports">Section 9.7</a> has a ready panel, the nodes, the limits, and what to do about blocking and reporting.</p>
+<p id="where-is-the-player-s-password-stored-and-does" class="perg"><strong>Where is the player&#39;s password stored, and does it work on Linux and Mac?</strong>
+It is sealed on disk: Windows data protection on Windows, a machine key on Linux, the keychain on Mac. The Mac code has not been compiled or tested (<a href="players-and-accounts.html#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>).</p>
+<p id="why-does-a-relay-room-with-voice-hit-a" class="perg"><strong>Why does a relay room with voice hit a limit?</strong>
+A room of 8 with voice needs about 95,000 messages per minute, more than the default 12,000. Ask the table owner to put your Game Id in <code>NECTRYN_<wbr>RELAY_<wbr>VOICE_<wbr>GAMES</code> (<a href="the-session-table.html#1317-relay-rooms-of-4-and-8-players-and-the-limit-for-voice-games">Section 13.17</a>).</p>
+<p id="can-players-sign-in-with-google-on-a-phone" class="perg"><strong>Can players sign in with Google on a phone?</strong>
+The nodes and the table for it are there, but we have not run them on a phone, and Nectryn does not support Android or iOS in this version (<a href="installation.html#21-requirements">Section 2.1</a>). It works like this: the game gets a Google ID token from the phone (on Android, the Credential Manager), asks the table for a nonce with <code>Account - Request Google Sign In Nonce</code>, and signs in with <code>Account - Login With Platform Proof</code> (Google). Turn on <code>Allow Sign In With Google ID Token</code> and put your app&#39;s client ids in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>. Deleting the account and signing out other devices work on the phone too, each with a node of its own (<a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>).</p>
+<p id="can-a-player-delete-the-account-without-the-game" class="perg"><strong>Can a player delete the account without the game installed?</strong>
+Yes, if the account is linked to Google. From version 1.6.0 on, the table has a web page for it, off by default. It is also the link that Google Play asks for (<a href="players-and-accounts.html#713-deleting-the-account-without-the-game-web-page">Section 7.13</a>). A player with Steam, Epic or Game Center deletes the account in the game. A guest, or a player who cannot open the game any more, can ask you. The table does not prove who is asking, so you decide with what you know, and there is no way back (<a href="the-session-table.html#1320-deleting-a-player-who-asks-you-to">Section 13.20</a>).</p>
+<p id="can-i-show-a-sign-in-screen-first-and" class="perg"><strong>Can I show a sign-in screen first and let the player choose to play as a guest?</strong>
+Yes. Turn on <code>Create Guest Player Only On Request</code>; the account state is <code>Sign In Needed</code> until the player signs in or your game calls <code>Account - Play Online As Guest</code> (<a href="players-and-accounts.html#711-a-guest-only-when-the-player-chooses">Section 7.11</a>).</p>
+<p id="relayed-voice-stutters-when-the-window-is-minimized-on" class="perg"><strong>Relayed voice stutters when the window is minimized on Windows 11. Why?</strong>
+Windows stops giving a hidden window its 1 ms timer. With <code>Enable Relay Fallback</code> on, the plugin asks Windows to keep it and logs one line; if the line says <code>refused by Windows</code>, the stall can come back (<a href="connection.html#511-windows-11-a-hidden-or-minimized-window-and-the-relay">Section 5.11</a>).</p>
+<p id="my-own-web-service-wants-to-know-who-the" class="perg"><strong>My own web service wants to know who the player is. Can I send it the player&#39;s token?</strong>
+Only from C++ with <code>UNectryn<wbr>Subsystem::<wbr>Get<wbr>Player<wbr>Session<wbr>Token()</code>, only over HTTPS and only to a service of your own game, which checks it with the table and does not keep it. The token is the account&#39;s password: never log it or show it (<a href="players-and-accounts.html#712-the-session-token-for-your-own-services-c-only">Section 7.12</a>).</p>
+<p id="the-screen-is-black-when-a-player-joins-or" class="perg"><strong>The screen is black when a player joins or the map changes. Is that Nectryn?</strong>
+A short black screen is normal: Unreal is loading the map, and Nectryn draws nothing over it. Cover it with a loading screen of your own; the note under the screens table in <a href="the-starter-screens.html#163-the-screens">Section 16.3</a> says how. If the screen stays black, see the table in <a href="#172-it-does-not-work-what-now">Section 17.2</a>.</p>
+<p id="how-do-i-update-the-plugin-and-what-happens" class="perg"><strong>How do I update the plugin, and what happens to the game I already published?</strong>
+Publish the new table first, then update the plugin, then publish a new build of your game. The game that players already have keeps working on the new table, without the new features. <a href="installation.html#210-update-to-a-new-version">Section 2.10</a> has the steps.</p>
+<p id="a-player-asks-how-to-send-me-their-save" class="perg"><strong>A player asks how to send me their save data. What do I ask for?</strong>
+Never ask for the <code>Saved\Nectryn</code> folder: the account token in it is the player&#39;s key. Ask for the log and the nickname (<a href="players-and-accounts.html#71-who-is-a-player-identity">Section 7.1</a>).</p>
+<h2 id="172-it-does-not-work-what-now">17.2 It does not work, what now?<a class="anc" href="#172-it-does-not-work-what-now" aria-label="Link to this section">#</a></h2>
+<p>First, in the game&#39;s console, type <code>Nectryn.Table</code>: it says whether the table answers. Then <code>Nectryn.<wbr>Identity</code> (which online service is the default, and who you are). Both are in <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>. Most problems are one of the lines below.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-table-says-the-table-does-not-answer">
+<td data-r="What you see"><code>Nectryn.Table</code> says the table does not answer</td>
+<td data-r="Likely cause">The <strong>Server Address</strong> is still the default <code>http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:<wbr>8787/<wbr>api</code> (a table on your own PC, which only answers while <code>npm run dev</code> is open), is missing <code>/api</code>, or the <code>.ini</code> line has no quotes (the address becomes <code>https:</code>).</td>
+<td data-r="What to do">Set the real address in Project Settings (<a href="configuration.html#32-master-server-the-table-address">Section 3.2</a>). If the table is yours, open its address in a browser to see whether it is up (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</td>
+</tr>
+<tr id="the-server-list-is-empty-although-a-host-is">
+<td data-r="What you see">The server list is empty although a host is running</td>
+<td data-r="Likely cause"><strong>Game Id</strong> or <strong>Game Version</strong> differ between host and player. Players only see sessions with the same pair.</td>
+<td data-r="What to do">Compare both settings in both builds, including the <strong>Project Version</strong> when <code>Game Version</code> is empty (<a href="configuration.html#33-game-identity">Section 3.3</a>). Sessions with another version are hidden, not shown as full.</td>
+</tr>
+<tr id="empty-list-only-on-one-machine">
+<td data-r="What you see">Empty list only on one machine</td>
+<td data-r="Likely cause">That machine uses another table (a <code>-Nectryn<wbr>Master<wbr>Url=</code> on its command line, or an old <code>Default<wbr>Engine.<wbr>ini</code>).</td>
+<td data-r="What to do">Run <code>Nectryn.Table</code> on both and compare.</td>
+</tr>
+<tr id="the-session-is-listed-but-joining-times-out-after">
+<td data-r="What you see">The session is listed but joining times out after about 20 seconds</td>
+<td data-r="Likely cause">The host&#39;s game port is closed: the firewall or the router blocks UDP and TCP on the <strong>Game Port</strong> (7777 by default), and hole punch and relay did not help.</td>
+<td data-r="What to do">Open the port in the host&#39;s firewall and forward it on the router. If the host announces a port on purpose (<code>-NectrynPort=</code>), check that the router sends it to the port the game listens on. Turn on <strong>Enable Relay Fallback</strong> for a release (<a href="connection.html#5-connection">Section 5</a>).</td>
+</tr>
+<tr id="google-sign-in-on-a-phone-answers-nonce-is">
+<td data-r="What you see">Google sign-in on a phone answers &quot;nonce is unknown, expired or used&quot; or &quot;could not be verified&quot;</td>
+<td data-r="Likely cause">The nonce is older than 10 minutes or was used, or the token&#39;s client id is not in <code>NECTRYN_<wbr>GOOGLE_<wbr>CLIENT_<wbr>IDS</code>.</td>
+<td data-r="What to do">Ask for a new nonce and retry; check the client ids (<a href="players-and-accounts.html#710-signing-in-with-google-on-a-phone-id-token">Section 7.10</a>).</td>
+</tr>
+<tr id="account-state-stays-sign-in-needed">
+<td data-r="What you see">Account state stays <code>Sign In Needed</code></td>
+<td data-r="Likely cause"><code>Create Guest Player Only On Request</code> is on and the player has neither signed in nor been given a guest.</td>
+<td data-r="What to do">Call <code>Account - Play Online As Guest</code>, or offer a sign-in (<a href="players-and-accounts.html#711-a-guest-only-when-the-player-chooses">Section 7.11</a>).</td>
+</tr>
+<tr id="ping-shows-1">
+<td data-r="What you see">Ping shows -1</td>
+<td data-r="Likely cause">The host does not answer the ping (port closed) or it is behind a router that was not opened.</td>
+<td data-r="What to do">Same as above. A -1 ping does not stop a join.</td>
+</tr>
+<tr id="the-players-are-in-the-same-match-but-they">
+<td data-r="What you see">The players are in the same match, but they do not see each other or do not see the others move</td>
+<td data-r="Likely cause">Nectryn connected them; showing them is the job of Unreal&#39;s replication. The usual reasons: the character does not replicate, it is spawned on the player&#39;s own PC instead of on the host, or each player opened the map alone.</td>
+<td data-r="What to do">Check in this order: (1) Does the lobby list show every player on both screens? If each one sees only themselves, the map was opened alone: the host moves everybody with <strong>Server Travel</strong>, and the guests never call <strong>Open Level</strong> after joining. (2) In the character&#39;s Class Defaults, turn on <strong>Replicates</strong> and <strong>Replicate Movement</strong>. (3) Let the Game Mode spawn the character (<strong>Default Pawn Class</strong>), or spawn it only on the host (<code>Switch Has Authority</code>) and then call <strong>Possess</strong>. (4) Movement of your own that is not the Character Movement component needs its own replication.</td>
+</tr>
+<tr id="the-screen-stays-black-after-joining-or-changing-the">
+<td data-r="What you see">The screen stays black after joining or changing the map</td>
+<td data-r="Likely cause">The map loaded but shows nothing: the player has no pawn or camera, or a loading screen was never removed. Or the map is not in the packaged game. Or the join failed and the player went back to a <strong>Game Default Map</strong> with nothing on it.</td>
+<td data-r="What to do">Read the end of the log of the player with the black screen. <code>Join succeeded</code> there means that the connection worked: check the Game Mode of the map, its <strong>Default Pawn Class</strong> and the <strong>Player Start</strong>, and remove your loading screen when the map is ready. If the map is not found, add it to <strong>List of maps to include</strong> in Project Settings, Packaging. If the join failed, make your menu the <strong>Game Default Map</strong>: with <strong>Nectryn Last Message</strong> in it, it says why (<a href="hosting-and-joining.html#410-leaving-a-session">Section 4.10</a>).</td>
+</tr>
+<tr id="it-lists-but-players-get-the-wrong-address-an">
+<td data-r="What you see">It lists, but players get the wrong address (an address that is not public)</td>
+<td data-r="Likely cause">The host announces the address the table sees, which is wrong behind a proxy or inside a cloud network.</td>
+<td data-r="What to do">Set <strong>Advertised Address</strong> or <code>-Nectryn<wbr>Address=</code> (<a href="configuration.html#34-hosting">Section 3.4</a>, <a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+</tr>
+<tr id="joining-says-password-missing-or-password-wrong">
+<td data-r="What you see">Joining says <code>Password Missing</code> or <code>Password Wrong</code></td>
+<td data-r="Likely cause">The session has a password and the join had none, or the password is wrong.</td>
+<td data-r="What to do">Show a password box and call <code>Join Game Session</code> or <code>Session - Join By Code</code> with it (<a href="hosting-and-joining.html#47-passwords">Section 4.7</a>).</td>
+</tr>
+<tr id="joining-a-password-session-just-fails-after-the-list">
+<td data-r="What you see">Joining a password session just fails after the list was open for a while</td>
+<td data-r="Likely cause">The host set the password after your last <code>Find Game Sessions</code>; the cached row still says &quot;no password&quot; and the host turns the player away.</td>
+<td data-r="What to do">Refresh the list and join again (<a href="hosting-and-joining.html#47-passwords">Section 4.7</a>).</td>
+</tr>
+<tr id="too-many-tries">
+<td data-r="What you see"><code>Too Many Tries</code></td>
+<td data-r="Likely cause">One address may try 10 wrong passwords (or 10 wrong session codes) in 10 minutes. After that even the right one is refused until the oldest wrong try is 10 minutes old. Testing many wrong passwords from one PC triggers it.</td>
+<td data-r="What to do">Wait <code>Retry After Seconds</code>. On your own table you can change <code>NECTRYN_<wbr>SESSION_<wbr>PASSWORD_<wbr>TRIES</code> or <code>NECTRYN_<wbr>SESSION_<wbr>CODE_<wbr>TRIES</code> (<code>0</code> turns the limit off, only for testing).</td>
+</tr>
+<tr id="other-version-when-joining-by-code">
+<td data-r="What you see"><code>Other Version</code> when joining by code</td>
+<td data-r="Likely cause">The host runs another <strong>Game Version</strong>.</td>
+<td data-r="What to do">Update both builds (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</td>
+</tr>
+<tr id="code-not-allowed-when-joining-by-code-or-session">
+<td data-r="What you see"><code>Code Not Allowed</code> when joining by code, or <code>Session - Get Code</code> is empty on the host</td>
+<td data-r="Likely cause"><code>Allow Join By Code</code> is off in this session. (The code is also empty before the table answers and in a queue match.)</td>
+<td data-r="What to do">Invite the player, or turn it on with <code>Session - Set Allow Join By Code</code> (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</td>
+</tr>
+<tr id="allow-join-by-code-is-off-but-players-still">
+<td data-r="What you see"><code>Allow Join By Code</code> is off, but players still get in with the code</td>
+<td data-r="Likely cause">The table is older than 1.5.0 and ignores the option. The host&#39;s log says so, and <code>Session - Set Allow Join By Code</code> answers <code>Not Supported</code>.</td>
+<td data-r="What to do">Publish the table of this version (<a href="installation.html#210-update-to-a-new-version">Section 2.10</a>).</td>
+</tr>
+<tr id="session-release-seat-returns-false">
+<td data-r="What you see"><code>Session - Release Seat</code> returns False</td>
+<td data-r="Likely cause">It was called too late, there is no join to stop, or matchmaking is running. The log says which.</td>
+<td data-r="What to do">Call it in the event that answered <code>Joined</code>. If it was too late, let the level open and then leave the session (<a href="hosting-and-joining.html#45-session-codes">Section 4.5</a>).</td>
+</tr>
+<tr id="the-seat-stays-taken-for-about-30-seconds-after">
+<td data-r="What you see">The seat stays taken for about 30 seconds after <code>Session - Release Seat</code></td>
+<td data-r="Likely cause">The table is older than 1.5.0.</td>
+<td data-r="What to do">Publish the table of this version (<a href="installation.html#210-update-to-a-new-version">Section 2.10</a>).</td>
+</tr>
+<tr id="a-chat-message-shows-up-twice-after-chat-send">
+<td data-r="What you see">A chat message shows up twice after <code>Chat - Send Again</code></td>
+<td data-r="Likely cause">The table is older than 1.5.0 and does not know that the message had already arrived.</td>
+<td data-r="What to do">Publish the table of this version (<a href="installation.html#210-update-to-a-new-version">Section 2.10</a>).</td>
+</tr>
+<tr id="create-session-fails-with-toomanyfromaddress-or-session-table-is">
+<td data-r="What you see">Create Session fails with <code>Too<wbr>Many<wbr>From<wbr>Address</code> or &quot;session table is full&quot;</td>
+<td data-r="Likely cause">One address already hosts the maximum (<code>NECTRYN_<wbr>MAX_<wbr>PER_<wbr>IP</code>, 8), or the table holds its maximum (<code>NECTRYN_<wbr>MAX_<wbr>SESSIONS</code>).</td>
+<td data-r="What to do">Leave old sessions (<code>Destroy Session</code>), or raise the limits on your own table (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>, <a href="errors.html#14-errors">Section 14</a>).</td>
+</tr>
+<tr id="standard-nodes-create-session-find-sessions-do-nothing-useful">
+<td data-r="What you see">Standard nodes (Create Session, Find Sessions) do nothing useful, or <code>Nectryn.<wbr>Identity</code> says the default is <code>NULL</code></td>
+<td data-r="Likely cause"><code>Default<wbr>Platform<wbr>Service=<wbr>Nectryn</code> is missing in <code>Default<wbr>Engine.<wbr>ini</code>.</td>
+<td data-r="What to do">Add it (<a href="installation.html#23-the-lines-in-configdefaultengineini">Section 2.3</a>).</td>
+</tr>
+<tr id="friends-rejoin-or-party-say-not-supported">
+<td data-r="What you see">Friends, rejoin or party say &quot;not supported&quot;</td>
+<td data-r="Likely cause">For friends and rejoin: <code>Use Player Data</code> is off. For all three: the table is an older one, or it has the feature switched off (<code>NECTRYN_<wbr>FRIENDS</code>, <code>NECTRYN_PARTY</code>).</td>
+<td data-r="What to do">Check <a href="configuration.html#38-player-data-and-account">Section 3.8</a> and <a href="the-session-table.html#13-the-session-table">Section 13</a>.</td>
+</tr>
+<tr id="this-table-does-not-keep-player-data-for-the">
+<td data-r="What you see">&quot;This table does not keep player data for the game ...&quot;</td>
+<td data-r="Likely cause">Your <strong>Game Id</strong> is not in <code>NECTRYN_GAMES</code> on the table (a typo counts).</td>
+<td data-r="What to do">Add the exact Game Id on your own table and deploy (<a href="the-session-table.html#133-settings-vars-in-wranglertoml">Section 13.3</a>).</td>
+</tr>
+<tr id="the-party-is-smaller-than-you-asked">
+<td data-r="What you see">The party is smaller than you asked</td>
+<td data-r="Likely cause">The table caps party size (<code>NECTRYN_<wbr>MAX_<wbr>PARTY_<wbr>SIZE</code>, default 8).</td>
+<td data-r="What to do">Read the size you got, or raise the cap on your own table.</td>
+</tr>
+<tr id="a-dedicated-server-runs-but-nobody-sees-it">
+<td data-r="What you see">A dedicated server runs but nobody sees it</td>
+<td data-r="Likely cause">Nothing listed it. A server does not list itself.</td>
+<td data-r="What to do">Call <code>Create Game Session</code> when the game mode starts, or use <code>-Exec<wbr>Cmds=&quot;Nectryn.<wbr>Host<wbr>With ... --travel=<wbr>none&quot;</code> (<a href="dedicated-servers.html#102-starting-the-server-and-listing-it">Section 10.2</a>).</td>
+</tr>
+<tr id="dedicated-server-is-listed-but-not-verified">
+<td data-r="What you see">Dedicated server is listed, but not &quot;verified&quot;</td>
+<td data-r="Likely cause">The server key is missing or does not match the table.</td>
+<td data-r="What to do">See the two log warnings in <a href="dedicated-servers.html#104-the-server-key-verified-server">Section 10.4</a>.</td>
+</tr>
+<tr id="joining-a-dedicated-server-says-incompatible-version-of-the">
+<td data-r="What you see">Joining a dedicated server says &quot;incompatible version of the game&quot;</td>
+<td data-r="Likely cause">Client and server do not share the engine&#39;s network version (a launcher-engine game with a source-engine server).</td>
+<td data-r="What to do">Use <code>-networkversionoverride=</code> (<a href="dedicated-servers.html#101-what-you-need">Section 10.1</a>).</td>
+</tr>
+<tr id="steam-friends-never-show-or-the-steam-overlay-appears">
+<td data-r="What you see">Steam friends never show, or the Steam overlay appears on a test</td>
+<td data-r="Likely cause">Steam is closed, <code>Online<wbr>Subsystem<wbr>Steam</code> is not enabled, or you are testing from several copies on one PC.</td>
+<td data-r="What to do">Test with <code>-nosteam</code> unless you test Steam on purpose (<a href="installation.html#25-the-optional-nectrynsteam-module">Section 2.5</a>, <a href="friends.html#9-friends">Section 9</a>).</td>
+</tr>
+<tr id="everything-worked-yesterday-now-players-are-new">
+<td data-r="What you see">Everything worked yesterday, now players are &quot;new&quot;</td>
+<td data-r="Likely cause">The <code>Saved\Nectryn</code> folder was deleted, or another table or Game Id is used (player files are kept per table address and Game Id).</td>
+<td data-r="What to do">Use the old table/Game Id, or see the lost-account rules in <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>.</td>
+</tr>
+<tr id="players-are-new-after-going-back-to-an-older">
+<td data-r="What you see">Players are &quot;new&quot; after going back to an older build of the game</td>
+<td data-r="Likely cause">The older build cannot read the account file written by newer builds (the token is protected now), so it creates a new player. The account stays on the table.</td>
+<td data-r="What to do">Use the newer build again and the old account comes back. See <a href="players-and-accounts.html#71-who-is-a-player-identity">Section 7.1</a>.</td>
+</tr>
+<tr id="a-browser-page-cannot-read-the-table-or-the">
+<td data-r="What you see">A browser page cannot read the table, or the page at the table&#39;s address asks for a key</td>
+<td data-r="Likely cause"><code>NECTRYN_<wbr>CORS_<wbr>ORIGINS</code> is empty (the default), or <code>NECTRYN_<wbr>STATUS_<wbr>PAGE</code> is <code>key</code>.</td>
+<td data-r="What to do">Add your site to <code>NECTRYN_<wbr>CORS_<wbr>ORIGINS</code>, or enter the server key on the page (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="a-relay-join-fails-with-503-or-429">
+<td data-r="What you see">A relay join fails with <code>503</code> or <code>429</code></td>
+<td data-r="Likely cause">A relay limit was reached: sessions at once, messages of the day, a full room, or too many connections from one address.</td>
+<td data-r="What to do">Read the reason in the answer; raise the limit or wait (<a href="errors.html#142-table-and-network">Section 14.2</a>, <a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="players-on-the-relay-are-cut-off">
+<td data-r="What you see">Players on the relay are cut off</td>
+<td data-r="Likely cause">The table closed the connection, and the game&#39;s log shows the code in <code>Meeting room: ... connection closed (&lt;code&gt; ...)</code>. <code>4003</code>: the daily messages of the table, or of the host&#39;s address, ran out, until 00:00 UTC. <code>4005</code>: the host was gone for too long. <code>4404</code>: the session is no longer on the table. <code>1008</code>: too many messages, or a connection that never joined the match. <code>1009</code>: a message too big.</td>
+<td data-r="What to do">Find the setting behind the code in <a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>. For <code>4005</code> with a long <code>Connection<wbr>Timeout</code>, raise <code>NECTRYN_<wbr>RELAY_<wbr>HOSTLESS</code>.</td>
+</tr>
+<tr id="creating-a-session-answers-429-with-a-reason-about">
+<td data-r="What you see">Creating a session answers <code>429</code> with a reason about the day</td>
+<td data-r="Likely cause"><code>NECTRYN_<wbr>GAME_<wbr>DAILY_<wbr>SESSIONS</code> was reached for this game.</td>
+<td data-r="What to do">Wait for 00:00 UTC or raise the limit (<a href="the-session-table.html#1310-status-page-browser-access-and-daily-limits">Section 13.10</a>).</td>
+</tr>
+<tr id="the-ping-of-some-hosts-shows-as-unknown-in">
+<td data-r="What you see">The ping of some hosts shows as unknown in matchmaking</td>
+<td data-r="Likely cause">The table hides their address (<code>NECTRYN_<wbr>HIDE_<wbr>ADDRESS</code>), so the ping cannot be measured before joining.</td>
+<td data-r="What to do">Expected. Set <code>off</code> if you need the ping and accept that the address is public (<a href="the-session-table.html#1311-what-is-public">Section 13.11</a>).</td>
+</tr>
+<tr id="a-player-on-an-older-build-cannot-join-from">
+<td data-r="What you see">A player on an older build cannot join from the list</td>
+<td data-r="Likely cause"><code>NECTRYN_<wbr>HIDE_<wbr>ADDRESS</code> is <code>all</code>.</td>
+<td data-r="What to do">Update the game, or use <code>on</code> so older builds still see the address. With <code>on</code>, strangers can also read it with a browser or a script (<a href="the-session-table.html#1311-what-is-public">Section 13.11</a>).</td>
+</tr>
+<tr id="packaging-a-project-made-only-of-blueprints-stops-and">
+<td data-r="What you see">Packaging a project made only of Blueprints stops and asks for Visual Studio or a compiler</td>
+<td data-r="Likely cause">Unreal compiles the game&#39;s program whenever the project uses a plugin with code, also when the plugin came compiled from Fab.</td>
+<td data-r="What to do">Install Visual Studio with the C++ tools (the free Community edition is enough) and package again (<a href="installation.html#21-requirements">Section 2.1</a>).</td>
+</tr>
+<tr id="relay-stutters-in-the-editor">
+<td data-r="What you see">Relay stutters in the Editor</td>
+<td data-r="Likely cause">The WebSocket module started before the plugin.</td>
+<td data-r="What to do">Test in a packaged game, or add the line shown in <a href="connection.html#54-the-settings-that-matter-here">Section 5.4</a>.</td>
+</tr>
+<tr id="npx-wrangler-rollback-is-refused-after-an-update">
+<td data-r="What you see"><code>npx wrangler rollback</code> is refused after an update</td>
+<td data-r="Likely cause">The table now has the <code>AccessLog</code> Durable Object class (migration <code>v4</code>), and Cloudflare does not roll back across a class change.</td>
+<td data-r="What to do">Do not roll back: publish the older code again with <code>npx wrangler deploy</code>, keeping the <code>AccessLog</code> class, its binding and the <code>v4</code> migration (<a href="the-session-table.html#135-publishing-your-own-copy-step-by-step">Section 13.5</a>).</td>
+</tr>
+<tr id="the-limit-alert-never-arrives">
+<td data-r="What you see">The limit alert never arrives</td>
+<td data-r="Likely cause"><code>NECTRYN_<wbr>ALERT_<wbr>URL</code> is not set, is not <code>https://</code>, or the limit is one that does not alert (per-address and per-player limits). The alert also waits <code>NECTRYN_<wbr>ALERT_<wbr>EVERY</code> between two of the same kind.</td>
+<td data-r="What to do">Set the secret and deploy (<a href="the-session-table.html#134-secrets">13.4</a>), check the Worker log for a line about the address, and see the list of alerting limits in 13.13.</td>
+</tr>
+<tr id="the-backup-or-access-log-address-answers-404-or">
+<td data-r="What you see">The backup or access-log address answers <code>404</code> or <code>403</code></td>
+<td data-r="Likely cause"><code>NECTRYN_BACKUP</code> / <code>NECTRYN_<wbr>ACCESS_<wbr>LOG</code> is off, <code>NECTRYN_<wbr>ADMIN_<wbr>KEY</code> is shorter than 24 characters, or (403) the <code>X-Admin-Key</code> is wrong.</td>
+<td data-r="What to do">Check the setting and the secret, then deploy (<a href="the-session-table.html#1312-backup-and-export">13.12</a>, <a href="the-session-table.html#1314-access-log-address-date-time">13.14</a>).</td>
+</tr>
+</tbody></table></div>
+<h2 id="173-before-you-ask-for-help">17.3 Before you ask for help<a class="anc" href="#173-before-you-ask-for-help" aria-label="Link to this section">#</a></h2>
+<p>Write to <strong><a href="mailto:contact@jnsoftworks.com" rel="noopener">contact@jnsoftworks.com</a></strong>, or ask in our Discord: <strong><a href="https://discord.gg/2rfkdk3meh" rel="noopener">https://discord.gg/2rfkdk3meh</a></strong>. First collect these four things; they answer most questions:</p>
+<ol>
+<li>The first 40 lines of the game&#39;s log after start-up. They show the table address, <strong>Game Id</strong>, <strong>Game Version</strong> and <strong>Game Port</strong> the plugin really uses (it prints them when it starts).</li>
+<li>The result of <code>Nectryn.Table</code> and <code>Nectryn.<wbr>Identity</code> on the host and on the player.</li>
+<li>Whether the host is a listen server or a dedicated server, and which route the join took (<code>Nectryn.Route</code>, <a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>).</li>
+<li>If the table is yours: the log of the Worker (<code>npx wrangler tail</code> shows it live).</li>
+</ol>
+<blockquote>
+<p><strong>Short ids in a Shipping log</strong> (new in 1.7.0). In the lines of Nectryn, the ids of players, PCs and friends show only their first 6 letters, like <code>3f9a1c***</code>. That is enough to match two lines of the same player. The ids of sessions, matches, queue tickets, invites, messages, parties and party members stay whole: send them as they are. Only the log changed. The nodes, the events and the screens give the whole id, and other builds log it whole.</p>
+<p>Unreal writes some ids in lines of its own, and Nectryn does not change those. <strong>LogHttp</strong> can show the address of a request that failed or took too long, with the player id in it. <strong>LogNet</strong> shows the PC id of who joins in &quot;Login request&quot;: whole on a dedicated server, only the start and the end on a player who hosts. If you do not want them, put this in your game&#39;s <code>Config/<wbr>Default<wbr>Engine.<wbr>ini</code>. It also hides the other lines below those levels:</p>
+</blockquote>
+<div class="cod"><div class="cod-topo"><span data-fora>INI</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code><span class="t">[Core.Log]</span>
+<span class="k">LogHttp</span>=Error
+<span class="k">LogNet</span>=Warning</code></pre></div>
+<p>Never send a server key, a Steam key, a player password or a Google secret. They are not needed to find these problems.</p>
+<blockquote>
+<p><strong>Look at the log before you send it.</strong> Unreal writes the whole command line near the top, in the line that starts with <code>LogInit: Command Line:</code>. If you start your server with <code>-Nectryn<wbr>Server<wbr>Key=</code>, the key is in that line: delete it first. If you already sent it to someone, make a new key (<a href="dedicated-servers.html#104-the-server-key-verified-server">Section 10.4</a>).</p>
+</blockquote>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="the-starter-screens.html" rel="prev"><small>Previous</small>16. The Starter Screens</a><a class="prox" href="voice-chat.html" rel="next"><small>Next</small>18. Voice Chat</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#171-frequent-questions">17.1 Frequent questions</a></li><li class="n4"><a href="#a-game-calls-a-session-a-hub-is-that">A game calls a session a &quot;hub&quot;. Is that the same thing?</a></li><li class="n4"><a href="#does-my-game-need-its-own-session-table">Does my game need its own session table?</a></li><li class="n4"><a href="#do-i-need-steam-or-epic">Do I need Steam or Epic?</a></li><li class="n4"><a href="#do-i-need-a-player-account-use-player-data">Do I need a player account (Use Player Data)?</a></li><li class="n4"><a href="#does-a-dedicated-server-list-itself">Does a dedicated server list itself?</a></li><li class="n4"><a href="#what-happens-when-i-ask-for-a-bigger-party">What happens when I ask for a bigger party than the table allows?</a></li><li class="n4"><a href="#can-i-use-unreal-s-standard-session-nodes">Can I use Unreal&#x27;s standard session nodes?</a></li><li class="n4"><a href="#how-long-does-a-session-stay-in-the-list">How long does a session stay in the list after the host crashes?</a></li><li class="n4"><a href="#can-players-find-a-session-that-is-not-in">Can players find a session that is not in the list?</a></li><li class="n4"><a href="#can-i-try-it-with-two-copies-on-one">Can I try it with two copies on one PC?</a></li><li class="n4"><a href="#do-i-have-to-use-these-screens">Do I have to use these screens?</a></li><li class="n4"><a href="#how-do-i-change-the-colors-of-the-starter">How do I change the colors of the starter screens?</a></li><li class="n4"><a href="#i-liked-the-old-look-can-i-keep-it">I liked the old look. Can I keep it?</a></li><li class="n4"><a href="#where-is-the-full-list-of-console-commands-and">Where is the full list of console commands and error texts?</a></li><li class="n4"><a href="#can-i-use-nectryn-in-a-game-that-i">Can I use Nectryn in a game that I sell? Do I owe royalties?</a></li><li class="n4"><a href="#what-can-a-stranger-see-about-my-players">What can a stranger see about my players?</a></li><li class="n4"><a href="#the-host-leaves-does-another-player-take-over-host">The host leaves. Does another player take over (host migration)?</a></li><li class="n4"><a href="#can-players-sign-in-with-an-e-mail-and">Can players sign in with an e-mail and a password?</a></li><li class="n4"><a href="#how-many-players-fit-in-one-match">How many players fit in one match?</a></li><li class="n4"><a href="#is-there-a-spectator-mode">Is there a spectator mode?</a></li><li class="n4"><a href="#does-nectryn-have-voice-chat">Does Nectryn have voice chat?</a></li><li class="n4"><a href="#can-i-set-the-volume-of-each-player-s">Can I set the volume of each player&#x27;s voice, or make voices fade with distance?</a></li><li class="n4"><a href="#does-nectryn-have-written-chat">Does Nectryn have written chat?</a></li><li class="n4"><a href="#where-is-the-player-s-password-stored-and-does">Where is the player&#x27;s password stored, and does it work on Linux and Mac?</a></li><li class="n4"><a href="#why-does-a-relay-room-with-voice-hit-a">Why does a relay room with voice hit a limit?</a></li><li class="n4"><a href="#can-players-sign-in-with-google-on-a-phone">Can players sign in with Google on a phone?</a></li><li class="n4"><a href="#can-a-player-delete-the-account-without-the-game">Can a player delete the account without the game installed?</a></li><li class="n4"><a href="#can-i-show-a-sign-in-screen-first-and">Can I show a sign-in screen first and let the player choose to play as a guest?</a></li><li class="n4"><a href="#relayed-voice-stutters-when-the-window-is-minimized-on">Relayed voice stutters when the window is minimized on Windows 11. Why?</a></li><li class="n4"><a href="#my-own-web-service-wants-to-know-who-the">My own web service wants to know who the player is. Can I send it the player&#x27;s token?</a></li><li class="n4"><a href="#the-screen-is-black-when-a-player-joins-or">The screen is black when a player joins or the map changes. Is that Nectryn?</a></li><li class="n4"><a href="#how-do-i-update-the-plugin-and-what-happens">How do I update the plugin, and what happens to the game I already published?</a></li><li class="n4"><a href="#a-player-asks-how-to-send-me-their-save">A player asks how to send me their save data. What do I ask for?</a></li><li><a href="#172-it-does-not-work-what-now">17.2 It does not work, what now?</a></li><li><a href="#173-before-you-ask-for-help">17.3 Before you ask for help</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

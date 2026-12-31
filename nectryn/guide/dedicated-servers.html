@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedicated Servers · Nectryn guide</title>
+<meta name="description" content="Most Nectryn games run on listen servers: one player hosts the match on their own PC. Nectryn also supports dedicated servers: a game build that runs with…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/dedicated-servers.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Dedicated Servers · Nectryn guide"><meta property="og:description" content="Most Nectryn games run on listen servers: one player hosts the match on their own PC. Nectryn also supports dedicated servers: a game build that runs with…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/dedicated-servers.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html" aria-current="page">10. Dedicated Servers</a><ul><li><a href="#101-what-you-need">10.1 What you need</a></li><li><a href="#102-starting-the-server-and-listing-it">10.2 Starting the server and listing it</a></li><li><a href="#103-joining-a-dedicated-server">10.3 Joining a dedicated server</a></li><li><a href="#104-the-server-key-verified-server">10.4 The server key (verified server)</a></li><li><a href="#105-who-is-this-player-identifying-players">10.5 Who is this player? (identifying players)</a></li><li><a href="#106-encrypted-joins">10.6 Encrypted joins</a></li><li><a href="#107-a-linux-server-in-the-cloud-step-by-step">10.7 A Linux server in the cloud, step by step</a></li><li><a href="#108-troubleshooting">10.8 Troubleshooting</a></li><li><a href="#109-running-more-than-one-server">10.9 Running more than one server</a></li></ul></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="10-dedicated-servers">10. Dedicated Servers</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#101-what-you-need">10.1 What you need</a></li><li><a href="#102-starting-the-server-and-listing-it">10.2 Starting the server and listing it</a></li><li><a href="#103-joining-a-dedicated-server">10.3 Joining a dedicated server</a></li><li><a href="#104-the-server-key-verified-server">10.4 The server key (verified server)</a></li><li><a href="#105-who-is-this-player-identifying-players">10.5 Who is this player? (identifying players)</a></li><li><a href="#106-encrypted-joins">10.6 Encrypted joins</a></li><li><a href="#107-a-linux-server-in-the-cloud-step-by-step">10.7 A Linux server in the cloud, step by step</a></li><li><a href="#108-troubleshooting">10.8 Troubleshooting</a></li><li><a href="#109-running-more-than-one-server">10.9 Running more than one server</a></li></ul></details><!--g--><p>Most Nectryn games run on <strong>listen servers</strong>: one player hosts the match on their own PC. Nectryn also supports <strong>dedicated servers</strong>: a game build that runs with no player and no screen, on a machine you control (your own PC, a rented server, a cloud machine). It registers on the same table as a listen host, so players find it in the same server list, with the same session code, with a ping, and join it with the same nodes.</p>
+<p>A dedicated server brings three things a listen server cannot:</p>
+<ul>
+<li><strong>It can be trusted.</strong> With a server key (<a href="#104-the-server-key-verified-server">10.4</a>) the table marks the session as a <strong>verified dedicated server</strong>. Players see that mark (<code>Verified Dedicated Server</code> in the session result), and nobody can pose as your server.</li>
+<li><strong>It can say who a player is.</strong> A verified server can ask the table who each joining player really is (<a href="#105-who-is-this-player-identifying-players">10.5</a>), so it can read and write trusted player data such as a level or rating, without believing anything the client says.</li>
+<li><strong>The connection is encrypted</strong> (<a href="#106-encrypted-joins">10.6</a>), automatically.</li>
+</ul>
+<p>None of this is required. A dedicated server with no key still lists and works; it just is not verified, does not identify players and does not encrypt.</p>
+<h2 id="101-what-you-need">10.1 What you need<a class="anc" href="#101-what-you-need" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A <strong>server build</strong> of your game. The Unreal Engine from the Epic Games Launcher cannot build a dedicated server target; you need the engine built from source (<a href="installation.html#21-requirements">Section 2.1</a> says what was tested on Linux; a Windows server target is built the same way in Unreal), and a server target file in your project (shown below). If your server will run on Linux, you also need the Linux cross-compile toolchain for your engine version.</li>
+<li>The Nectryn plugin copied into the server project, with the same settings as the game (same <code>Game Id</code>, same <code>Game Version</code>).</li>
+<li>A machine with a <strong>fixed public address</strong> and the game port open for both <strong>UDP</strong> (the game) and <strong>TCP</strong> (the table uses a short TCP connection to check that your server is reachable from outside).</li>
+<li>The table (<a href="the-session-table.html#13-the-session-table">Section 13</a>) with your <code>Game Id</code> in <code>NECTRYN_GAMES</code>. For a verified server also a server key stored as a secret (<a href="#104-the-server-key-verified-server">10.4</a>).</li>
+<li>The server must have a <strong>map to open</strong>. Set <code>Server<wbr>Default<wbr>Map</code> in <code>Config/<wbr>Default<wbr>Engine.<wbr>ini</code> (for example your lobby map); without it a dedicated server opens an empty map and closes at once.</li>
+</ul>
+<p id="the-server-target-file"><strong>The server target file.</strong> It lives in the <code>Source</code> folder. A Blueprint-only project has no such folder: open <strong>Tools → New C++ Class</strong>, create any empty class once, and Unreal makes it. Then add <code>Source\My<wbr>Game<wbr>Server.<wbr>Target.<wbr>cs</code>, with <code>MyGame</code> replaced by the name of your project everywhere, also in the file name, and right-click the <code>.uproject</code> → <strong>Generate Visual Studio project files</strong>:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>using UnrealBuildTool;
+
+public class MyGameServerTarget : TargetRules
+{
+    public MyGameServerTarget(TargetInfo Target) : base(Target)
+    {
+        Type = TargetType.Server;
+        DefaultBuildSettings = BuildSettingsVersion.Latest;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
+        ExtraModuleNames.Add(&quot;MyGame&quot;);
+    }
+}</code></pre></div>
+<blockquote class="aviso">
+<p><strong>Warning: network version.</strong> Unreal refuses a join when the &quot;network compatibility number&quot; of client and server differ. A game built with the Launcher engine and a server built with a source engine do not share it: the source build announces 0. Start the server with <code>-networkversionoverride=&lt;number&gt;</code> using the number of the Launcher engine. You find it as <code>Compatible<wbr>Changelist</code> in that engine&#39;s <code>Engine/<wbr>Build/<wbr>Build.<wbr>version</code>. It differs between engine versions (<a href="connection.html#55-the-public-address-stun-ipv4-and-ipv6">5.5</a> and 5.8 have different numbers). If a join fails with &quot;The match you are trying to join is running an incompatible version of the game&quot;, this is the first thing to check.</p>
+</blockquote>
+<h2 id="102-starting-the-server-and-listing-it">10.2 Starting the server and listing it<a class="anc" href="#102-starting-the-server-and-listing-it" aria-label="Link to this section">#</a></h2>
+<p id="a-dedicated-server-does-not-list-itself"><strong>A dedicated server does not list itself.</strong> Starting the server build, even with a key and a table address, registers nothing. Something has to ask for a session, and there are two ways, both going through the same code in the plugin (<code>Create Game Session</code> and the console command <code>Nectryn.<wbr>Host<wbr>With</code> end in the same call):</p>
+<ol>
+<li><strong>In your game (the way to ship).</strong> Call <code>Create Game Session</code> (<a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a>) with the session name, player count and variables. On a dedicated server do it once, when the first map starts: in <code>Event BeginPlay</code> of its Game Mode, guarded with the engine node <code>Is Dedicated Server</code>. If the server changes map later, keep a Boolean in your Game Instance so that it is not called again. It does not change the map; the server stays on the map it already has.</li>
+<li><strong>From the command line, with no Blueprint.</strong> Pass <code>-Exec<wbr>Cmds=&quot;Nectryn.<wbr>Host<wbr>With --name=Arena --players=8 --travel=none Mode=<wbr>Coop&quot;</code> (<a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a> lists the options; the other words are session variables). It is a console command, so it needs a build where the console is available (a Development build). <strong>Always add <code>--travel=none</code></strong> unless you want the server to change map: without it <code>Nectryn.<wbr>Host<wbr>With</code> also server-travels to <code>/<wbr>Game/<wbr>Nectryn/<wbr>Maps/<wbr>Map_<wbr>Lobby</code>, the lobby of the starter screens (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>). A project without those screens does not have that map. For test builds, the console variable <code>nectryn.<wbr>Test.<wbr>Lobby<wbr>Map</code> names another one.</li>
+</ol>
+<p>Once listed, the plugin:</p>
+<ol>
+<li>announces the session to the table, with the machine&#39;s public address (or the <code>Advertised Address</code>, see below) and the game port;</li>
+<li>keeps it alive by itself with heartbeats;</li>
+<li>is never taken off the list for being idle (<code>Unlist Idle Session After Minutes</code> only applies to listen servers);</li>
+<li>counts only the connected players. A listen host counts as one player; a dedicated server does not.</li>
+</ol>
+<p id="command-line-switches"><strong>Command-line switches.</strong> One server build can start many differently configured servers, because these override the project settings:</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="nectrynmasterurl-address">
+<td data-r="Switch"><code>-Nectryn<wbr>Master<wbr>Url=&lt;address&gt;</code></td>
+<td data-r="What it does">The table to register on (the <code>Server Address</code> setting).</td>
+</tr>
+<tr id="nectrynaddress-host-or-ip">
+<td data-r="Switch"><code>-Nectryn<wbr>Address=&lt;host or ip&gt;</code></td>
+<td data-r="What it does">The address to announce (the <code>Advertised Address</code> setting). Use it when the server is not where the table can see it, for example behind a NAT or a load balancer. Leave it empty and the server announces its public IPv4 address, or, when it could not learn it, the one the table sees (<a href="connection.html#55-the-public-address-stun-ipv4-and-ipv6">5.5</a>).</td>
+</tr>
+<tr id="port-number">
+<td data-r="Switch"><code>-Port=&lt;number&gt;</code></td>
+<td data-r="What it does">Unreal&#39;s own switch: the port the server listens on. The table gets this port by itself.</td>
+</tr>
+<tr id="nectrynport-number">
+<td data-r="Switch"><code>-Nectryn<wbr>Port=&lt;number&gt;</code></td>
+<td data-r="What it does">The port announced to the table (the <code>Game Port</code> setting). Only needed when the port players must use is not the one the server listens on, for example behind a router or load balancer that forwards 7999 to 7777. It is announced as it is.</td>
+</tr>
+<tr id="nectrynservername-name">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Name=&quot;&lt;name&gt;&quot;</code></td>
+<td data-r="What it does">The name the server shows in the list (the <code>Server Name</code> setting).</td>
+</tr>
+<tr id="nectrynserverkeyfile-file">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Key<wbr>File=&lt;file&gt;</code></td>
+<td data-r="What it does">File whose first line is the server key (<a href="#104-the-server-key-verified-server">10.4</a>).</td>
+</tr>
+<tr id="nectrynserverkey-key">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Key=&lt;key&gt;</code></td>
+<td data-r="What it does">The key itself. Works, but see the warning in 10.4.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Settings that matter for servers</strong> (Project Settings → Plugins → Nectryn):</p>
+<p>The complete tables are in <a href="configuration.html#3-configuration">Section 3</a> (<a href="configuration.html#34-hosting">3.4</a> and <a href="configuration.html#38-player-data-and-account">3.8</a>). For a server these matter:</p>
+<ul>
+<li><code>Server Name</code>: the host name shown in the session list (a listen host shows the player&#39;s nickname instead).</li>
+<li><code>Advertised Address</code> and <code>Game Port</code>: what the server announces (the switches above override them).</li>
+<li><code>Use Player Data</code> and <code>Encrypt Dedicated Connections</code>: needed to identify players and for the encrypted join (<a href="#105-who-is-this-player-identifying-players">10.5</a>, <a href="#106-encrypted-joins">10.6</a>).</li>
+</ul>
+<figure><button type="button" data-g="img/10-project-settings-server-0b16.webp" aria-label="Enlarge the picture"><img src="img/10-project-settings-server-0b16.webp" alt="The server-related settings in Project Settings" width="760" height="580" loading="lazy" decoding="async"></button></figure>
+<p>A dedicated server also never asks the router to open a port (<code>Ask Router To Open Port</code> is ignored): you open the port on purpose. It has no friends and no account of its own on the table; the log says &quot;dedicated servers have no player on the table&quot;.</p>
+<figure><button type="button" data-g="img/10-server-list-verified-7c76-g.webp" aria-label="Enlarge the picture"><img src="img/10-server-list-verified-7c76.webp" alt="The session list showing a verified dedicated server with its ping" width="1100" height="205" loading="lazy" decoding="async"></button></figure>
+<h2 id="103-joining-a-dedicated-server">10.3 Joining a dedicated server<a class="anc" href="#103-joining-a-dedicated-server" aria-label="Link to this section">#</a></h2>
+<p>For the player nothing changes: <code>Find Game Sessions</code>, <code>Join Best Session</code>, the queue, a session code, or a friend invite all work. In a search result, <code>Verified Dedicated Server</code> tells your UI to show the mark. The session rows of the starter screens show &quot;Verified dedicated server&quot; above the host line for these.</p>
+<h2 id="104-the-server-key-verified-server">10.4 The server key (verified server)<a class="anc" href="#104-the-server-key-verified-server" aria-label="Link to this section">#</a></h2>
+<p>The server key is a secret string, <strong>one per game</strong>, known only to the table and to your servers. A server that sends the correct key when it registers is marked verified.</p>
+<p id="at-the-table"><strong>At the table.</strong> Store the key as a secret (never in <code>wrangler.toml</code>, never in the game, never in chat), by name only:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>npx wrangler secret put NECTRYN_SERVER_KEY</code></pre></div>
+<p>That is the general key. If one table serves several games, each game can have its own key in the secret <code>NECTRYN_<wbr>SERVER_<wbr>KEYS</code>, a JSON text with one pair per game, the name being the Game Id: <code>{&quot;&lt;Game Id&gt;&quot;: &quot;&lt;key of that game&gt;&quot;}</code>. A game with its own entry accepts only its own key; a game without one uses the general key. The whole value is replaced each time, so paste the full list again when you change one key. Keys need at least 16 characters, with letters without accents, digits and common symbols, no spaces. If the text has an error the table accepts <strong>no</strong> server key at all (every server registers unverified) and writes the reason once in its log. <a href="the-session-table.html#13-the-session-table">Section 13</a> shows how to store and update secrets.</p>
+<p id="on-the-server"><strong>On the server.</strong> Give the server the same key in one of three ways, in this order of preference:</p>
+<ol>
+<li>The environment variable <code>NECTRYN_<wbr>SERVER_<wbr>KEY</code>.</li>
+<li><code>-Nectryn<wbr>Server<wbr>Key<wbr>File=&lt;file&gt;</code>: the first line of the file is the key.</li>
+<li><code>-Nectryn<wbr>Server<wbr>Key=&lt;key&gt;</code>: works, but the engine writes the whole command line to its log (and to crash reports), so anyone who can read those files can read the key. The plugin warns about this in the log. Prefer 1 or 2.</li>
+</ol>
+<p>The list above is the order we recommend, not the order the plugin reads. If more than one is set, the command line wins, then the file, then the variable. If the file cannot be read or its first line is empty, the server has no key: it does not try the variable. When you change the key, remove the old option.</p>
+<p>On a Linux machine, keep the key in a file only the service account can read and pass it as an environment file to the service.</p>
+<p id="how-to-check"><strong>How to check.</strong> In the server&#39;s Unreal log, look for <code>verified dedicated server</code> at the end of the line <code>listed on the master server</code>; with encryption on it says <code>verified dedicated server, encrypted joins</code>. Three warnings tell you what is wrong:</p>
+<ul>
+<li>&quot;The table refused this dedicated server&#39;s key&quot;: the key does not match this game&#39;s entry in <code>NECTRYN_<wbr>SERVER_<wbr>KEYS</code>, or <code>NECTRYN_<wbr>SERVER_<wbr>KEY</code> if the game has no entry of its own. The server then registers again without verification.</li>
+<li>&quot;This dedicated server sent its key, but the table did not mark the session as verified&quot;: the table has no key at all, or it is an older one.</li>
+<li>&quot;The server key is only sent to a table over https or on this computer&quot;: <strong>Server Address</strong> starts with <code>http://</code> and the table is on another computer. The key was not sent, and the server is listed unverified. Use an <code>https://</code> address.</li>
+</ul>
+<p>Changing the general key makes every server that still has the old one unverified, so change the servers at the same time.</p>
+<h2 id="105-who-is-this-player-identifying-players">10.5 Who is this player? (identifying players)<a class="anc" href="#105-who-is-this-player-identifying-players" aria-label="Link to this section">#</a></h2>
+<p>A server that wants to store a level, or check a ban list, needs to know <em>which</em> player connected, and the client&#39;s word is not enough. When <code>Use Player Data</code> is on and the server has its key, the plugin does it for you:</p>
+<ol>
+<li>When a player joins a verified server, the player&#39;s game first asks the table for a <strong>proof</strong>: a single-use ticket valid for 5 minutes, tied to that session.</li>
+<li>The proof travels with the join. The server hands it to the table together with its key and gets the player&#39;s identity back (player id, nickname, fields). Nobody else can use the proof.</li>
+<li>The server remembers who it identified for as long as it hosts the session, so a map change does not cost another proof.</li>
+</ol>
+<p>On a server with the key this is <strong>automatic</strong>: every player that joins is identified and <code>On Player Identified</code> (<code>Player Controller</code>, <code>Was Successful</code>, <code>Player Id</code>, <code>Fields</code>) fires. You can also call <code>Player Data - Identify Player (Server)</code> yourself. To change a player&#39;s fields, use <code>Player Data - Set Player Fields (Server)</code> (<code>Player Id</code>, <code>Fields</code>); the fields that the table gives to the <code>server</code> owner can only be written this way. <code>On Player Fields Saved As Server</code> tells you the result and which fields were rejected. <code>Party - Get Player Party Tag (Server)</code> (<a href="party.html#8-party">Section 8</a>) and the account nodes of <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a> work the same way.</p>
+<p>If a player&#39;s nickname on the table differs from the name the player&#39;s game sent, the server renames the player to the account nickname when the account setup is complete (the log says &quot;renamed from ...&quot;).</p>
+<p>A listen server never identifies: its host is a player and does not hold the key, on purpose.</p>
+<p>The server limits how many proofs it checks with the table each minute and checks proofs from an address that has just sent several one at a time, so a flood of false proofs cannot delay real players. If a player cannot get a proof (for example the table refused the player for asking too often), the player joins unidentified and unencrypted, and the log says so.</p>
+<h2 id="106-encrypted-joins">10.6 Encrypted joins<a class="anc" href="#106-encrypted-joins" aria-label="Link to this section">#</a></h2>
+<p>When <code>Use Player Data</code> and <code>Encrypt Dedicated Connections</code> are both on, and Nectryn is the default online service, the connection to a <strong>verified</strong> dedicated server is encrypted with AES-GCM (the engine&#39;s <code>AESGCMHandler<wbr>Component</code>, which the plugin depends on). Packets without encryption are discarded.</p>
+<p>How the key reaches both sides: when the player asks the table for the proof, the table also draws a random 32-byte key and gives it to the player; when the server redeems the proof, it receives the same key. The key never travels over the game connection. Only a token (<code>?Encryption<wbr>Token=...</code>) is sent on the first packet. The relay and the hole punch (<a href="connection.html#5-connection">Section 5</a>) carry the encrypted connection without any change.</p>
+<p>Things to know:</p>
+<ul>
+<li>The setting must be the same in the game and in the server. <strong>A build with encryption and a build without cannot connect.</strong> After you change <code>Use Player Data</code>, <code>Encrypt Dedicated Connections</code> or the default online service, increase the <strong>Project Version</strong> of the project (or the <code>Game Version</code>) so old builds do not meet the new ones.</li>
+<li>The table that comes with Nectryn hands out the keys. On an older table the server logs &quot;This table does not hand out encryption keys&quot; and joins stay unencrypted.</li>
+<li>The key is only requested from a table reached over https (or on the same computer). With an <code>http://</code> address on another machine the plugin logs a warning and joins are not encrypted.</li>
+<li>Listen servers never encrypt.</li>
+<li><code>Player Data - Is Connection Encrypted</code> (<code>Player Controller</code>) tells you, on the client or on the server, whether that connection is encrypted. <code>Connection - Get Route</code> (<a href="connection.html#5-connection">Section 5</a>) says how it travels (Direct, Hole Punch, Relay).</li>
+</ul>
+<h2 id="107-a-linux-server-in-the-cloud-step-by-step">10.7 A Linux server in the cloud, step by step<a class="anc" href="#107-a-linux-server-in-the-cloud-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>This is the route we took for our own test server, with an earlier version of the plugin (<a href="installation.html#21-requirements">Section 2.1</a>). Adjust names and paths to your project.</p>
+<ol>
+<li><strong>Build the engine from source</strong> and install the Linux toolchain that matches your engine version. Keep a copy of your project used only for the server, with the server target, and copy the <code>Plugins/<wbr>Nectryn</code> folder (the <code>Source</code>, <code>Config</code>, <code>Content</code>, <code>Resources</code> folders and the <code>.uplugin</code>) and your <code>Content</code> into it before each build.</li>
+<li><strong>Package the server.</strong> From a command prompt, run Unreal&#39;s <code>RunUAT BuildCookRun</code> with <code>-project=&quot;C:\My<wbr>Game\My<wbr>Game.<wbr>uproject&quot; -server -serverplatform=<wbr>Linux -noclient -build -cook -stage -pak -archive -archivedirectory=&lt;folder&gt; -serverconfig=<wbr>Development</code>, and with the <code>LINUX_<wbr>MULTIARCH_<wbr>ROOT</code> variable pointing at the toolchain (set for that command only). It takes about ten minutes the first time.</li>
+<li><strong>Make one archive</strong> without the debug files (<code>*.debug</code>, <code>*.sym</code>); this shrinks it a lot (from about 3 GB to under 0.5 GB for our test project):</li>
+</ol>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>tar --exclude=&#x27;*.debug&#x27; --exclude=&#x27;*.sym&#x27; -czf MyServerLinux.tar.gz -C &lt;archive folder&gt; LinuxServer</code></pre></div>
+<ol start="4">
+<li><strong>Create the machine.</strong> Our test server ran on a small Ubuntu 24.04 cloud VM with 2 shared cores and 4 GB of memory, a <strong>reserved (static) public IP</strong>, and a firewall rule that opens the game port (7777) for UDP and TCP to that machine only. Give the machine a service account (for example <code>nectryn</code>) that does not have administrator rights.</li>
+<li><strong>Copy and install.</strong> Copy the archive to the machine, unpack it under a folder that the service account can read but not write (only <code>Saved</code> and <code>Intermediate</code> need to be writable). Run it as a <strong>systemd service</strong> that restarts if it crashes; the file and the commands are below these steps. The service:<ul>
+<li>starts the server with <code>-log -port=7777 -Nectryn<wbr>Address=&lt;the static ip&gt; &quot;-Nectryn<wbr>Server<wbr>Name=&lt;name&gt;&quot;</code>, the session created by <code>-ExecCmds</code> or by your game mode (<a href="#102-starting-the-server-and-listing-it">10.2</a>), and <code>-networkversionoverride=&lt;number&gt;</code> if needed (<a href="#101-what-you-need">10.1</a>);</li>
+<li>reads the server key from a root-only environment file (the <code>Environment<wbr>File=</code> line), so the key is not on the command line;</li>
+<li>uses the systemd protections <code>No<wbr>New<wbr>Privileges=<wbr>yes</code>, <code>Protect<wbr>System=<wbr>strict</code>, <code>Protect<wbr>Home=<wbr>yes</code>, <code>PrivateTmp=yes</code>, <code>Private<wbr>Devices=<wbr>yes</code> and a short <code>Read<wbr>Write<wbr>Paths=</code> list;</li>
+<li>uses <code>Restart=always</code> and a larger <code>LimitNOFILE</code>.
+Make the program files belong to root, so that a hacked server cannot change them.</li>
+</ul>
+</li>
+<li><strong>Store the key</strong> on the machine (readable by root and by the service only) and at the table with <code>npx wrangler secret put NECTRYN_<wbr>SERVER_<wbr>KEY</code>, then restart the service. Check the log for <code>verified dedicated server</code>.</li>
+<li><strong>Update</strong> by copying a new archive and running the commands below again. Keep the previous archive so you can go back. Check the archive is whole (<code>gzip -t</code>) before stopping the old server.</li>
+</ol>
+<p id="the-service-file"><strong>The service file.</strong> Save it as <code>myserver.<wbr>service</code> next to the archive. Replace <code>MyGame</code>, the address and the name:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>[Unit]
+Description=MyGame dedicated server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nectryn
+Group=nectryn
+WorkingDirectory=/opt/mygame/LinuxServer
+EnvironmentFile=-/etc/mygame/server.env
+ExecStart=/opt/mygame/LinuxServer/MyGameServer.sh -log -port=7777 -NectrynAddress=203.0.113.10 &quot;-NectrynServerName=My Server&quot;
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/opt/mygame/LinuxServer/MyGame/Saved /opt/mygame/LinuxServer/MyGame/Intermediate /opt/mygame/LinuxServer/Engine/Saved /var/lib/nectryn
+
+[Install]
+WantedBy=multi-user.target</code></pre></div>
+<p><strong>The commands</strong>, on the machine, in the folder that holds the archive and the service file. The first line is only for the first time:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>sudo useradd --system --create-home --home-dir /var/lib/nectryn --shell /usr/sbin/nologin nectryn
+
+gzip -t MyServerLinux.tar.gz &amp;&amp; sudo systemctl stop myserver
+sudo mkdir -p /opt/mygame /etc/mygame
+sudo tar -xzf MyServerLinux.tar.gz -C /opt/mygame --no-same-owner
+cd /opt/mygame/LinuxServer
+sudo chmod +x MyGameServer.sh MyGame/Binaries/Linux/MyGameServer
+sudo mkdir -p MyGame/Saved MyGame/Intermediate Engine/Saved
+sudo chown -R nectryn:nectryn MyGame/Saved MyGame/Intermediate Engine/Saved
+cd -
+sudo cp myserver.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now myserver
+systemctl status myserver</code></pre></div>
+<p>The first time, <code>stop</code> answers that <code>myserver</code> is not loaded; that is expected. The key of step 6 goes in <code>/<wbr>etc/<wbr>mygame/<wbr>server.<wbr>env</code>, as one line <code>NECTRYN_<wbr>SERVER_<wbr>KEY=&lt;the key&gt;</code>; then <code>sudo chmod 600 /<wbr>etc/<wbr>mygame/<wbr>server.<wbr>env</code> and <code>sudo systemctl restart myserver</code>.</p>
+<p>To see the server&#39;s own events use the Unreal log in the folder <code>&lt;game&gt;/<wbr>Saved/<wbr>Logs/</code>, not only the system log, because the system log can lose lines.</p>
+<blockquote>
+<p><strong>Note: cost.</strong> A small cloud VM like this one costs roughly US$30 a month while running; a stopped machine only costs the disk and the reserved address. Stop it when you are not using it, and delete the project when you are done with it.</p>
+</blockquote>
+<figure><button type="button" data-g="img/10-server-log-verified-e481-g.webp" aria-label="Enlarge the picture"><img src="img/10-server-log-verified-e481.webp" alt="The server&#39;s log showing &quot;verified dedicated server, encrypted joins&quot;" width="1100" height="413" loading="lazy" decoding="async"></button></figure>
+<h2 id="108-troubleshooting">10.8 Troubleshooting<a class="anc" href="#108-troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody><tr id="the-server-is-not-in-the-list">
+<td data-r="What you see">The server is not in the list</td>
+<td data-r="Likely cause">Nothing called <code>Create Game Session</code> or <code>Nectryn.<wbr>Host<wbr>With</code> (<a href="#102-starting-the-server-and-listing-it">10.2</a>: a server never lists itself); the table address is wrong (<code>-Nectryn<wbr>Master<wbr>Url</code>); the server could not reach the table; or the <code>Game Id</code> / <code>Game Version</code> of the server differ from the players&#39; (they then do not see it, <a href="configuration.html#33-game-identity">Section 3.3</a>). Read the server log.</td>
+</tr>
+<tr id="it-is-in-the-list-but-the-ping-is">
+<td data-r="What you see">It is in the list but the ping is -1 and &quot;reachable&quot; says no</td>
+<td data-r="Likely cause">The game port is closed to TCP or UDP in the firewall, or the announced address or port is wrong. Right after a restart the TCP listener sometimes needs a few seconds; the plugin retries by itself.</td>
+</tr>
+<tr id="incompatible-version-of-the-game">
+<td data-r="What you see">&quot;incompatible version of the game&quot;</td>
+<td data-r="Likely cause">The network compatibility number differs: see <a href="#101-what-you-need">10.1</a> and <code>-networkversionoverride</code>.</td>
+</tr>
+<tr id="the-server-opens-and-closes-at-once">
+<td data-r="What you see">The server opens and closes at once</td>
+<td data-r="Likely cause">No <code>Server<wbr>Default<wbr>Map</code>: set it in <code>Config/<wbr>Default<wbr>Engine.<wbr>ini</code> and package the server again (<a href="#101-what-you-need">10.1</a>).</td>
+</tr>
+<tr id="listed-but-not-verified">
+<td data-r="What you see">Listed, but not verified</td>
+<td data-r="Likely cause">The key is missing, wrong, or the table has no key (see the two warnings in <a href="#104-the-server-key-verified-server">10.4</a>).</td>
+</tr>
+<tr id="a-player-joins-but-is-not-identified-or-the">
+<td data-r="What you see">A player joins but is not identified, or the join is not encrypted</td>
+<td data-r="Likely cause"><code>Use Player Data</code> or <code>Encrypt Dedicated Connections</code> is off in the game or the server, the table is not the Cloudflare one, the table address is not https, or the table refused the proof (too many requests). The log of the player says &quot;joining without one&quot;.</td>
+</tr>
+<tr id="old-and-new-builds-do-not-connect">
+<td data-r="What you see">Old and new builds do not connect</td>
+<td data-r="Likely cause">The encryption setting differs. Increase the project version and rebuild both.</td>
+</tr>
+</tbody></table></div>
+<h2 id="109-running-more-than-one-server">10.9 Running more than one server<a class="anc" href="#109-running-more-than-one-server" aria-label="Link to this section">#</a></h2>
+<p>Each server needs its own port and its own session name. Use <code>-port=</code> and <code>-Nectryn<wbr>Server<wbr>Name=</code> per instance, for example <code>-port=7777</code> and <code>-port=7778</code>; the table gets each port by itself. Open both ports in the firewall. The servers share one build, one key and one table. A table keeps a limited number of sessions per network address (<code>NECTRYN_<wbr>MAX_<wbr>PER_<wbr>IP</code>, <a href="the-session-table.html#13-the-session-table">Section 13</a>), so raise it if you host many servers from one address.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="friends.html" rel="prev"><small>Previous</small>9. Friends</a><a class="prox" href="blueprint-reference.html" rel="next"><small>Next</small>11. Blueprint Reference</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#101-what-you-need">10.1 What you need</a></li><li><a href="#102-starting-the-server-and-listing-it">10.2 Starting the server and listing it</a></li><li><a href="#103-joining-a-dedicated-server">10.3 Joining a dedicated server</a></li><li><a href="#104-the-server-key-verified-server">10.4 The server key (verified server)</a></li><li><a href="#105-who-is-this-player-identifying-players">10.5 Who is this player? (identifying players)</a></li><li><a href="#106-encrypted-joins">10.6 Encrypted joins</a></li><li><a href="#107-a-linux-server-in-the-cloud-step-by-step">10.7 A Linux server in the cloud, step by step</a></li><li><a href="#108-troubleshooting">10.8 Troubleshooting</a></li><li><a href="#109-running-more-than-one-server">10.9 Running more than one server</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

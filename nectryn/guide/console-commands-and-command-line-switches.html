@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Commands and Command-Line Switches · Nectryn guide</title>
+<meta name="description" content="Nectryn registers a large set of console commands. Almost every one is a one-line twin of a Blueprint node: it exists so that you can try the plugin…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/console-commands-and-command-line-switches.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Console Commands and Command-Line Switches · Nectryn guide"><meta property="og:description" content="Nectryn registers a large set of console commands. Almost every one is a one-line twin of a Blueprint node: it exists so that you can try the plugin…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/console-commands-and-command-line-switches.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html">5. Connection</a></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html" aria-current="page">12. Console Commands and Command-Line Switches</a><ul><li><a href="#121-how-to-use-the-console">12.1 How to use the console</a></li><li><a href="#122-hosting-browsing-and-joining">12.2 Hosting, browsing and joining</a></li><li><a href="#123-matchmaking">12.3 Matchmaking</a></li><li><a href="#124-players-and-accounts">12.4 Players and accounts</a></li><li><a href="#125-party-friends-invites-and-chat">12.5 Party, friends, invites and chat</a></li><li><a href="#126-testing-only-commands">12.6 Testing-only commands</a></li><li><a href="#127-command-line-switches">12.7 Command-line switches</a></li><li><a href="#128-environment-variables-and-nectryntest-variables">12.8 Environment variables and Nectryn.Test.* variables</a></li><li><a href="#129-the-fake-platform">12.9 The fake platform</a></li></ul></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="12-console-commands-and-command-line-switches">12. Console Commands and Command-Line Switches</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#121-how-to-use-the-console">12.1 How to use the console</a></li><li><a href="#122-hosting-browsing-and-joining">12.2 Hosting, browsing and joining</a></li><li><a href="#123-matchmaking">12.3 Matchmaking</a></li><li><a href="#124-players-and-accounts">12.4 Players and accounts</a></li><li><a href="#125-party-friends-invites-and-chat">12.5 Party, friends, invites and chat</a></li><li><a href="#126-testing-only-commands">12.6 Testing-only commands</a></li><li><a href="#127-command-line-switches">12.7 Command-line switches</a></li><li><a href="#128-environment-variables-and-nectryntest-variables">12.8 Environment variables and Nectryn.Test.* variables</a></li><li><a href="#129-the-fake-platform">12.9 The fake platform</a></li></ul></details><!--g--><p>Nectryn registers a large set of console commands. Almost every one is a one-line twin of a Blueprint node: it exists so that you can try the plugin, script an automated test, or reproduce a problem without building a menu first. The Blueprint node it calls is named in each row, so this section doubles as a quick map from &quot;what I typed&quot; to &quot;what the node does&quot; (nodes are described in <a href="blueprint-reference.html#11-blueprint-reference">Section 11</a>).</p>
+<h2 id="121-how-to-use-the-console">12.1 How to use the console<a class="anc" href="#121-how-to-use-the-console" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>In the editor:</strong> press Play (a Play In Editor window), click the game window, press <code>~</code> and type the command. Typing <code>Nectryn.</code> shows the auto-complete list.</li>
+<li><strong>In a packaged game:</strong> the console must be available to you (a Development build, or a Shipping build in which your game opens the console). Press <code>~</code> and type.</li>
+<li><strong>From the command line at start-up:</strong> <code>-Exec<wbr>Cmds=&quot;Nectryn.<wbr>Host&quot;</code> runs a command once the game is up.</li>
+<li><strong>On a key:</strong> bind a command with a <code>Debug<wbr>Exec<wbr>Bindings</code> line in your project&#39;s <code>Config\Default<wbr>Input.<wbr>ini</code>, for example F6 = <code>Nectryn.Host</code>. <a href="the-starter-screens.html#164-test-shortcuts-you-can-add">Section 16.4</a> has lines ready to copy. These bindings only work in non-Shipping builds.</li>
+<li><strong>Which player acts:</strong> a command acts for the player of the window where it was typed (important with two or more Play In Editor windows). It needs a running game; typed in the editor outside Play it logs &quot;needs a running game&quot;.</li>
+<li><strong>Arguments:</strong> words separated by spaces. Names with spaces or text with <code>=</code> follow each command&#39;s own rule, given in the table.</li>
+<li><strong>Where the messages go:</strong> everything the plugin writes uses the log category <code>LogNectryn</code>, so you can filter the Output Log (and the files in <code>Saved/Logs</code>) by that name. To see the plugin&#39;s detailed messages as well, type <code>Log LogNectryn Verbose</code> in the console, or start the game with <code>-Log<wbr>Cmds=&quot;Log<wbr>Nectryn Verbose&quot;</code>.</li>
+</ul>
+<figure><button type="button" data-g="img/12-console-autocomplete-e1bc.webp" aria-label="Enlarge the picture"><img src="img/12-console-autocomplete-e1bc.webp" alt="Nectryn. typed in the Editor&#39;s Cmd box: the same auto-complete list appears in the game console" width="810" height="578" loading="lazy" decoding="async"></button></figure>
+<blockquote class="aviso">
+<p><strong>Warning: developer shortcuts, not player features.</strong> These commands print to the Output Log and are meant for developers and test scripts. Commands marked <strong>(test)</strong> below and every <code>Nectryn.Test.*</code> command and variable (<a href="#126-testing-only-commands">12.6</a> and <a href="#128-environment-variables-and-nectryntest-variables">12.8</a>) are for testing only and must never be presented to players; the <code>Nectryn.Test.*</code> ones and the fake platform are compiled out of Shipping builds. Your own menus should call the Blueprint nodes.</p>
+</blockquote>
+<h2 id="122-hosting-browsing-and-joining">12.2 Hosting, browsing and joining<a class="anc" href="#122-hosting-browsing-and-joining" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Node</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-host">
+<td data-r="Command"><code>Nectryn.Host</code></td>
+<td data-r="What it does">Quick-hosts a test session with 4 slots.</td>
+<td data-r="Node">Create Game Session</td>
+</tr>
+<tr id="nectryn-hostwith-options">
+<td data-r="Command"><code>Nectryn.<wbr>Host<wbr>With &lt;options&gt;</code></td>
+<td data-r="What it does">Hosts a test session advertising <code>Key=Value</code> variables. Options: <code>--players=N</code>, <code>--name=X</code>, <code>--session=Name</code> (the name Unreal uses, for example <code>Arena</code>), <code>--listed=0|1</code>, <code>--access=<wbr>public|friends|private</code>, <code>--password=X</code>, <code>--joincode=0</code> (<code>Allow Join By Code</code> off), <code>--travel=none</code> (stay on this map).</td>
+<td data-r="Node">Create Game Session</td>
+</tr>
+<tr id="nectryn-refresh">
+<td data-r="Command"><code>Nectryn.<wbr>Refresh</code></td>
+<td data-r="What it does">Refreshes the session list.</td>
+<td data-r="Node">Find Game Sessions</td>
+</tr>
+<tr id="nectryn-joinfirst">
+<td data-r="Command"><code>Nectryn.<wbr>Join<wbr>First</code></td>
+<td data-r="What it does">Joins the first session of the last list.</td>
+<td data-r="Node">Join Game Session</td>
+</tr>
+<tr id="nectryn-join-index-password-x">
+<td data-r="Command"><code>Nectryn.Join [index] [--password=X]</code></td>
+<td data-r="What it does">Joins session number <code>index</code> (0 by default) of the last list.</td>
+<td data-r="Node">Join Game Session</td>
+</tr>
+<tr id="nectryn-joincode-code-password-x">
+<td data-r="Command"><code>Nectryn.<wbr>Join<wbr>Code &lt;CODE&gt; [--password=X]</code></td>
+<td data-r="What it does">Joins by session code; dashes and letter case do not matter. <code>--mine</code> tries the code of the session this game hosts.</td>
+<td data-r="Node">Session - Join By Code</td>
+</tr>
+<tr id="nectryn-releaseseat-next">
+<td data-r="Command"><code>Nectryn.<wbr>Release<wbr>Seat [next]</code></td>
+<td data-r="What it does">Gives up a join that has not reached the host yet. With <code>next</code>, it waits for the next join by code, friend or invite that answers <code>Joined</code>, and gives it up inside that event.</td>
+<td data-r="Node">Session - Release Seat</td>
+</tr>
+<tr id="nectryn-code">
+<td data-r="Command"><code>Nectryn.Code</code></td>
+<td data-r="What it does">Logs the code of the hosted session, its player limit, whether it is listed and whether joining by code is off.</td>
+<td data-r="Node">Session - Get Code</td>
+</tr>
+<tr id="nectryn-newcode">
+<td data-r="Command"><code>Nectryn.<wbr>New<wbr>Code</code></td>
+<td data-r="What it does">Gives the hosted session a new code; the old one stops working.</td>
+<td data-r="Node">Session - New Code</td>
+</tr>
+<tr id="nectryn-access-public-friends-private">
+<td data-r="Command"><code>Nectryn.Access [public|friends|private]</code></td>
+<td data-r="What it does">Without a word, logs the access of the hosted session; with one, sets it.</td>
+<td data-r="Node">Session - Get Access / Set Access</td>
+</tr>
+<tr id="nectryn-setpassword-password">
+<td data-r="Command"><code>Nectryn.<wbr>Set<wbr>Password [password]</code></td>
+<td data-r="What it does">Sets the hosted session&#39;s password; without a word clears it. The password is never logged.</td>
+<td data-r="Node">Session - Set Password</td>
+</tr>
+<tr id="nectryn-allowjoincode-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Allow<wbr>Join<wbr>Code [1|0]</code></td>
+<td data-r="What it does">Whether the hosted session takes players by code (1 by default).</td>
+<td data-r="Node">Session - Set Allow Join By Code</td>
+</tr>
+<tr id="nectryn-setlisted-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Set<wbr>Listed [1|0]</code></td>
+<td data-r="What it does">Puts the hosted session on the list or takes it off (1 by default).</td>
+<td data-r="Node">Session - Set Listed</td>
+</tr>
+<tr id="nectryn-setmaxplayers-n">
+<td data-r="Command"><code>Nectryn.<wbr>Set<wbr>Max<wbr>Players &lt;n&gt;</code></td>
+<td data-r="What it does">Changes the player limit of the hosted session.</td>
+<td data-r="Node">Session - Set Max Players</td>
+</tr>
+<tr id="nectryn-relist">
+<td data-r="Command"><code>Nectryn.Relist</code></td>
+<td data-r="What it does">Puts a session that left the list for being idle back on it.</td>
+<td data-r="Node">Relist Session</td>
+</tr>
+<tr id="nectryn-kick-player-or-reason">
+<td data-r="Command"><code>Nectryn.Kick &lt;player or *&gt; [reason...]</code></td>
+<td data-r="What it does">Sends a remote player away; <code>*</code> means the first one.</td>
+<td data-r="Node">Kick Player</td>
+</tr>
+<tr id="nectryn-ban-player-or-reason">
+<td data-r="Command"><code>Nectryn.Ban &lt;player or *&gt; [reason...]</code></td>
+<td data-r="What it does">Bans a remote player from the hosted session.</td>
+<td data-r="Node">Ban Player</td>
+</tr>
+<tr id="nectryn-destroy">
+<td data-r="Command"><code>Nectryn.<wbr>Destroy</code></td>
+<td data-r="What it does">Destroys the session this game hosts and stays on the map.</td>
+<td data-r="Node">Destroy Game Session</td>
+</tr>
+<tr id="nectryn-closeforeveryone">
+<td data-r="Command"><code>Nectryn.<wbr>Close<wbr>For<wbr>Everyone</code></td>
+<td data-r="What it does">Tells every guest that the host ended the match, then destroys the sessions this game hosts.</td>
+<td data-r="Node">Session - Close For Everyone</td>
+</tr>
+<tr id="nectryn-openlevel">
+<td data-r="Command"><code>Nectryn.<wbr>Open<wbr>Level</code></td>
+<td data-r="What it does">Opens the running level to players without loading it again.</td>
+<td data-r="Node">Session - Open This Level To Players</td>
+</tr>
+<tr id="nectryn-lastreasons-clear">
+<td data-r="Command"><code>Nectryn.<wbr>Last<wbr>Reasons [clear]</code></td>
+<td data-r="What it does">Logs why the last join was refused, why the last match ended and why the last search failed. <code>clear</code> empties the first two.</td>
+<td data-r="Node">Session - Get Last Join Refusal, Session - Get Last End Reason, Session - Did Last Find Fail</td>
+</tr>
+<tr id="nectryn-mysessionid">
+<td data-r="Command"><code>Nectryn.<wbr>My<wbr>Session<wbr>Id</code></td>
+<td data-r="What it does">Logs the id of the match this game hosts or is a guest in.</td>
+<td data-r="Node">Session - Get My Session Id</td>
+</tr>
+<tr id="nectryn-leavematch-map">
+<td data-r="Command"><code>Nectryn.<wbr>Leave<wbr>Match [map]</code></td>
+<td data-r="What it does">Does what the Leave button of the starter screens does: destroys every session this game hosts, then opens the menu map (the game&#39;s default map when none is given).</td>
+<td data-r="Node">Destroy Game Session</td>
+</tr>
+<tr id="nectryn-table-check">
+<td data-r="Command"><code>Nectryn.Table [check]</code></td>
+<td data-r="What it does">Logs whether the table answers; <code>check</code> asks it now.</td>
+<td data-r="Node">Table - Get Status / Check Status</td>
+</tr>
+<tr id="nectryn-route">
+<td data-r="Command"><code>Nectryn.Route</code></td>
+<td data-r="What it does">Client: how this game reaches the host. Host: one line per remote player. Answers are <code>None</code>, <code>Direct</code>, <code>Hole Punch</code>, <code>Relay</code> or <code>Other Net Driver</code>.</td>
+<td data-r="Node">(route)</td>
+</tr>
+<tr id="nectryn-rejoin">
+<td data-r="Command"><code>Nectryn.Rejoin</code></td>
+<td data-r="What it does">Rejoins the session of the rejoin pass this game holds.</td>
+<td data-r="Node">Rejoin - Last Session</td>
+</tr>
+<tr id="nectryn-cancelrejoin">
+<td data-r="Command"><code>Nectryn.<wbr>Cancel<wbr>Rejoin</code></td>
+<td data-r="What it does">Stops a rejoin in progress and throws the pass away.</td>
+<td data-r="Node">Rejoin - Cancel</td>
+</tr>
+<tr id="nectryn-quit">
+<td data-r="Command"><code>Nectryn.Quit</code></td>
+<td data-r="What it does">Quits the game.</td>
+<td data-r="Node"></td>
+</tr>
+<tr id="nectryn-after-seconds-command">
+<td data-r="Command"><code>Nectryn.After &lt;seconds&gt; &lt;command&gt;</code></td>
+<td data-r="What it does">Runs another console command later, in the same game. Handy in test scripts.</td>
+<td data-r="Node"></td>
+</tr>
+</tbody></table></div>
+<p><code>Nectryn.Route</code> is the best first stop when a player says &quot;I cannot connect&quot;: it tells you which of the routes in <a href="connection.html#5-connection">Section 5</a> was used.</p>
+<h2 id="123-matchmaking">12.3 Matchmaking<a class="anc" href="#123-matchmaking" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-match-criteria-flags">
+<td data-r="Command"><code>Nectryn.Match &lt;criteria&gt; [flags]</code></td>
+<td data-r="What it does">Join Best Session. Criteria are <code>Key=Value</code>, <code>Key~Value/<wbr>Margin</code>, <code>Key&gt;=Value</code>, <code>Key&lt;=Value</code>, each with an optional <code>*Priority</code> and a trailing <code>!</code> to make it required. Flags: <code>--min=Score</code>, <code>--attempts=N</code>, <code>--players=N</code>, <code>--nohost</code>, <code>--list</code> (only list, do not join).</td>
+</tr>
+<tr id="nectryn-queue-key-value-criteria-flags">
+<td data-r="Command"><code>Nectryn.Queue [+Key=Value] &lt;criteria&gt; [flags]</code></td>
+<td data-r="What it does">Join Queue. <code>+Key=Value</code> sets your own attributes. Flags: <code>--players=N</code>, <code>--min-players=<wbr>N</code>, <code>--queue=Name</code>, <code>--widen=<wbr>Seconds</code>, <code>--shrink=<wbr>Seconds</code>, <code>--min=Score</code>, <code>--nohost</code>, <code>--party-alone=<wbr>yes|no|auto</code>. In a party, the leader queues the whole party.</td>
+</tr>
+<tr id="nectryn-leavequeue">
+<td data-r="Command"><code>Nectryn.<wbr>Leave<wbr>Queue</code></td>
+<td data-r="What it does">Leaves the queue.</td>
+</tr>
+<tr id="nectryn-cancelmatch">
+<td data-r="Command"><code>Nectryn.<wbr>Cancel<wbr>Match</code></td>
+<td data-r="What it does">Cancels matchmaking.</td>
+</tr>
+<tr id="nectryn-profile-key-value">
+<td data-r="Command"><code>Nectryn.<wbr>Profile [Key=Value ...]</code></td>
+<td data-r="What it does">Without words, logs this player&#39;s profile fields from the table; with <code>Key=Value</code> pairs, writes them.</td>
+</tr>
+<tr id="nectryn-report-rank-match-id">
+<td data-r="Command"><code>Nectryn.Report &lt;rank&gt; [match id]</code></td>
+<td data-r="What it does">Reports this player&#39;s place in the last queue match. The same command also reports a player; 12.5 explains how it tells the two apart.</td>
+</tr>
+</tbody></table></div>
+<p>Example: <code>Nectryn.Match Mode=Coop! @p.<wbr>Region=@me*10 @p.<wbr>Level~@me/<wbr>300*5 Map=Forest --players=4</code>. <a href="matchmaking.html#6-matchmaking">Section 6</a> explains how criteria are scored.</p>
+<h2 id="124-players-and-accounts">12.4 Players and accounts<a class="anc" href="#124-players-and-accounts" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Node</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-identity">
+<td data-r="Command"><code>Nectryn.<wbr>Identity</code></td>
+<td data-r="What it does">Logs the default online service, the player id, the nickname, the Is Logged In answer and the player state id.</td>
+<td data-r="Node">Is Logged In</td>
+</tr>
+<tr id="nectryn-identifyplayers">
+<td data-r="Command"><code>Nectryn.<wbr>Identify<wbr>Players</code></td>
+<td data-r="What it does">On a dedicated server, identifies again every player that joined over the network.</td>
+<td data-r="Node">Player Data - Identify Player (Server)</td>
+</tr>
+<tr id="nectryn-account">
+<td data-r="Command"><code>Nectryn.<wbr>Account</code></td>
+<td data-r="What it does">Logs the account of this window in one line (state, slot, player file, table address, nicknames, setup state, sign-in kind, whether Google is available).</td>
+<td data-r="Node"></td>
+</tr>
+<tr id="nectryn-setnickname-name">
+<td data-r="Command"><code>Nectryn.<wbr>Set<wbr>Nickname &lt;name&gt;</code></td>
+<td data-r="What it does">Sets this player&#39;s nickname.</td>
+<td data-r="Node">Account - Set My Nickname</td>
+</tr>
+<tr id="nectryn-setupaccount-nickname-words-field-value">
+<td data-r="Command"><code>Nectryn.<wbr>Setup<wbr>Account &lt;nickname words&gt; [Field=Value ...]</code></td>
+<td data-r="What it does">Completes the first-login setup; each argument with <code>=</code> is a field, the others are the nickname.</td>
+<td data-r="Node">Account - Complete Account Setup</td>
+</tr>
+<tr id="nectryn-postponesetup">
+<td data-r="Command"><code>Nectryn.<wbr>Postpone<wbr>Setup</code></td>
+<td data-r="What it does">Postpones the setup until the next start.</td>
+<td data-r="Node">Account - Postpone Account Setup</td>
+</tr>
+<tr id="nectryn-newplayer">
+<td data-r="Command"><code>Nectryn.<wbr>New<wbr>Player</code></td>
+<td data-r="What it does">Replaces a player the table does not know or refuses with a new one.</td>
+<td data-r="Node">Account - Start New Player</td>
+</tr>
+<tr id="nectryn-restorelostaccount">
+<td data-r="Command"><code>Nectryn.<wbr>Restore<wbr>Lost<wbr>Account</code></td>
+<td data-r="What it does">Goes back to the lost account that answered again; the current player is deleted on the table.</td>
+<td data-r="Node">Account - Restore Lost Account</td>
+</tr>
+<tr id="nectryn-keepcurrentaccount-take-nickname">
+<td data-r="Command"><code>Nectryn.<wbr>Keep<wbr>Current<wbr>Account [--take-nickname]</code></td>
+<td data-r="What it does">Keeps the current player and deletes the lost account; <code>--take-nickname</code> moves the old nickname over.</td>
+<td data-r="Node">Account - Keep Current Account</td>
+</tr>
+<tr id="nectryn-checklostaccounts">
+<td data-r="Command"><code>Nectryn.<wbr>Check<wbr>Lost<wbr>Accounts</code></td>
+<td data-r="What it does">Looks for this window&#39;s lost accounts now, when they are due.</td>
+<td data-r="Node"></td>
+</tr>
+<tr id="nectryn-login-google-steam-epic-gamecenter-device">
+<td data-r="Command"><code>Nectryn.Login google|steam|epic|gamecenter|device</code></td>
+<td data-r="What it does">Signs in with that provider; <code>device</code> goes back to this PC&#39;s own player.</td>
+<td data-r="Node">Account - Login With</td>
+</tr>
+<tr id="nectryn-googlenonce-test">
+<td data-r="Command"><code>Nectryn.<wbr>Google<wbr>Nonce</code> <strong>(test)</strong></td>
+<td data-r="What it does">Asks the table for a Google sign-in nonce and logs it. Non-Shipping only.</td>
+<td data-r="Node">Account - Request Google Sign In Nonce</td>
+</tr>
+<tr id="nectryn-loginproof-google-epic-gamecenter-file-test">
+<td data-r="Command"><code>Nectryn.<wbr>Login<wbr>Proof google|epic|gamecenter &lt;file&gt;</code> <strong>(test)</strong></td>
+<td data-r="What it does">Signs in with a proof read from a JSON file (<code>idToken</code> and <code>nonce</code> for Google), so the proof never sits on the console line or in the log. Non-Shipping only.</td>
+<td data-r="Node">Account - Login With Platform Proof</td>
+</tr>
+<tr id="nectryn-playasguest">
+<td data-r="Command"><code>Nectryn.<wbr>Play<wbr>As<wbr>Guest</code></td>
+<td data-r="What it does">Makes this PC&#39;s guest player now; only needed with <code>Create Guest Player Only On Request</code> on.</td>
+<td data-r="Node">Account - Play Online As Guest</td>
+</tr>
+<tr id="nectryn-loginproviders">
+<td data-r="Command"><code>Nectryn.<wbr>Login<wbr>Providers</code></td>
+<td data-r="What it does">Logs the current provider and, for each provider, whether it is available and why not.</td>
+<td data-r="Node">Account - Get Login Provider / Is Provider Available</td>
+</tr>
+<tr id="nectryn-cancellogin">
+<td data-r="Command"><code>Nectryn.<wbr>Cancel<wbr>Login</code></td>
+<td data-r="What it does">Stops a sign-in that waits for the browser.</td>
+<td data-r="Node">Account - Cancel Login</td>
+</tr>
+<tr id="nectryn-logout">
+<td data-r="Command"><code>Nectryn.Logout</code></td>
+<td data-r="What it does">Signs this PC out of Google and returns to the PC&#39;s own player.</td>
+<td data-r="Node">Account - Logout</td>
+</tr>
+<tr id="nectryn-signoutotherpcs">
+<td data-r="Command"><code>Nectryn.<wbr>Sign<wbr>Out<wbr>Other<wbr>PCs</code></td>
+<td data-r="What it does">Confirms with Google in the browser, or with a new Steam ticket, then signs every other PC out of the account.</td>
+<td data-r="Node">Account - Sign Out Other PCs</td>
+</tr>
+<tr id="nectryn-deleteaccount">
+<td data-r="Command"><code>Nectryn.<wbr>Delete<wbr>Account</code></td>
+<td data-r="What it does">Confirms with Google in the browser, or with a new Steam ticket, then deletes the account on the table. <strong>Destructive.</strong></td>
+<td data-r="Node">Account - Delete My Account</td>
+</tr>
+<tr id="nectryn-candeleteaccount-google-epic-gamecenter">
+<td data-r="Command"><code>Nectryn.<wbr>Can<wbr>Delete<wbr>Account [google|epic|gamecenter]</code></td>
+<td data-r="What it does">New in 1.7.0. Logs whether the account can be deleted now, with the result and the reason. With a provider, it asks about the way with a platform proof. Deletes nothing.</td>
+<td data-r="Node">Account - Can Delete My Account Now / With Platform Proof Now</td>
+</tr>
+<tr id="nectryn-signoutotherpcsproof-google-epic-gamecenter-file-test">
+<td data-r="Command"><code>Nectryn.<wbr>Sign<wbr>Out<wbr>Other<wbr>PCs<wbr>Proof google|epic|gamecenter &lt;file&gt;</code> <strong>(test)</strong></td>
+<td data-r="What it does">Signs every other PC out of the account with a proof read from a JSON file, the same file as <code>Nectryn.<wbr>Login<wbr>Proof</code>. Non-Shipping only.</td>
+<td data-r="Node">Account - Sign Out Other PCs With Platform Proof</td>
+</tr>
+<tr id="nectryn-deleteaccountproof-google-epic-gamecenter-file-test">
+<td data-r="Command"><code>Nectryn.<wbr>Delete<wbr>Account<wbr>Proof google|epic|gamecenter &lt;file&gt;</code> <strong>(test)</strong></td>
+<td data-r="What it does">Deletes the account on the table with a proof read from a JSON file, the same file as <code>Nectryn.<wbr>Login<wbr>Proof</code>. <strong>Destructive.</strong> Non-Shipping only.</td>
+<td data-r="Node">Account - Delete My Account With Platform Proof</td>
+</tr>
+</tbody></table></div>
+<h2 id="125-party-friends-invites-and-chat">12.5 Party, friends, invites and chat<a class="anc" href="#125-party-friends-invites-and-chat" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Node</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-partycreate-max-n-nohost">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Create [--max=N] [--nohost]</code></td>
+<td data-r="What it does">Creates a party (size 4 by default).</td>
+<td data-r="Node">Party - Create Party</td>
+</tr>
+<tr id="nectryn-partyjoin-code-nohost">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Join &lt;CODE&gt; [--nohost]</code></td>
+<td data-r="What it does">Joins a party by code (the dash is optional).</td>
+<td data-r="Node">Party - Join Party</td>
+</tr>
+<tr id="nectryn-partyleave">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Leave</code></td>
+<td data-r="What it does">Leaves the party.</td>
+<td data-r="Node">Party - Leave Party</td>
+</tr>
+<tr id="nectryn-partyready-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Ready [1|0]</code></td>
+<td data-r="What it does">Marks this player ready or not (1 by default).</td>
+<td data-r="Node">Party - Set Ready</td>
+</tr>
+<tr id="nectryn-partykick-name-or-id">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Kick &lt;name or id&gt;</code></td>
+<td data-r="What it does">Leader only: removes a member.</td>
+<td data-r="Node">Party - Kick Member</td>
+</tr>
+<tr id="nectryn-partyleader-name-or-id">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Leader &lt;name or id&gt;</code></td>
+<td data-r="What it does">Leader only: gives the leadership.</td>
+<td data-r="Node">Party - Make Leader</td>
+</tr>
+<tr id="nectryn-partycode">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Code</code></td>
+<td data-r="What it does">Leader only: changes the party code.</td>
+<td data-r="Node">Party - New Code</td>
+</tr>
+<tr id="nectryn-partyprivate-nohost">
+<td data-r="Command"><code>Nectryn.<wbr>Party<wbr>Private [--nohost]</code></td>
+<td data-r="What it does">Leader only: plays a match with only the party.</td>
+<td data-r="Node">Party - Play Together Privately</td>
+</tr>
+<tr id="nectryn-party">
+<td data-r="Command"><code>Nectryn.Party</code></td>
+<td data-r="What it does">Logs the party in one line.</td>
+<td data-r="Node"></td>
+</tr>
+<tr id="nectryn-friends-refresh">
+<td data-r="Command"><code>Nectryn.<wbr>Friends [refresh]</code></td>
+<td data-r="What it does">Logs the friends state in one line; <code>refresh</code> reads the list from the table first.</td>
+<td data-r="Node">Friends - Refresh</td>
+</tr>
+<tr id="nectryn-addfriend-nickname-name-1234-friend-code-or-friend">
+<td data-r="Command"><code>Nectryn.<wbr>Add<wbr>Friend &lt;nickname, name #1234, friend code or friend id&gt;</code></td>
+<td data-r="What it does">Sends a friend request.</td>
+<td data-r="Node">Friends - Send Request</td>
+</tr>
+<tr id="nectryn-friendaccept-frienddecline-friendcancel-friendremove-friendblock-friendunblock-friend-id">
+<td data-r="Command"><code>Nectryn.<wbr>Friend<wbr>Accept</code> / <code>FriendDecline</code> / <code>FriendCancel</code> / <code>FriendRemove</code> / <code>FriendBlock</code> / <code>FriendUnblock &lt;friend id or name&gt;</code></td>
+<td data-r="What it does">Accept or decline a request, take back a request you sent, remove a friend, block or unblock a player.</td>
+<td data-r="Node">Friends - Accept Request, Decline Request, Cancel Request, Remove Friend, Block Player, Unblock Player</td>
+</tr>
+<tr id="nectryn-friendcode-new">
+<td data-r="Command"><code>Nectryn.<wbr>Friend<wbr>Code [new]</code></td>
+<td data-r="What it does">Logs your friend code (half hidden) and friend id; <code>new</code> makes a new code and the old one stops working.</td>
+<td data-r="Node">Friends - New Friend Code</td>
+</tr>
+<tr id="nectryn-friendoptions-requests-0-1-import-0-1">
+<td data-r="Command"><code>Nectryn.<wbr>Friend<wbr>Options requests=0|1 import=0|1</code></td>
+<td data-r="What it does">Changes the friends options.</td>
+<td data-r="Node">Friends - Set Allow Requests / Set Import Platform Friends</td>
+</tr>
+<tr id="nectryn-appearoffline-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Appear<wbr>Offline [1|0]</code></td>
+<td data-r="What it does">Shows this player offline to friends (1 by default).</td>
+<td data-r="Node">Presence - Appear Offline</td>
+</tr>
+<tr id="nectryn-presence-auto-menu-queue-hub-match-status-text">
+<td data-r="Command"><code>Nectryn.<wbr>Presence [auto|menu|queue|hub|match] [status text]</code></td>
+<td data-r="What it does">Without words, logs what friends see; with an activity, sets it.</td>
+<td data-r="Node">Presence - Get My Presence / Set My Activity</td>
+</tr>
+<tr id="nectryn-joinfriend-friend-name-or-id">
+<td data-r="Command"><code>Nectryn.<wbr>Join<wbr>Friend &lt;friend name or id&gt;</code></td>
+<td data-r="What it does">Joins the session a friend is in.</td>
+<td data-r="Node">Friends - Join Friend</td>
+</tr>
+<tr id="nectryn-invite-friend-hub-party">
+<td data-r="Command"><code>Nectryn.Invite &lt;friend&gt; [hub|party]</code></td>
+<td data-r="What it does">Invites a friend (hub by default).</td>
+<td data-r="Node">Invite - Send</td>
+</tr>
+<tr id="nectryn-invitecancel-invite-id-last-ticket">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Cancel &lt;invite id|last|ticket&gt;</code></td>
+<td data-r="What it does">Takes back an invite.</td>
+<td data-r="Node">Invite - Cancel</td>
+</tr>
+<tr id="nectryn-inviteaccept-invitedecline-invite-id-first">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Accept</code> / <code>InviteDecline &lt;invite id|first&gt;</code></td>
+<td data-r="What it does">Answers a received invite; <code>first</code> is the oldest waiting.</td>
+<td data-r="Node">Invite - Accept / Decline</td>
+</tr>
+<tr id="nectryn-inviteticket-hub-party">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Ticket [hub|party]</code></td>
+<td data-r="What it does">Makes an invite text to send through another app.</td>
+<td data-r="Node">Invite - Create Ticket</td>
+</tr>
+<tr id="nectryn-inviteopen-ticket">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Open &lt;ticket&gt;</code></td>
+<td data-r="What it does">Opens an invite text (with or without the leading <code>+nectryn_<wbr>invite</code>).</td>
+<td data-r="Node">Invite - Open Ticket</td>
+</tr>
+<tr id="nectryn-invites">
+<td data-r="Command"><code>Nectryn.<wbr>Invites</code></td>
+<td data-r="What it does">Logs the sent and the received invites.</td>
+<td data-r="Node">Invite - Get Sent Invites / Get Received Invites</td>
+</tr>
+<tr id="nectryn-platform-refresh">
+<td data-r="Command"><code>Nectryn.<wbr>Platform [refresh]</code></td>
+<td data-r="What it does">Logs each platform: available or why not, whether its account is known, how many friends play this game (never the list).</td>
+<td data-r="Node">Platform - Refresh Friends</td>
+</tr>
+<tr id="nectryn-platformsync-steam-epic-gamecenter">
+<td data-r="Command"><code>Nectryn.<wbr>Platform<wbr>Sync [steam|epic|gamecenter]</code></td>
+<td data-r="What it does">Sends the platform friend list to the table now (Steam by default).</td>
+<td data-r="Node">(done automatically; result on On Friends Action Complete)</td>
+</tr>
+<tr id="nectryn-inviteplatform-steam-name-id-or-playing-hub-party">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Platform &lt;Steam name, id or playing&gt; [hub|party]</code></td>
+<td data-r="What it does">Invites a Steam friend through Steam.</td>
+<td data-r="Node">Invite - Send Through Platform</td>
+</tr>
+<tr id="nectryn-inviteoverlay-hub-party">
+<td data-r="Command"><code>Nectryn.<wbr>Invite<wbr>Overlay [hub|party]</code></td>
+<td data-r="What it does">Opens Steam&#39;s invite window.</td>
+<td data-r="Node">Invite - Open Platform Invite Overlay</td>
+</tr>
+<tr id="nectryn-platformjoininfo-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Platform<wbr>Join<wbr>Info [1|0]</code></td>
+<td data-r="What it does">Without a value, logs what Steam friends can join; with one, switches the automatic join info.</td>
+<td data-r="Node">Platform - Set Join Info Automatically</td>
+</tr>
+<tr id="nectryn-chat-friend-text">
+<td data-r="Command"><code>Nectryn.Chat &lt;friend&gt; &lt;text&gt;</code></td>
+<td data-r="What it does">Sends a text to a friend; the text is never logged.</td>
+<td data-r="Node">Chat - Send</td>
+</tr>
+<tr id="nectryn-chatparty-text">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Party &lt;text&gt;</code></td>
+<td data-r="What it does">Sends a text to the party; the text is never logged.</td>
+<td data-r="Node">Chat - Send To Party</td>
+</tr>
+<tr id="nectryn-chatroom-text">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Room &lt;text&gt;</code></td>
+<td data-r="What it does">Sends a text to everyone in the same game world; the text is never logged.</td>
+<td data-r="Node">Chat - Send To Room</td>
+</tr>
+<tr id="nectryn-chatterms">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Terms</code></td>
+<td data-r="What it does">Does two things at once: logs the chat status (terms, mute, room) <strong>and accepts the terms</strong>, if the table asks for them. No command only shows the status.</td>
+<td data-r="Node">Chat - Get Status / Accept Terms</td>
+</tr>
+<tr id="nectryn-chatread-friend">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Read &lt;friend&gt;</code></td>
+<td data-r="What it does">Marks the chat as read.</td>
+<td data-r="Node">Chat - Mark Read</td>
+</tr>
+<tr id="nectryn-chathistory-friend-count-before-ms-more">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>History &lt;friend&gt; [count] [before ms|more]</code></td>
+<td data-r="What it does">Loads the saved conversation.</td>
+<td data-r="Node">Chat - Load History</td>
+</tr>
+<tr id="nectryn-chatenable-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Enable [1|0]</code></td>
+<td data-r="What it does">Turns this player&#39;s own chat on or off.</td>
+<td data-r="Node">Chat - Set Enabled</td>
+</tr>
+<tr id="nectryn-chatfilter-text">
+<td data-r="Command"><code>Nectryn.<wbr>Chat<wbr>Filter &lt;text&gt;</code></td>
+<td data-r="What it does">Runs the text through the platform filter and logs how many characters changed.</td>
+<td data-r="Node">Chat - Filter Text With Platform</td>
+</tr>
+<tr id="nectryn-report-player-spam-harassment-cheating-other-note">
+<td data-r="Command"><code>Nectryn.Report &lt;player&gt; spam|harassment|cheating|other [note]</code></td>
+<td data-r="What it does">Reports a player to the game&#39;s owner (see below).</td>
+<td data-r="Node">Report - Send</td>
+</tr>
+<tr id="nectryn-friendsdrop-test">
+<td data-r="Command"><code>Nectryn.<wbr>Friends<wbr>Drop</code> <strong>(test)</strong></td>
+<td data-r="What it does">Closes the live friends connection without a clean close; it reconnects by itself a second later.</td>
+<td data-r="Node"></td>
+</tr>
+</tbody></table></div>
+<p id="one-command-two-uses-nectryn-report"><strong>One command, two uses: <code>Nectryn.Report</code>.</strong> It looks at the second word. When that word is <code>spam</code>, <code>harassment</code>, <code>cheating</code> or <code>other</code>, it reports a player. Anything else is a place in the last queue match (<a href="#123-matchmaking">12.3</a>).</p>
+<ul>
+<li><code>Nectryn.Report 2</code> says that this player finished second.</li>
+<li><code>Nectryn.Report Ana spam sells coins</code> reports Ana, with the note &quot;sells coins&quot;.</li>
+</ul>
+<p>A name works for a friend, a friend request or a blocked player. For anybody else, use the friend id, which the log shows when a message arrives. The report takes along the messages of the conversation: outside Shipping builds, the game keeps the last 60 chat messages in memory for this command. In a Shipping build the report goes without messages. The text is not in the log in either case.</p>
+<p><strong>A message sent with <code>Nectryn.Chat</code>, <code>Nectryn.<wbr>Chat<wbr>Party</code> or <code>Nectryn.<wbr>Chat<wbr>Room</code></strong> does not appear in the chat panel of the player who sent it. The result is in that player&#39;s log.</p>
+<h2 id="126-testing-only-commands">12.6 Testing-only commands<a class="anc" href="#126-testing-only-commands" aria-label="Link to this section">#</a></h2>
+<p>These are compiled only into non-Shipping builds, or exist only to drive the <strong>fake platform</strong> (<a href="#129-the-fake-platform">12.9</a>). Do not document them to players.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-voice">
+<td data-r="Command"><code>Nectryn.Voice</code></td>
+<td data-r="What it does">Writes one line with the state of voice (<a href="voice-chat.html#18-voice-chat">Section 18</a>).</td>
+</tr>
+<tr id="nectryn-voice-talk-1-0">
+<td data-r="Command"><code>Nectryn.<wbr>Voice.<wbr>Talk 1|0</code></td>
+<td data-r="What it does">Starts or stops talking for the local player.</td>
+</tr>
+<tr id="nectryn-voice-mute-n-nectryn-voice-unmute-n">
+<td data-r="Command"><code>Nectryn.<wbr>Voice.<wbr>Mute &lt;n&gt;</code> / <code>Nectryn.<wbr>Voice.<wbr>Unmute &lt;n&gt;</code></td>
+<td data-r="What it does">Mutes or unmutes the n-th other player.</td>
+</tr>
+<tr id="nectryn-sealselftest">
+<td data-r="Command"><code>Nectryn.<wbr>Seal<wbr>Self<wbr>Test</code></td>
+<td data-r="What it does">Runs the checks of the sealer that locks the player&#39;s password (<a href="players-and-accounts.html#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>).</td>
+</tr>
+<tr id="nectryn-test-voicespoofsender-1">
+<td data-r="Command"><code>nectryn.<wbr>Test.<wbr>Voice<wbr>Spoof<wbr>Sender 1</code></td>
+<td data-r="What it does">Voice is sent with another player&#39;s id, to prove the host drops it.</td>
+</tr>
+<tr id="nectryn-test-voiceflood-1">
+<td data-r="Command"><code>nectryn.<wbr>Test.<wbr>Voice<wbr>Flood 1</code></td>
+<td data-r="What it does">The synthetic voice engine sends 10 times the packets, to prove the per-second limit.</td>
+</tr>
+<tr id="nectryn-test-stalerefusal">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Stale<wbr>Refusal</code></td>
+<td data-r="What it does">Handles a &quot;wrong player token&quot; answer as if it had just arrived.</td>
+</tr>
+<tr id="nectryn-test-rejoinbadpass">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Rejoin<wbr>Bad<wbr>Pass</code></td>
+<td data-r="What it does">Replaces the held rejoin pass with a wrong one, so the table must refuse the next rejoin.</td>
+</tr>
+<tr id="nectryn-test-tableipv6-address">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Table<wbr>IPv6 &lt;address...&gt;</code></td>
+<td data-r="What it does">Logs whether a table at each address may answer over IPv6 (when hosting asks STUN for the public IPv4 address).</td>
+</tr>
+<tr id="nectryn-test-checkhostaddress">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Check<wbr>Host<wbr>Address</code></td>
+<td data-r="What it does">Every hosting game checks its address with the table now, as after a network change.</td>
+</tr>
+<tr id="nectryn-test-loginselfcheck">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Login<wbr>Self<wbr>Check</code></td>
+<td data-r="What it does">Checks the sign-in challenge against the RFC 7636 test vector.</td>
+</tr>
+<tr id="nectryn-test-extraconnection-address-with-options">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Extra<wbr>Connection &lt;address with options&gt;</code></td>
+<td data-r="What it does">Opens a second connection to a server beside the game&#39;s own, to test two connections from one address.</td>
+</tr>
+<tr id="nectryn-test-joinwithkeyfile-file-second-wait-s">
+<td data-r="Command"><code>Nectryn.<wbr>Test.<wbr>Join<wbr>With<wbr>Key<wbr>File &lt;file&gt; [--second] [--wait=&lt;s&gt;]</code></td>
+<td data-r="What it does">Joins a server with a token and key written by <code>nectryn.<wbr>Test.<wbr>Export<wbr>Join<wbr>Key</code>.</td>
+</tr>
+<tr id="nectryn-fakeoverlaypick-fake-friend-id-nectryn-fakejoinfriend-fake-friend">
+<td data-r="Command"><code>Nectryn.<wbr>Fake<wbr>Overlay<wbr>Pick &lt;fake friend id&gt;</code>, <code>Nectryn.<wbr>Fake<wbr>Join<wbr>Friend &lt;fake friend id&gt;</code></td>
+<td data-r="What it does">Fake platform only: pick a friend in the fake invite overlay, or join a friend as Steam&#39;s &quot;Join Game&quot; would.</td>
+</tr>
+</tbody></table></div>
+<h2 id="127-command-line-switches">12.7 Command-line switches<a class="anc" href="#127-command-line-switches" aria-label="Link to this section">#</a></h2>
+<p>Switches go after the executable or after the project in the editor command line, for example <code>Unreal<wbr>Editor.<wbr>exe Your<wbr>Project.<wbr>uproject -game -Nectryn<wbr>Master<wbr>Url=<wbr>https://<wbr>your-table.<wbr>example.<wbr>com/<wbr>api</code>.</p>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr id="nectrynmasterurl">
+<td data-r="Switch"><code>-Nectryn<wbr>Master<wbr>Url=</code></td>
+<td data-r="Value">table address</td>
+<td data-r="Effect">Overrides <strong>Server Address</strong>. Also used to find the player files of a table when player data is on.</td>
+</tr>
+<tr id="nectrynaddress">
+<td data-r="Switch"><code>-Nectryn<wbr>Address=</code></td>
+<td data-r="Value">host or IP</td>
+<td data-r="Effect">Overrides <strong>Advertised Address</strong>.</td>
+</tr>
+<tr id="nectrynport">
+<td data-r="Switch"><code>-NectrynPort=</code></td>
+<td data-r="Value">1 to 65535</td>
+<td data-r="Effect">Overrides <strong>Game Port</strong>: the port announced to the table, kept as it is. The port the game listens on is Unreal&#39;s <code>-Port=</code>.</td>
+</tr>
+<tr id="nectrynservername">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Name=</code></td>
+<td data-r="Value">text</td>
+<td data-r="Effect">Overrides <strong>Server Name</strong>.</td>
+</tr>
+<tr id="nectrynserverkey">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Key=</code></td>
+<td data-r="Value">the server key</td>
+<td data-r="Effect">The dedicated server&#39;s key. Works, but the engine writes the command line to its log, so the plugin warns you. Prefer the next two.</td>
+</tr>
+<tr id="nectrynserverkeyfile">
+<td data-r="Switch"><code>-Nectryn<wbr>Server<wbr>Key<wbr>File=</code></td>
+<td data-r="Value">file path</td>
+<td data-r="Effect">Reads the server key from a file.</td>
+</tr>
+<tr id="nectrynplayerprofile">
+<td data-r="Switch"><code>-Nectryn<wbr>Player<wbr>Profile=</code></td>
+<td data-r="Value">name</td>
+<td data-r="Effect">Chooses the player file profile (<code>Player</code> by default, <code>Server</code> for servers). Lets you run several test clients on one PC, each with its own account.</td>
+</tr>
+<tr id="nectrynnickname">
+<td data-r="Switch"><code>-Nectryn<wbr>Nickname=</code></td>
+<td data-r="Value">name</td>
+<td data-r="Effect">Starts with that nickname for this run (cleaned like any nickname).</td>
+</tr>
+<tr id="nectrynqueuepoll">
+<td data-r="Switch"><code>-Nectryn<wbr>Queue<wbr>Poll</code></td>
+<td data-r="Value">none</td>
+<td data-r="Effect">Forces the matchmaking queue to poll the table instead of using the WebSocket push. For testing.</td>
+</tr>
+<tr id="nectryn-invite-ticket">
+<td data-r="Switch"><code>+nectryn_<wbr>invite &lt;ticket&gt;</code></td>
+<td data-r="Value">invite text</td>
+<td data-r="Effect">Makes the game open an invite ticket as it starts. This is how an invite text from another app starts the game.</td>
+</tr>
+<tr id="nectrynfakeplatform-test">
+<td data-r="Switch"><code>-Nectryn<wbr>Fake<wbr>Platform=</code> <strong>(test)</strong></td>
+<td data-r="Value"><code>steam:&lt;17 digits&gt;</code>, <code>epic:&lt;32 hex&gt;</code> or <code>gamecenter:&lt;id&gt;</code></td>
+<td data-r="Effect">Starts a fake platform with fake friends, for testing without Steam. Non-Shipping only; not used on dedicated servers.</td>
+</tr>
+<tr id="nectrynfakeplatformfriends-nectrynfakeplatformdir-nectrynfakeoverlaypick-test">
+<td data-r="Switch"><code>-Nectryn<wbr>Fake<wbr>Platform<wbr>Friends=</code>, <code>-Nectryn<wbr>Fake<wbr>Platform<wbr>Dir=</code>, <code>-Nectryn<wbr>Fake<wbr>Overlay<wbr>Pick=</code> <strong>(test)</strong></td>
+<td data-r="Value"></td>
+<td data-r="Effect">Fake friend list, folder and auto-picked friend for the fake platform.</td>
+</tr>
+</tbody></table></div>
+<p>Plus standard Unreal switches that are useful with Nectryn: <code>-game</code>, <code>-server</code>, <code>-log</code>, <code>-Exec<wbr>Cmds=&quot;...&quot;</code>, <code>-ResX/-ResY</code> and <code>-WINDOWED</code> to place several test windows, <code>-ForceLogFlush</code>.</p>
+<h2 id="128-environment-variables-and-nectryntest-variables">12.8 Environment variables and <code>Nectryn.Test.*</code> variables<a class="anc" href="#128-environment-variables-and-nectryntest-variables" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao nomes"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="nectryn-server-key">
+<td data-r="Name"><code>NECTRYN_<wbr>SERVER_<wbr>KEY</code></td>
+<td data-r="Meaning">The dedicated server&#39;s key, read at start-up. The recommended way to give it (the value is a secret; set it in the service definition or your hosting panel, never in the project).</td>
+</tr>
+<tr id="steamdeck-1">
+<td data-r="Name"><code>SteamDeck=1</code></td>
+<td data-r="Meaning">Set by Steam on a Steam Deck. The plugin reads it to recognize that device. Not something you set.</td>
+</tr>
+</tbody></table></div>
+<p>The console variable <code>nectryn.<wbr>Relay<wbr>Queue<wbr>Limit</code> (1 by default) lets the relay drop the messages a very busy computer cannot send in time (<a href="connection.html#512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12</a>). <code>0</code> turns that off.</p>
+<p><code>nectryn.<wbr>Test.<wbr>Lobby<wbr>Map</code> is the map that <code>Nectryn.Host</code>, <code>Nectryn.<wbr>Host<wbr>With</code>, <code>Nectryn.Match</code>, <code>Nectryn.Queue</code> and <code>Nectryn.<wbr>Party<wbr>Create</code> host on. It starts as <code>/<wbr>Game/<wbr>Nectryn/<wbr>Maps/<wbr>Map_<wbr>Lobby</code>, the lobby of the starter screens (<a href="installation.html#29-add-the-starter-screens">Section 2.9</a>). Without those screens, set it to a map of yours before you use these commands.</p>
+<p>The other <code>nectryn.Test.*</code> console <strong>variables</strong> (type the name and a value, or just the name to see it) switch on faults and shortcuts for the plugin&#39;s own automated tests: for example <code>nectryn.<wbr>Test.<wbr>Skip<wbr>Direct<wbr>Route</code>, <code>Drop<wbr>Punch<wbr>Packets</code>, <code>Hold<wbr>Direct<wbr>Route</code>, <code>PunchHeadStart</code>, <code>Punch<wbr>Answer<wbr>Address</code>, <code>Fail<wbr>First<wbr>Room<wbr>Connection</code>, <code>Room<wbr>Connect<wbr>Seconds</code>, <code>Room<wbr>Ping<wbr>Seconds</code>, <code>Ignore<wbr>Room<wbr>Pongs</code>, <code>RelayAddress</code> (connection tests); <code>Client<wbr>Encryption</code>, <code>HoldKeyAnswer</code>, <code>Login<wbr>Without<wbr>Token</code>, <code>ExportJoinKey</code>, <code>Hold<wbr>Redeem<wbr>Slots</code>, <code>Redeem<wbr>Budget<wbr>Scale</code>, <code>Redeem<wbr>Queue<wbr>Tick<wbr>Seconds</code> (encrypted dedicated join); <code>Hold<wbr>Startup<wbr>Profile</code>, <code>ClockHours</code>, <code>LoginUrlFile</code>, <code>Login<wbr>Timeout<wbr>Seconds</code>, <code>Hold<wbr>Platform<wbr>Login<wbr>Seconds</code> (accounts); <code>HostAddress</code>, <code>LocalAddress</code>, <code>Rejoin<wbr>Stale<wbr>Seconds</code>, <code>Rejoin<wbr>Claim<wbr>Player</code>; <code>Show<wbr>Session<wbr>Codes</code>, <code>Show<wbr>Join<wbr>Tickets</code> (show full codes in the log); <code>ShortLogIds</code> (new in 1.7.0: <code>nectryn.<wbr>Test.<wbr>Short<wbr>Log<wbr>Ids 1</code> writes the short ids of a Shipping log, see <a href="faq-and-troubleshooting.html#173-before-you-ask-for-help">17.3</a>). They exist only in non-Shipping builds, they change the plugin&#39;s behaviour on purpose, and they are not meant for players. Leave them at their defaults in anything you test for real.</p>
+<blockquote class="aviso">
+<p><strong>Warning: security.</strong> <code>nectryn.<wbr>Test.<wbr>Show<wbr>Session<wbr>Codes</code> and <code>nectryn.<wbr>Test.<wbr>Show<wbr>Join<wbr>Tickets</code> make logs show whole codes and tickets. Normally the log shows only the first part, like <code>K7Q-***-***</code>. Do not enable them on a machine whose logs you share.</p>
+</blockquote>
+<h2 id="129-the-fake-platform">12.9 The fake platform<a class="anc" href="#129-the-fake-platform" aria-label="Link to this section">#</a></h2>
+<p>To try Steam friends, Steam invites and platform sign-in without Steam, start the game with <code>-Nectryn<wbr>Fake<wbr>Platform=<wbr>steam:&lt;17 digits&gt;</code> (or <code>epic:</code> / <code>gamecenter:</code>). Nectryn then behaves as if that platform were present, with a short list of fake friends, and <code>Nectryn.<wbr>Fake<wbr>Overlay<wbr>Pick</code> and <code>Nectryn.<wbr>Fake<wbr>Join<wbr>Friend</code> play the part of the overlay and of &quot;Join Game&quot;. It exists only for tests in non-Shipping builds; a real Steam install never uses it.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="blueprint-reference.html" rel="prev"><small>Previous</small>11. Blueprint Reference</a><a class="prox" href="the-session-table.html" rel="next"><small>Next</small>13. The Session Table</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#121-how-to-use-the-console">12.1 How to use the console</a></li><li><a href="#122-hosting-browsing-and-joining">12.2 Hosting, browsing and joining</a></li><li><a href="#123-matchmaking">12.3 Matchmaking</a></li><li><a href="#124-players-and-accounts">12.4 Players and accounts</a></li><li><a href="#125-party-friends-invites-and-chat">12.5 Party, friends, invites and chat</a></li><li><a href="#126-testing-only-commands">12.6 Testing-only commands</a></li><li><a href="#127-command-line-switches">12.7 Command-line switches</a></li><li><a href="#128-environment-variables-and-nectryntest-variables">12.8 Environment variables and Nectryn.Test.* variables</a></li><li><a href="#129-the-fake-platform">12.9 The fake platform</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>

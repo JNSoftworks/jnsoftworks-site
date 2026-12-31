@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection · Nectryn guide</title>
+<meta name="description" content="Section 4 ended with the joining player pressing Join. This section is about what happens next: how the game traffic gets from the player&#x27;s computer to…">
+<link rel="canonical" href="https://nectryn.jnsoftworks.com/guide/connection.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Connection · Nectryn guide"><meta property="og:description" content="Section 4 ended with the joining player pressing Join. This section is about what happens next: how the game traffic gets from the player&#x27;s computer to…"><meta property="og:url" content="https://nectryn.jnsoftworks.com/guide/connection.html"><meta property="og:site_name" content="JN Softworks">
+<link rel="icon" href="favicon.png">
+<style>:root{--acc-dark:#4db8ff;--acc-light:#0a62a6}</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jnsw.guia.tema')||'escuro'}catch(e){}</script>
+<link rel="stylesheet" href="guia.css?7b0b47e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body data-busca="busca.js?7b0b47e2" data-exemplo="friend cannot join my game">
+<a class="pula" href="#texto">Skip to the text</a>
+<header class="topo">
+<button class="bt bt-menu" id="menu" type="button" aria-expanded="false" aria-controls="lado" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="quem"><a class="marca" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Nectryn</a><span class="versao" title="This guide describes version 1.7.0">v1.7.0</span></div>
+<span class="empurra"></span>
+<a class="site-link" href="https://nectryn.jnsoftworks.com/">JN Softworks</a>
+<button class="bt bt-busca" type="button" data-abre-busca aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="rot">Search</span><kbd>Ctrl K</kbd></button>
+<button class="bt" id="tema" type="button" aria-label="Light or dark page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="grade com-nesta">
+<nav class="lado" id="lado" aria-label="Chapters"><h2>Overview</h2><ul><li><a href="index.html">Start page</a></li></ul><h2>User Guide</h2><ul><li><a href="what-nectryn-is.html">1. What Nectryn Is</a></li><li><a href="installation.html">2. Installation</a></li><li><a href="configuration.html">3. Configuration</a></li><li><a href="hosting-and-joining.html">4. Hosting and Joining</a></li><li><a href="connection.html" aria-current="page">5. Connection</a><ul><li><a href="#51-the-pieces">5.1 The pieces</a></li><li><a href="#52-what-the-host-does">5.2 What the host does</a></li><li><a href="#53-the-order-of-the-connection-paths">5.3 The order of the connection paths</a></li><li><a href="#54-the-settings-that-matter-here">5.4 The settings that matter here</a></li><li><a href="#55-the-public-address-stun-ipv4-and-ipv6">5.5 The public address: STUN, IPv4 and IPv6</a></li><li><a href="#56-when-the-host-changes-network">5.6 When the host changes network</a></li><li><a href="#57-rejoining-after-a-drop">5.7 Rejoining after a drop</a></li><li><a href="#58-encrypted-join">5.8 Encrypted join</a></li><li><a href="#59-finding-out-which-path-was-used">5.9 Finding out which path was used</a></li><li><a href="#510-troubleshooting-at-a-glance">5.10 Troubleshooting at a glance</a></li><li><a href="#511-windows-11-a-hidden-or-minimized-window-and-the-relay">5.11 Windows 11: a hidden or minimized window and the relay</a></li><li><a href="#512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12 When the host&#x27;s computer is too busy for the relay</a></li></ul></li><li><a href="matchmaking.html">6. Matchmaking</a></li><li><a href="players-and-accounts.html">7. Players and Accounts</a></li><li><a href="party.html">8. Party</a></li><li><a href="friends.html">9. Friends</a></li><li><a href="dedicated-servers.html">10. Dedicated Servers</a></li><li><a href="blueprint-reference.html">11. Blueprint Reference</a></li><li><a href="console-commands-and-command-line-switches.html">12. Console Commands and Command-Line Switches</a></li><li><a href="the-session-table.html">13. The Session Table</a></li><li><a href="errors.html">14. Errors</a></li><li><a href="what-works-without-the-table.html">15. What Works Without the Table</a></li><li><a href="the-starter-screens.html">16. The Starter Screens</a></li><li><a href="faq-and-troubleshooting.html">17. FAQ and Troubleshooting</a></li><li><a href="voice-chat.html">18. Voice Chat</a></li></ul></nav>
+<main class="meio" id="texto"><article class="texto">
+<p class="trilha" data-fora><a href="index.html">Nectryn guide</a> / User Guide</p><h1 id="5-connection">5. Connection</h1>
+<details class="nesta-m" data-fora><summary>On this page</summary><ul><li><a href="#51-the-pieces">5.1 The pieces</a></li><li><a href="#52-what-the-host-does">5.2 What the host does</a></li><li><a href="#53-the-order-of-the-connection-paths">5.3 The order of the connection paths</a></li><li><a href="#54-the-settings-that-matter-here">5.4 The settings that matter here</a></li><li><a href="#55-the-public-address-stun-ipv4-and-ipv6">5.5 The public address: STUN, IPv4 and IPv6</a></li><li><a href="#56-when-the-host-changes-network">5.6 When the host changes network</a></li><li><a href="#57-rejoining-after-a-drop">5.7 Rejoining after a drop</a></li><li><a href="#58-encrypted-join">5.8 Encrypted join</a></li><li><a href="#59-finding-out-which-path-was-used">5.9 Finding out which path was used</a></li><li><a href="#510-troubleshooting-at-a-glance">5.10 Troubleshooting at a glance</a></li><li><a href="#511-windows-11-a-hidden-or-minimized-window-and-the-relay">5.11 Windows 11: a hidden or minimized window and the relay</a></li><li><a href="#512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12 When the host&#x27;s computer is too busy for the relay</a></li></ul></details><!--g--><p><a href="hosting-and-joining.html#4-hosting-and-joining">Section 4</a> ended with the joining player pressing Join. This section is about what happens next: how the game traffic gets from the player&#39;s computer to the host&#39;s, even when the host sits behind a home router.</p>
+<p>The short version:</p>
+<ul>
+<li>The <strong>table</strong> is only a meeting point. It tells the joining player where the host is. The game&#39;s packets then go <strong>straight from computer to computer</strong>. Nectryn does not carry your game traffic unless everything else failed (and the relay is off by default).</li>
+<li>Most of the time you do nothing. Defaults work for a home host with an ordinary router.</li>
+<li>When the direct way fails, two others remain: the <strong>hole punch</strong>, which starts together with the direct attempt, and the <strong>relay</strong>, which comes last and only when you turn it on (<a href="#53-the-order-of-the-connection-paths">5.3</a>).</li>
+</ul>
+<h2 id="51-the-pieces">5.1 The pieces<a class="anc" href="#51-the-pieces" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+<th>Who needs it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Piece"><strong>Direct</strong></td>
+<td data-r="What it is">The joining player sends packets to the address the table lists for the host.</td>
+<td data-r="Who needs it">Works when the host&#39;s game port is open (by hand, or by the router mapping below).</td>
+</tr>
+<tr>
+<td data-r="Piece"><strong>Port mapping (UPnP)</strong></td>
+<td data-r="What it is">At session creation the host asks the home router to forward the game port.</td>
+<td data-r="Who needs it">Players who host. On by default. A dedicated server never asks (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>).</td>
+</tr>
+<tr>
+<td data-r="Piece"><strong>Hole punch</strong></td>
+<td data-r="What it is">Both sides learn their public address from a STUN server, swap it through the table&#39;s <em>meeting room</em>, and send packets to each other at the same time. This opens most home routers.</td>
+<td data-r="Who needs it">Joining players. On by default. Costs no relay bandwidth.</td>
+</tr>
+<tr>
+<td data-r="Piece"><strong>Relay</strong></td>
+<td data-r="What it is">The table&#39;s meeting room carries the game packets in both directions.</td>
+<td data-r="Who needs it">Last resort. <strong>Off by default.</strong></td>
+</tr>
+</tbody></table></div>
+<p>Hole punch and relay need the table&#39;s meeting room, which the table that comes with Nectryn has (<a href="the-session-table.html#13-the-session-table">Section 13</a>).</p>
+<p>The table&#39;s owner can pass a region hint for where the relay rooms are created (<code>NECTRYN_<wbr>RELAY_<wbr>LOCATION</code>, <a href="the-session-table.html#1315-relay-region-hint">Section 13.15</a>); it is a hint only and is off by default.</p>
+<h2 id="52-what-the-host-does">5.2 What the host does<a class="anc" href="#52-what-the-host-does" aria-label="Link to this section">#</a></h2>
+<p>When a session is created, the host&#39;s game:</p>
+<ol>
+<li><strong>Asks the router to open the port</strong> (<code>Ask Router To Open Port</code>, on by default). The plugin looks for a router that supports UPnP for <code>Router Search Seconds</code> (3 by default), and asks it to forward the game port, UDP and TCP. This usually costs about a second. Many home routers accept it; some do not, and some have it switched off.</li>
+<li><strong>Learns its own public IPv4 address</strong> from a STUN server, <code>Public Address Server</code> (default <code>stun.<wbr>cloudflare.<wbr>com:<wbr>3478</code>), when the table is called by name (see <a href="#55-the-public-address-stun-ipv4-and-ipv6">5.5</a>).</li>
+<li><strong>Registers with the table</strong>, which stamps the address it sees and keeps the host&#39;s local address too (that is the shortcut for players on the same network, <a href="hosting-and-joining.html#44-the-local-network-shortcut">4.4</a>).</li>
+<li><strong>Answers the table&#39;s knock.</strong> <code>Answer Reachability Knock</code> (on by default) briefly listens on the game port so the table can try to connect and find out whether outsiders can reach the host. The table knocks over TCP, so the plugin also listens on TCP on the same port number while the session exists (TCP and UDP are separate, so this does not compete with the game). <code>Knock Window Seconds</code> (default 20) is how long the UDP listener stays open.</li>
+<li><strong>Opens a connection to the meeting room</strong> on the table, where players who need a hole punch or the relay will meet it. While nobody uses it, it costs nothing.</li>
+</ol>
+<p>The table does not knock on a private address (such as <code>192.168.x.x</code>, or the PC itself) when the request comes from the internet: nobody can use your table to test a network that is not theirs. Such a session shows as not reachable. A table on your own PC or home network knocks as always.</p>
+<p>The knock result becomes the <strong>reachability</strong> of the session. The host reads it with <code>Get Reachability</code> and <code>On Reachability Changed</code>:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="unknown">
+<td data-r="Value"><code>Unknown</code></td>
+<td data-r="Meaning">No test yet.</td>
+</tr>
+<tr id="checking">
+<td data-r="Value"><code>Checking</code></td>
+<td data-r="Meaning">The table is testing.</td>
+</tr>
+<tr id="players-can-reach-you">
+<td data-r="Value"><code>Players Can Reach You</code></td>
+<td data-r="Meaning">The knock came through, or a real outside player has already joined directly (the strongest proof).</td>
+</tr>
+<tr id="players-cannot-reach-you">
+<td data-r="Value"><code>Players Cannot Reach You</code></td>
+<td data-r="Meaning">The knock failed. Players may still get in by hole punch or relay.</td>
+</tr>
+</tbody></table></div>
+<figure><button type="button" data-g="img/05-reachability-b8bc-g.webp" aria-label="Enlarge the picture"><img src="img/05-reachability-b8bc.webp" alt="The Output Log of a host after the reachability test: Players Can Reach You" width="1100" height="567" loading="lazy" decoding="async"></button></figure>
+<blockquote>
+<p><strong>Note: why the knock can be wrong.</strong> The table knocks over TCP. If the host opened the port by hand for UDP only, the knock says &quot;cannot reach&quot; while the game works. The first outside player who joins directly flips the session to <code>Players Can Reach You</code> and it stays that way. When you tell hosts how to open a port by hand, say <strong>UDP and TCP</strong>. The opposite also happens: when only TCP is open, the knock comes through but the game, which uses UDP, does not. If the session says <code>Players Can Reach You</code> and nobody joins directly, check the UDP rule.</p>
+</blockquote>
+<p><code>Request Reachability Recheck</code> runs the test again (a &quot;Test again&quot; button). A failed recheck never undoes a confirmation by a real player.</p>
+<h2 id="53-the-order-of-the-connection-paths">5.3 The order of the connection paths<a class="anc" href="#53-the-order-of-the-connection-paths" aria-label="Link to this section">#</a></h2>
+<p>When the player presses Join, the game does the following. All times are the defaults.</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the plugin does</th>
+<th>How long</th>
+<th>What the player sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-r="Step"><strong>1. Direct and hole punch start together</strong></td>
+<td data-r="What the plugin does">Direct: the game sends its first packets straight to the host&#39;s listed address. Hole punch (if on, and the table has a meeting room): the player enters the meeting room and starts the punch.</td>
+<td data-r="How long">Up to <code>Direct Connect Seconds</code> (9) for direct, up to <code>Hole Punch Seconds</code> (9) for the punch.</td>
+<td data-r="What the player sees">The game&#39;s loading screen or &quot;Connecting&quot; state. The join result was already <code>Joined</code>; the travel is under way.</td>
+</tr>
+<tr>
+<td data-r="Step"><strong>2. First one that works wins</strong></td>
+<td data-r="What the plugin does">Any game packet from the listed address: direct wins at once and the punch is dropped. A punch that opens <em>at the listed address</em>: the punch wins at once. A punch that opens at a different address while direct is still trying: wait up to half a second for direct, then use the punch.</td>
+<td data-r="How long">Usually well under a second after a path opens.</td>
+<td data-r="What the player sees">The map of the host loads; the player is in. The path is chosen once and does not change for that connection.</td>
+</tr>
+<tr>
+<td data-r="Step"><strong>3. Relay</strong></td>
+<td data-r="What the plugin does">Only if both direct and punch failed (or never ran) and <strong>Enable Relay Fallback</strong> is on: the same connection moves to the relay without starting over.</td>
+<td data-r="How long">Starts at 9 seconds with the defaults.</td>
+<td data-r="What the player sees">A short wait, then the host&#39;s map. Ping is higher.</td>
+</tr>
+<tr>
+<td data-r="Step"><strong>4. Nothing worked</strong></td>
+<td data-r="What the plugin does">The plugin logs why it gave up and lets the engine finish the attempt.</td>
+<td data-r="How long">The engine ends it at about 19-20 seconds after the start.</td>
+<td data-r="What the player sees">The game gets the engine&#39;s <em>connection timed out</em> network failure and returns to its menu. Show your own message (the error list is <a href="errors.html#14-errors">Section 14</a>).</td>
+</tr>
+</tbody></table></div>
+<p>Some details that matter:</p>
+<ul>
+<li><strong>Direct and punch are not tried one after the other.</strong> They start together on the first packet, so the extra time of the punch is zero. The only waiting is when nothing works.</li>
+<li><strong>1 second head start for direct</strong> in three cases: the host is on the same network as the player, the table said the host&#39;s port is open (<code>reachable</code>), or the host answered this computer directly in the last 5 minutes. Then the punch starts only if the host has not answered in that second. Also in the first and third case, a punch that opens is <em>held</em> until the full <code>Direct Connect Seconds</code> has passed, so that a host that is merely changing map does not make the player come in through the public address instead of the local one.</li>
+<li><strong>Cap by the engine&#39;s timeout.</strong> <code>Direct Connect Seconds</code> and <code>Hole Punch Seconds</code> are each cut to the engine&#39;s connect limit minus 2 seconds (18 by default, never less than 3), so the relay always has time to finish. The log says once when this happens. Lowering the two numbers makes the relay start sooner and costs more relay bandwidth.</li>
+<li><strong>Only one of direct and punch may be needed.</strong> With <strong>Enable Hole Punch</strong> and <strong>Enable Relay Fallback</strong> both off, the game uses the engine&#39;s standard net driver, untouched. With either on, the plugin swaps in a copy of that driver that can punch and relay; what is replicated, to whom and when stays the engine&#39;s.</li>
+<li><strong>Direct is skipped when it is impossible</strong>, for example when the host listed only an IPv6 address that this player cannot use.</li>
+</ul>
+<h2 id="54-the-settings-that-matter-here">5.4 The settings that matter here<a class="anc" href="#54-the-settings-that-matter-here" aria-label="Link to this section">#</a></h2>
+<p>All in <strong>Edit → Project Settings → Plugins → Nectryn</strong>. <strong><a href="configuration.html#3-configuration">Section 3</a> (<a href="configuration.html#34-hosting">3.4</a> to 3.7) has the complete tables</strong>; these are the ones that change how a player gets connected:</p>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Why it matters here</th>
+</tr>
+</thead>
+<tbody><tr id="game-port">
+<td data-r="Setting"><code>Game Port</code></td>
+<td data-r="Default">7777</td>
+<td data-r="Why it matters here">The port announced to the table. <strong>Leave it at 7777</strong>: the table gets the port the game really opens. See the note below the table.</td>
+</tr>
+<tr id="ask-router-to-open-port">
+<td data-r="Setting"><code>Ask Router To Open Port</code></td>
+<td data-r="Default">on</td>
+<td data-r="Why it matters here">Hosts only: asks the router (UPnP) to forward the game port.</td>
+</tr>
+<tr id="enable-hole-punch">
+<td data-r="Setting"><code>Enable Hole Punch</code></td>
+<td data-r="Default">on</td>
+<td data-r="Why it matters here">Tries the hole punch together with the direct attempt.</td>
+</tr>
+<tr id="enable-relay-fallback">
+<td data-r="Setting"><code>Enable Relay Fallback</code></td>
+<td data-r="Default"><strong>off</strong></td>
+<td data-r="Why it matters here">Uses the relay when direct and punch both failed.</td>
+</tr>
+<tr id="hole-punch-seconds-direct-connect-seconds">
+<td data-r="Setting"><code>Hole Punch Seconds</code>, <code>Direct Connect Seconds</code></td>
+<td data-r="Default">9 and 9</td>
+<td data-r="Why it matters here">How long each route is tried; lowering them starts the relay sooner.</td>
+</tr>
+<tr id="auto-rejoin-rejoin-window-seconds">
+<td data-r="Setting"><code>Auto Rejoin</code>, <code>Rejoin Window Seconds</code></td>
+<td data-r="Default">on, 120</td>
+<td data-r="Why it matters here">Coming back after a drop (<a href="#57-rejoining-after-a-drop">5.7</a>).</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: three things called &quot;port&quot;.</strong> To change where the game <strong>listens</strong>, use Unreal&#39;s <code>-Port=</code> switch; the table follows by itself. Use <code>-NectrynPort=</code> only when players must knock on a <strong>different</strong> port than the one the game listens on, because your router forwards, for example, 7999 to 7777; it is announced as it is. <code>Game Port</code> is the same as <code>-NectrynPort=</code>, saved in the project for every copy of the game, so it is rarely what you want.</p>
+</blockquote>
+<p>The rest (Advertised Address, Router Search Seconds, the knock settings, Public Address Server, Encrypt Dedicated Connections) are explained once in <a href="configuration.html#3-configuration">Section 3</a>; <a href="dedicated-servers.html#10-dedicated-servers">Section 10</a> covers encryption.</p>
+<blockquote class="aviso">
+<p><strong>Warning: turn the relay on for a public release.</strong> A small share of home networks (for example carrier-grade NAT on mobile or some fibre providers) cannot be punched. With the relay off, those players get the timeout in step 4 above. With it on they get in, at a higher ping, and every relayed packet is paid for out of the table&#39;s Cloudflare allowance (<a href="the-session-table.html#13-the-session-table">Section 13</a> has the costs). It is off by default so that nobody pays by surprise. If you use the relay, add this to <code>Config\Default<wbr>Engine.<wbr>ini</code>:</p>
+<div class="cod"><div class="cod-topo"><span data-fora>Text</span><button class="copia" type="button" data-fora>Copy</button></div><pre tabindex="0"><code>[WebSockets.LibWebSockets]
+ThreadTargetFrameTimeInSeconds=0.002</code></pre></div>
+<p>Without it the engine&#39;s WebSocket module sends at most one message per 33 ms and the game stutters over the relay. The plugin tries to speed the module up itself, but cannot when the module is already running (the Editor, and <code>-game</code> started from the Editor). It logs a warning when that happens, and the relay only runs smoothly in a packaged game or with this line.</p>
+</blockquote>
+<figure><button type="button" data-g="img/05-settings-connection-de3a.webp" aria-label="Enlarge the picture"><img src="img/05-settings-connection-de3a.webp" alt="Project Settings with the Reaching the Host and Relay categories open" width="760" height="740" loading="lazy" decoding="async"></button></figure>
+<h2 id="55-the-public-address-stun-ipv4-and-ipv6">5.5 The public address: STUN, IPv4 and IPv6<a class="anc" href="#55-the-public-address-stun-ipv4-and-ipv6" aria-label="Link to this section">#</a></h2>
+<p>Many players have both an IPv4 and an IPv6 address. Unreal&#39;s HTTP module cannot be told which to use, so when the game calls the table <em>by name</em> (for example <code>something.<wbr>workers.<wbr>dev</code>), the call may go out over IPv6, and the table would stamp the host with an IPv6 address that most players cannot use directly.</p>
+<p>So the host asks a STUN server for its public IPv4 itself, with one small UDP packet (about 0.3 s), keeps the answer for 5 minutes, and sends it to the table at registration. If STUN does not answer, the game waits at most 2 seconds, goes on, and tries again after a minute. The same address is used for the same-network shortcut, which also recognises a shared first half of an IPv6 address (the part every device in one home shares). When the table is called by a plain IPv4 number, nothing changes.</p>
+<p>If the host ends up listed with an IPv6 address only, the log warns that nobody will be able to join directly; hole punch and the relay take over at once.</p>
+<blockquote>
+<p><strong>Tip: check the <code>Public Address Server</code> setting if direct joins never work.</strong> It must be a reachable STUN server. If a firewall blocks UDP 3478, set another one. Do not clear the field: the table may then list an IPv6 address, and the hole punch, which needs the same server, stops working.</p>
+</blockquote>
+<h2 id="56-when-the-host-changes-network">5.6 When the host changes network<a class="anc" href="#56-when-the-host-changes-network" aria-label="Link to this section">#</a></h2>
+<p>A laptop host that moves from a cable to Wi-Fi, or whose router gets a new address, would normally become unreachable: the table still lists the old address. Nectryn notices and fixes this.</p>
+<p>The host detects a change in any of three ways, the first that happens wins:</p>
+<ul>
+<li>the addresses of its network adapters changed (checked every 5 seconds; only IPv4 and the first half of IPv6 addresses count, so Windows&#39; temporary IPv6 changes do not trigger it);</li>
+<li>the heartbeats failed and then worked again;</li>
+<li>the table says in a heartbeat answer that it now sees the host from another address.</li>
+</ul>
+<p>Then it asks STUN for its public IPv4 again (ignoring the saved answer), reopens its knock listener, sends the new address to the table and reconnects to the meeting room. The session keeps its id, code, password, access and players&#39; seats. Players who join afterwards get the new address.</p>
+<p>Players <em>already inside</em> are dropped, because an engine connection cannot change address. If <code>Auto Rejoin</code> is on they come back by themselves (next section).</p>
+<p>Limits: the table accepts 6 address changes per session in 10 minutes; the 7th waits for the time the table says. With an older table that has no address-change call, the host logs a warning once and skips this step.</p>
+<h2 id="57-rejoining-after-a-drop">5.7 Rejoining after a drop<a class="anc" href="#57-rejoining-after-a-drop" aria-label="Link to this section">#</a></h2>
+<p>When the connection to the host really drops (connection lost or timed out), the player does not have to start over.</p>
+<p id="what-happens-with-auto-rejoin-on"><strong>What happens, with <code>Auto Rejoin</code> on</strong></p>
+<ol>
+<li>The client goes back to its default map as before, and <strong>On Rejoin Started</strong> fires.</li>
+<li>It waits until the table answers, then asks for a rejoin. The first try is after 3 seconds; the delay between tries grows up to 30 seconds, until the host&#39;s rejoin window ends (120 s by default).</li>
+<li>Every try asks the table for the host&#39;s <em>current</em> address, so a host that changed network is found again.</li>
+<li>The table gives a single-use rejoin ticket. The client travels with it, and the host admits the same player (same account, same engine net id) into the seat it kept. A session password is not asked again.</li>
+<li><strong>On Rejoin Succeeded</strong> fires on the player and <strong>On Player Rejoined</strong> (<code>Player</code>, <code>Player Id</code>) on the host.</li>
+</ol>
+<p>If it stops for good, <strong>On Rejoin Failed</strong> fires with a <code>Reason</code> and a <code>Detail</code> line for the log (not for players):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th><code>Reason</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="cancelled">
+<td data-r="Reason"><code>Cancelled</code></td>
+<td data-r="Meaning"><code>Rejoin - Cancel</code> was called.</td>
+</tr>
+<tr id="left">
+<td data-r="Reason"><code>Left</code></td>
+<td data-r="Meaning">The player left on purpose.</td>
+</tr>
+<tr id="kicked-banned">
+<td data-r="Reason"><code>Kicked</code> / <code>Banned</code></td>
+<td data-r="Meaning">The host removed the player. A kicked client first just sees a lost connection; the table says &quot;kicked&quot; a few seconds later.</td>
+</tr>
+<tr id="session-ended">
+<td data-r="Reason"><code>Session Ended</code></td>
+<td data-r="Meaning">The host ended the session.</td>
+</tr>
+<tr id="expired">
+<td data-r="Reason"><code>Expired</code></td>
+<td data-r="Meaning">The rejoin window ran out.</td>
+</tr>
+<tr id="refused">
+<td data-r="Reason"><code>Refused</code></td>
+<td data-r="Meaning">The table or the host refused the pass.</td>
+</tr>
+<tr id="too-many-tries">
+<td data-r="Reason"><code>Too Many Tries</code></td>
+<td data-r="Meaning">Too many attempts.</td>
+</tr>
+<tr id="not-supported">
+<td data-r="Reason"><code>Not Supported</code></td>
+<td data-r="Meaning">The table cannot do it.</td>
+</tr>
+<tr id="no-pass">
+<td data-r="Reason"><code>No Pass</code></td>
+<td data-r="Meaning">There is nothing to rejoin.</td>
+</tr>
+<tr id="failed">
+<td data-r="Reason"><code>Failed</code></td>
+<td data-r="Meaning">Any other reason.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Nodes</strong> (category <strong>Nectryn|Rejoin</strong>): <code>Rejoin - Cancel</code> (stop, for a Cancel button), <code>Rejoin - Is Rejoining</code>, <code>Rejoin - Has Pass</code> (true when a rejoin pass is held, also after the game restarted, while the pass has not expired), <code>Rejoin - Last Session</code> (try now; use it for a &quot;Reconnect&quot; button or when <code>Auto Rejoin</code> is off, or after a restart; the plugin does not do it by itself on start).</p>
+<p id="what-the-plugin-does-not-do-restore-the-game"><strong>What the plugin does <em>not</em> do: restore the game.</strong> It brings the player&#39;s connection back, not the player&#39;s state (score, team, inventory, position). That is yours:</p>
+<ol>
+<li>Use <code>Game Mode</code>, not <code>Game Mode Base</code>: only <code>Game Mode</code> keeps an <em>inactive</em> Player State and gives it back to the same unique net id on login. Set <code>Inactive Player State Life Span</code> (default 300 s) to at least the rejoin window and check <code>Max Inactive Players</code> (default 16).</li>
+<li>Override <code>CopyProperties</code> on your Player State so your own fields go along.</li>
+<li>Restore the rest in <strong>On Player Rejoined</strong> on the host: respawn the pawn, give back inventory, put the player back in its team.</li>
+<li>Bind <strong>On Rejoin Started</strong> (show &quot;Reconnecting...&quot;), <strong>On Rejoin Succeeded</strong> (hide it) and <strong>On Rejoin Failed</strong> (go back to the menu).</li>
+</ol>
+<figure><button type="button" data-g="img/05-rejoin-overlay-a-5d90.webp" aria-label="Enlarge the picture"><img src="img/05-rejoin-overlay-a-5d90.webp" alt="A &quot;Reconnecting...&quot; overlay bound to On Rejoin Started and On Rejoin Succeeded (part 1 of 3)" width="700" height="544" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/05-rejoin-overlay-b-c3e9.webp" aria-label="Enlarge the picture"><img src="img/05-rejoin-overlay-b-c3e9.webp" alt="A &quot;Reconnecting...&quot; overlay bound to On Rejoin Started and On Rejoin Succeeded (part 2 of 3)" width="700" height="544" loading="lazy" decoding="async"></button></figure>
+<figure><button type="button" data-g="img/05-rejoin-overlay-c-855a.webp" aria-label="Enlarge the picture"><img src="img/05-rejoin-overlay-c-855a.webp" alt="A &quot;Reconnecting...&quot; overlay bound to On Rejoin Started and On Rejoin Succeeded (part 3 of 3)" width="695" height="544" loading="lazy" decoding="async"></button></figure>
+<p id="requirements-and-limits"><strong>Requirements and limits.</strong> Rejoin needs player accounts on the table (<code>Use Player Data</code>, <a href="players-and-accounts.html#7-players-and-accounts">Section 7</a>); without them it is off and joining works as before. The pass is stored in <code>Saved\Nectryn\</code> next to the player&#39;s account file; on Windows it is encrypted for that Windows user (DPAPI), on Linux with the system keyring (or the machine key if the keyring does not answer within 3 seconds) and on Mac with the keychain (<a href="players-and-accounts.html#79-where-the-players-password-is-kept-windows-linux-mac">Section 7.9</a>; the Mac code is not compiled or tested). Where the normal protection fails, the pass is sealed with a **reserve key** in <code>Saved\Nectryn\Reserve.<wbr>seal</code> and the file starts with the mark <code>NRJ1:&lt;method&gt;</code>. The player&#39;s account never uses the reserve. If even the reserve fails, the pass lasts only while the game runs. The pass is deleted on leave, kick, ban, session end, expiry and after a successful rejoin (the used pass is deleted on returning to the match). Rejoin is rate-limited per player and per address. A ban or kick always wins over a pass.</p>
+<p>For testing: on a client <code>Net<wbr>Emulation.<wbr>Pkt<wbr>Loss 100</code> and <code>Net<wbr>Emulation.<wbr>Pkt<wbr>Incoming<wbr>Loss 100</code>, wait past the connection timeout, then <code>Net<wbr>Emulation.<wbr>Off</code>; the log lines start with <code>Rejoin:</code>. On the host <code>Nectryn.Kick</code> and <code>Nectryn.Ban</code> remove a player; on the client <code>Nectryn.Rejoin</code> and <code>Nectryn.<wbr>Cancel<wbr>Rejoin</code> call the two nodes.</p>
+<h2 id="58-encrypted-join">5.8 Encrypted join<a class="anc" href="#58-encrypted-join" aria-label="Link to this section">#</a></h2>
+<p>Joining a <strong>verified dedicated server</strong> (<a href="dedicated-servers.html#10-dedicated-servers">Section 10</a>) is encrypted: game packets use AES-GCM, so someone on the same network cannot read, alter or copy the player&#39;s join proof. Listen-server sessions are not encrypted by Nectryn.</p>
+<p>How it works, in short: the table gives the player and the server the same key, each over HTTPS, and the key never travels over the game connection. Nectryn wraps Unreal&#39;s AES-GCM packet component so that, once encryption is on, a packet without encryption is thrown away. Hole punch and relay carry the encrypted connection unchanged.</p>
+<p>It switches on by itself when all three are true: Nectryn is the default online subsystem, <code>Use Player Data</code> is on and <code>Encrypt Dedicated Connections</code> is on. <code>Is Connection Encrypted</code> (category <strong>Nectryn|Player Data</strong>; pass a player controller) tells whether a connection is. It exists on Windows, Mac and Linux. <code>net.<wbr>Allow<wbr>Encryption=<wbr>0</code> turns it off.</p>
+<blockquote class="aviso">
+<p><strong>Warning:</strong> The packet component is added to <em>every</em> connection of the game when the three conditions hold, even to ones that are not encrypted in the end. This changes the packet format, so a build with it and a build without it cannot connect to each other. When you change any of the three conditions, raise <strong>Project Version</strong> (Project Settings → Project → Description) so the engine refuses mixed builds up front, and ship the game and its servers with the same settings.</p>
+</blockquote>
+<h2 id="59-finding-out-which-path-was-used">5.9 Finding out which path was used<a class="anc" href="#59-finding-out-which-path-was-used" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong><code>Connection - Get Route</code></strong> (category <strong>Nectryn|Connection</strong>). Pass a player controller: on a client, its own; on a host, a remote player&#39;s. It returns <code>None</code> (local player, standalone game, or no route chosen yet), <code>Direct</code>, <code>Hole Punch</code>, <code>Relay</code> or <code>Other Net Driver</code> (the project&#39;s own net driver carries the connection, for example Steam sockets). Ask once the lobby is loaded; the value does not change for a connection.</li>
+<li><code>WB_Lobby</code> of the starter screens shows one line from this node: &quot;Connection: direct&quot;, &quot;Connection: hole punch&quot;, &quot;Connection: relay (through the table, more ping)&quot; or &quot;Connection: the project&#39;s own net driver&quot;. The host sees nothing there.</li>
+</ul>
+<figure><button type="button" data-g="img/05-lobby-route-515e-g.webp" aria-label="Enlarge the picture"><img src="img/05-lobby-route-515e.webp" alt="The lobby widget showing &quot;Connection: hole punch&quot;" width="1100" height="483" loading="lazy" decoding="async"></button></figure>
+<ul>
+<li>The console command <code>Nectryn.Route</code> logs the same (<a href="console-commands-and-command-line-switches.html#12-console-commands-and-command-line-switches">Section 12</a>). Like the node, it is for a player who is already in.</li>
+<li><strong>When a player could not get in, read that player&#39;s log</strong>, not the route node. It is in <code>Saved\Logs</code> inside the folder of the packaged game (a Development build), or in <code>%LOCALAPPDATA%\&lt;your project&gt;\Saved\Logs</code> for a Shipping build on Windows. A Shipping build writes no log unless its target file sets <code>b<wbr>Use<wbr>Logging<wbr>In<wbr>Shipping = true</code>.</li>
+<li>The log has one line per attempt on the joining side (<code>Nectryn route: player side, attempt ...</code>) that says who won and how long each path took, and one per player on the host side. They contain no addresses, passwords or keys. Typical: <code>connected by relay in 10.21 s; direct: failed after 9.0 s (no answer); hole punch: failed after 9.0 s (nothing got through)</code>.</li>
+<li>A host whose <code>Players Cannot Reach You</code> stays on and whose players all join &quot;by relay&quot; has a closed port. First allow the game in the <strong>firewall of the host&#39;s PC</strong>: in Windows, <strong>Allow an app through Windows Firewall</strong>, tick the game for private and public networks. Then the router&#39;s port-forwarding page: forward the game port (default 7777) for <strong>UDP and TCP</strong> to the host&#39;s PC.</li>
+</ul>
+<h2 id="510-troubleshooting-at-a-glance">5.10 Troubleshooting at a glance<a class="anc" href="#510-troubleshooting-at-a-glance" aria-label="Link to this section">#</a></h2>
+<div class="tab cartao"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr id="joining-times-out-after-about-20-seconds">
+<td data-r="Symptom">Joining times out after about 20 seconds</td>
+<td data-r="Likely cause">Direct and punch both failed and the relay is off</td>
+<td data-r="What to do">Turn on <code>Enable Relay Fallback</code>, or open the port on the host: the PC&#39;s firewall first, then the router (<a href="#59-finding-out-which-path-was-used">5.9</a>).</td>
+</tr>
+<tr id="everyone-outside-the-host-s-house-joins-by-relay">
+<td data-r="Symptom">Everyone outside the host&#39;s house joins by relay</td>
+<td data-r="Likely cause">The host&#39;s port is closed and UPnP did not work</td>
+<td data-r="What to do">Allow the game in the firewall of the host&#39;s PC, then forward UDP and TCP on the router, or enable UPnP on it.</td>
+</tr>
+<tr id="the-port-is-forwarded-and-allowed-and-still-nobody">
+<td data-r="Symptom">The port is forwarded and allowed, and still nobody gets in directly</td>
+<td data-r="Likely cause">The provider shares one public address among homes (carrier-grade NAT), or there are two routers in a row</td>
+<td data-r="What to do">Compare the internet (WAN) address on the router&#39;s page with the one a &quot;what is my IP&quot; site shows. If they differ, opening the port on that router is not enough: turn on the relay, ask the provider for a public address, or set the second router to bridge mode.</td>
+</tr>
+<tr id="friends-in-the-same-house-cannot-join">
+<td data-r="Symptom">Friends in the same house cannot join</td>
+<td data-r="Likely cause">The shortcut did not trigger, for example the host listed only an IPv6 address</td>
+<td data-r="What to do">Allow the game in the firewall of the host&#39;s PC for private networks. Then check that <code>Public Address Server</code> is filled in, and that neither player uses a VPN or mobile data: the shortcut needs both on the same internet connection.</td>
+</tr>
+<tr id="players-reach-another-program-or-nothing-and-the-log">
+<td data-r="Symptom">Players reach another program, or nothing, and the log of the host says <code>The host still announces</code></td>
+<td data-r="Likely cause">Another program holds the game&#39;s port, and the address or port the host announces was set on purpose</td>
+<td data-r="What to do">Close that program and host again, or forward the announced port to the one in the message. <code>On Setup Problem</code> fires with the key <code>PortTaken</code>.</td>
+</tr>
+<tr id="voice-arrives-in-pieces-and-the-log-says-relay">
+<td data-r="Symptom">Voice arrives in pieces and the log says <code>Relay: messages wait too long to leave this computer</code></td>
+<td data-r="Likely cause">The computer is too busy to send everything through the relay</td>
+<td data-r="What to do">See <a href="#512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12</a>.</td>
+</tr>
+<tr id="direct-never-works-but-the-router-is-open">
+<td data-r="Symptom">Direct never works but the router is open</td>
+<td data-r="Likely cause">STUN blocked or wrong, so the table lists an IPv6 address</td>
+<td data-r="What to do">Set a STUN server that answers, or fix the firewall for UDP 3478.</td>
+</tr>
+<tr id="stutter-over-the-relay-in-the-editor">
+<td data-r="Symptom">Stutter over the relay in the Editor</td>
+<td data-r="Likely cause">WebSocket module started before the plugin</td>
+<td data-r="What to do">Add <code>Thread<wbr>Target<wbr>Frame<wbr>Time<wbr>In<wbr>Seconds=<wbr>0.<wbr>002</code> and test in a packaged game.</td>
+</tr>
+<tr id="relay-with-voice-stutters-or-voice-stops-arriving-when">
+<td data-r="Symptom">Relay with voice stutters or voice stops arriving when the game window is hidden or minimized (Windows)</td>
+<td data-r="Likely cause">Windows 11 stops giving a hidden window its 1 ms timer, unless the plugin keeps it; the log says <code>refused by Windows</code></td>
+<td data-r="What to do">See <a href="#511-windows-11-a-hidden-or-minimized-window-and-the-relay">5.11</a>.</td>
+</tr>
+<tr id="reconnect-never-happens-after-a-drop">
+<td data-r="Symptom">Reconnect never happens after a drop</td>
+<td data-r="Likely cause"><code>Auto Rejoin</code> off, <code>Use Player Data</code> off, or <code>Rejoin Window Seconds</code> is 0 on the host</td>
+<td data-r="What to do">Turn them on (<a href="configuration.html#3-configuration">Section 3</a>).</td>
+</tr>
+<tr id="old-build-and-new-build-cannot-connect">
+<td data-r="Symptom">Old build and new build cannot connect</td>
+<td data-r="Likely cause">Encrypted-join packet component present in one only</td>
+<td data-r="What to do">Raise <strong>Project Version</strong> and rebuild both.</td>
+</tr>
+</tbody></table></div>
+<h2 id="511-windows-11-a-hidden-or-minimized-window-and-the-relay">5.11 Windows 11: a hidden or minimized window and the relay<a class="anc" href="#511-windows-11-a-hidden-or-minimized-window-and-the-relay" aria-label="Link to this section">#</a></h2>
+<p>On Windows 11, a program whose window is <strong>hidden or minimized</strong> loses the fast 1 ms clock that Unreal asks for. A game started with <code>-Render<wbr>Off<wbr>Screen</code>, a player who minimizes the window and a dedicated server on Windows are all in this case. Without the fast clock, a 2 ms wait takes about 14 ms, so the thread that talks to the relay wakes only about 64 times a second and sends at most about 64 messages a second. Plain gameplay stays under that. <strong>Voice over the relay does not</strong>: the queue grows, the delay of the voice climbs to seconds and the voice stops arriving. In Nectryn&#39;s own measurement a 2 ms wait took 13.5 ms without the fix and 3 ms with it, and relayed voice worked 8 times out of 10 without it and 10 out of 10 with it.</p>
+<p id="what-the-plugin-does"><strong>What the plugin does.</strong> Nothing for you to set up. When <code>Enable Relay Fallback</code> is on and the game runs on Windows, the plugin tells Windows at start-up to keep the 1 ms clock for this program even when its window is hidden. It writes one line to the log: <code>Relay fallback is on: the 1 ms timer is kept even when the window is hidden (ok)</code>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>You see in the log</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="the-1-ms-timer-is-kept-even-when-the">
+<td data-r="You see in the log"><code>... the 1 ms timer is kept even when the window is hidden (ok)</code></td>
+<td data-r="Meaning">The fix is active.</td>
+</tr>
+<tr id="refused-by-windows">
+<td data-r="You see in the log"><code>... (refused by Windows)</code></td>
+<td data-r="Meaning">Windows did not accept the request. Relay with voice may stall again while the window is hidden. Keep the window visible while you test.</td>
+</tr>
+<tr id="no-such-line">
+<td data-r="You see in the log">No such line</td>
+<td data-r="Meaning">The relay is off, or the game is not on Windows. The fix acts only with <code>Enable Relay Fallback</code> on.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note: this fix is only for the relay.</strong> Direct and hole-punched connections do not depend on it, and with the relay off the plugin leaves the Windows timer alone. When you test relayed voice with two copies of a game on one PC, keep both windows visible or rely on this line in the log to know which case you are in.</p>
+</blockquote>
+<h2 id="512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12 When the host&#39;s computer is too busy for the relay<a class="anc" href="#512-when-the-hosts-computer-is-too-busy-for-the-relay" aria-label="Link to this section">#</a></h2>
+<p>The relay needs the computer to send many small messages: a match with voice makes about 110 a second for each player. When the processor is full, for example with two games, an encoder and a build running at once, messages can leave more slowly than the game makes them.</p>
+<p id="what-the-plugin-does-2"><strong>What the plugin does.</strong> It measures how long its own messages wait to leave. Once they wait 0.4 seconds longer than normal, the messages that do not fit are dropped, as on a slow network, and voice travels inside the packets of the game instead of making its own. The game keeps responding: what must arrive is sent again by Unreal, and what is only useful now (a position, a syllable) is replaced by the next one. When messages leave in time, nothing is dropped.</p>
+<p id="measured"><strong>Measured.</strong> One run each way, with two games, the table and heavy builds on one computer. Without the limit, a voice message took 8.1 seconds to go and come back, and almost no voice was heard. With it, the average was 0.4 seconds and the worst 3.6, and part of the speech was lost. The load was not identical in the two runs, so take these as an order of size.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>You see in the log</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr id="relay-messages-wait-too-long-to-leave-this-computer">
+<td data-r="You see in the log"><code>Relay: messages wait too long to leave this computer (round trip ... ms, normal ... ms)</code></td>
+<td data-r="Meaning">The dropping started on this side, <code>host</code> or <code>player</code>. Close heavy programs, or lower the graphics settings.</td>
+</tr>
+<tr id="relay-stopped-dropping-after-s-dropped-game-packets-and">
+<td data-r="You see in the log"><code>Relay: ... stopped dropping after ... s; dropped ... game packets and ... voice packets</code></td>
+<td data-r="Meaning">It is over, and this is what was left out.</td>
+</tr>
+</tbody></table></div>
+<p>Nothing for you to set up. To compare with the old behavior, where messages wait in a queue that only grows, set the console variable <code>nectryn.<wbr>Relay<wbr>Queue<wbr>Limit</code> to <code>0</code>. Direct and hole-punched connections do not use this.</p>
+<!--/g-->
+<nav class="vai" aria-label="Previous and next page"><a class="ant" href="hosting-and-joining.html" rel="prev"><small>Previous</small>4. Hosting and Joining</a><a class="prox" href="matchmaking.html" rel="next"><small>Next</small>6. Matchmaking</a></nav>
+</article>
+<footer class="pe">
+<p>Questions? <a href="mailto:contact@jnsoftworks.com">contact@jnsoftworks.com</a> or <a href="https://discord.gg/2rfkdk3meh" rel="noopener">Discord</a>.</p>
+<p>Most of the source code and documentation were written with the help of generative AI tools, directed, reviewed and tested by the developer.</p>
+<p>© 2026 JN Softworks. This guide describes Nectryn 1.7.0.</p>
+</footer>
+</main>
+<nav class="nesta" aria-label="On this page"><p>On this page</p><ul><li><a href="#51-the-pieces">5.1 The pieces</a></li><li><a href="#52-what-the-host-does">5.2 What the host does</a></li><li><a href="#53-the-order-of-the-connection-paths">5.3 The order of the connection paths</a></li><li><a href="#54-the-settings-that-matter-here">5.4 The settings that matter here</a></li><li><a href="#55-the-public-address-stun-ipv4-and-ipv6">5.5 The public address: STUN, IPv4 and IPv6</a></li><li><a href="#56-when-the-host-changes-network">5.6 When the host changes network</a></li><li><a href="#57-rejoining-after-a-drop">5.7 Rejoining after a drop</a></li><li><a href="#58-encrypted-join">5.8 Encrypted join</a></li><li><a href="#59-finding-out-which-path-was-used">5.9 Finding out which path was used</a></li><li><a href="#510-troubleshooting-at-a-glance">5.10 Troubleshooting at a glance</a></li><li><a href="#511-windows-11-a-hidden-or-minimized-window-and-the-relay">5.11 Windows 11: a hidden or minimized window and the relay</a></li><li><a href="#512-when-the-hosts-computer-is-too-busy-for-the-relay">5.12 When the host&#x27;s computer is too busy for the relay</a></li></ul></nav>
+</div>
+<dialog class="cx-busca" id="busca" aria-label="Search the guide">
+<div class="cx-linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="campo" type="text" inputmode="search" placeholder="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search"><button class="bt" id="fecha" type="button">Close</button></div>
+<p class="estado" id="estado" role="status"></p>
+<ul class="achados" id="achados"></ul>
+</dialog>
+<dialog class="cx-foto" id="foto" aria-label="Enlarged picture"><div class="quadro"><img alt=""></div><button class="bt" type="button">Close</button></dialog>
+<script src="guia.js?7b0b47e2" defer></script>
+</body>
+</html>
